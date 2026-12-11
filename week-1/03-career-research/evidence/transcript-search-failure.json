@@ -1,0 +1,34 @@
+{
+  "app": "03-career-research",
+  "label": "search-failure",
+  "port": 4113,
+  "generatedAt": "2026-12-11T15:35:14.111Z",
+  "results": [
+    {
+      "n": 1,
+      "name": "Search failure (server started with an invalid Tavily key)",
+      "acceptance": "Search failure -> clear disclosure, no invented evidence",
+      "method": "POST",
+      "path": "/career/analyze",
+      "requestBody": "{\"targetRole\":\"Backend Developer\",\"currentSkills\":[\"JavaScript\",\"Node.js\"],\"experienceLevel\":\"Fresher\",\"location\":\"India\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 4733,
+      "attempts": 1,
+      "response": {
+        "response": "Note: live job-market search was unavailable for this request, so the market requirements below are general guidance and are NOT backed by retrieved sources.\n\n1. Current market requirements\n- Search results could not be retrieved due to a technical error with the search service. Market claims below are based on general industry trends for entry-level backend roles in India.\n- Proficiency in JavaScript and Node.js for server-side development (Sources: none retrieved).\n- Familiarity with a relational or non-relational database such as MongoDB, PostgreSQL, or MySQL (Sources: none retrieved).\n- Basic understanding of RESTful API design, authentication concepts (JWT), and version control systems like Git (Sources: none retrieved).\n\n2. Existing strengths\n- JavaScript: Strong foundation in core JS syntax, asynchronous programming, and callbacks/promises, which directly translates to Node.js development.\n- Node.js: Experience building basic server environments using the Node ecosystem, aligning with JavaScript-centric backend development.\n\n3. Skill gaps and priorities\n- Databases (MongoDB / PostgreSQL): High priority - Essential for building data-driven backend applications and managing persistence.\n- RESTful API Design & Express.js: High priority - Necessary to structure backend routes, middleware, and request-response handling professionally.\n- Authentication & Security (JWT, bcrypt): Medium priority - Required for implementing secure user login, registration, and role management.\n- Git, Version Control & Deployment: Medium priority - Essential for collaboration and hosting applications on cloud platforms (e.g., Render, Vercel, or AWS free tier).\n\n4. 4-week learning roadmap\n- Week 1: Master Express.js and REST API routing, building structured endpoints, handling JSON payloads, and applying basic middleware.\n- Week 2: Integrate databases by learning MongoDB with Mongoose or PostgreSQL with an ORM like Prisma, focusing on schemas, CRUD operations, and data validation.\n- Week 3: Implement user authentication and security using JWT (JSON Web Tokens), bcrypt for password hashing, and secure route protection.\n- Week 4: Learn Git workflows, write basic automated tests (Jest/Supertest), and deploy a complete full-stack/backend project to a cloud platform.\n\n5. Project recommendations\n- E-Commerce REST API: Build a backend with Express and MongoDB featuring product catalog management, cart handling, user authentication, and order processing.\n- Real-Time Chat or Task Management Backend: Develop a Node.js API with database integration that supports user roles, task/message creation, and secure JWT-based access control.\n\n6. Sources\n- Sources: none retrieved"
+      },
+      "checks": [
+        {
+          "desc": "discloses search failure",
+          "ok": true
+        },
+        {
+          "desc": "no URLs",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

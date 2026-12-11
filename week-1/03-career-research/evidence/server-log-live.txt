@@ -1,0 +1,53 @@
+2026-12-11T15:33:18.318Z INFO  Career Research Assistant listening on http://localhost:4103 (model: gemini-2.5-flash, tools: tavily_search; Gemini + Tavily keys configured)
+
+===== [evidence] Request 1: Frontend role, React skills (Bengaluru) =====
+2026-12-11T15:33:18.529Z INFO  [http] GET /health -> 200 (5 ms)
+2026-12-11T15:33:19.950Z INFO  [tool:start] tavily_search args={"query":"Frontend Developer fresher job requirements Bengaluru 2026"}
+2026-12-11T15:33:21.551Z INFO  [tool:end]   tavily_search -> {"query":"Frontend Developer fresher job requirements Bengaluru 2026","results":[{"title":"Razorpay Recruitment 2026 – Frontend Engineer | Bangalore – Fresher Jobs","url":"https://jobs.dailypharmajobs.in/razorpay-recruitment-2026-frontend-engineer-bangalore","... (5271 chars) (1601 ms)
+2026-12-11T15:33:26.579Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
+2026-12-11T15:33:26.580Z INFO  [search] 1 search(es): 1 ok, 0 failed, 5 unique URL(s) retrieved
+2026-12-11T15:33:26.580Z INFO  [search] retrieved URLs: https://jobs.dailypharmajobs.in/razorpay-recruitment-2026-frontend-engineer-bangalore , https://offcampusjobs4u.com/toprankers-recruitment-2026-full-stack-developer-bengaluru , https://www.cloudvyn.com/jobs/frontend-developer/bangalore , https://www.bestkaam.com/frontend-developer-jobs-in-bangalore , https://www.glassdoor.co.in/Job/bengaluru-web-developer-%E2%80%93-fresher-jobs-SRCH_IL.0,9_IC2940587_KO10,33.htm
+2026-12-11T15:33:26.582Z INFO  [http] POST /career/analyze -> 200 (8042 ms)
+
+===== [evidence] Request 2: Backend role, Node.js skills (contract example) =====
+2026-12-11T15:33:35.355Z INFO  [tool:start] tavily_search args={"query":"backend developer fresher job requirements India 2026"}
+2026-12-11T15:33:35.745Z INFO  [tool:end]   tavily_search -> {"query":"backend developer fresher job requirements India 2026","results":[{"title":"Backend Engineer Jobs for Freshers in India 2026 | Switchly","url":"https://www.switchly.in/backend-engineer-jobs-for-freshers-india","domain":"switchly.in","content":"# Your... (6639 chars) (390 ms)
+2026-12-11T15:33:43.035Z INFO  [tool:start] tavily_search args={"query":"backend developer skills employers want India node js mongodb"}
+2026-12-11T15:33:45.503Z INFO  [tool:end]   tavily_search -> {"query":"backend developer skills employers want India node js mongodb","results":[{"title":"Hire Node.js Developers in India | Expert Node.js Developers","url":"https://www.coherentlab.com/blog/hire-nodejs-developers-india","domain":"coherentlab.com","conten... (5977 chars) (2468 ms)
+2026-12-11T15:33:52.156Z INFO  [agent] finished: 2 tool call(s) [tavily_search, tavily_search]
+2026-12-11T15:33:52.156Z INFO  [search] 2 search(es): 2 ok, 0 failed, 10 unique URL(s) retrieved
+2026-12-11T15:33:52.156Z INFO  [search] retrieved URLs: https://www.switchly.in/backend-engineer-jobs-for-freshers-india , https://www.glassdoor.com/Job/backend-developer-fresher-jobs-SRCH_IN115_KO0,25.htm , https://jobion.in/career-guide/backend-developer-fresher , https://www.glassdoor.co.in/Job/india-fresher-backend-developer-jobs-SRCH_IL.0,5_IN115_KO6,31.htm , https://jobinaweek.com/blog/backend-developer-roadmap-for-freshers-in-india , https://www.coherentlab.com/blog/hire-nodejs-developers-india , https://careerscan.in/jobs/backend-developer-node-js-express-muhgh2bt-80416-e080 , https://onjob.io/blog/nodejs-developer-jobs-in-india-2026 , https://talentoindia.com/blog/backend-developer-jobs-node-python-java , https://talentoindia.com/blog/top-backend-developer-jobs-in-india-java-node-python
+2026-12-11T15:33:52.159Z INFO  [http] POST /career/analyze -> 200 (17559 ms)
+
+===== [evidence] Request 3: AI Engineer with no AI skills (empty skills array) =====
+2026-12-11T15:34:01.058Z INFO  [tool:start] tavily_search args={"query":"AI Engineer fresher job requirements India 2026 skills"}
+2026-12-11T15:34:04.748Z INFO  [tool:end]   tavily_search -> {"query":"AI Engineer fresher job requirements India 2026 skills","results":[{"title":"AI Engineer Salary in India 2026: Skills, Experience and Career Path","url":"https://fueler.io/blog/ai-engineer-salary-in-india-skills-experience-and-career-path","domain":"... (5694 chars) (3690 ms)
+2026-12-11T15:34:13.242Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
+2026-12-11T15:34:13.243Z INFO  [search] 1 search(es): 1 ok, 0 failed, 5 unique URL(s) retrieved
+2026-12-11T15:34:13.243Z INFO  [search] retrieved URLs: https://fueler.io/blog/ai-engineer-salary-in-india-skills-experience-and-career-path , https://wininlifeacademy.com/ai-jobs-for-freshers-in-india , https://lumichats.com/blog/ai-engineer-salary-india-2026-btech-freshers-guide , https://aiiispune.org/blogs/how-ai-engineers-are-hired-india-2026 , https://faceprep.in/article/ai-engineer-vs-data-scientist-vs-ml-engineer-indian-fresher-2026
+2026-12-11T15:34:13.244Z INFO  [http] POST /career/analyze -> 200 (13051 ms)
+
+===== [evidence] Request 4: Different location: Backend Developer in Berlin, Germany =====
+2026-12-11T15:34:27.482Z INFO  [tool:start] tavily_search args={"query":"Backend Developer junior job requirements Berlin 2026"}
+2026-12-11T15:34:27.870Z INFO  [tool:end]   tavily_search -> {"query":"Backend Developer junior job requirements Berlin 2026","results":[{"title":"Junior Backend Developer English Jobs in Berlin - 10. Dezember 2026 | Stellenangebote auf Indeed","url":"https://de.indeed.com/q-junior-backend-developer-english-l-berlin-job... (7266 chars) (388 ms)
+2026-12-11T15:34:36.038Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
+2026-12-11T15:34:36.039Z INFO  [search] 1 search(es): 1 ok, 0 failed, 5 unique URL(s) retrieved
+2026-12-11T15:34:36.039Z INFO  [search] retrieved URLs: https://de.indeed.com/q-junior-backend-developer-english-l-berlin-jobs.html , https://de.indeed.com/q-junior-backend-developer-l-berlin-jobs.html , https://www.stepstone.de/jobs/junior-backend-developer/in-berlin , https://de.indeed.com/q-junior-backend-engineer-l-berlin-jobs.html , https://de.indeed.com/q-junior-web-developer-l-berlin-jobs.html
+2026-12-11T15:34:36.041Z INFO  [http] POST /career/analyze -> 200 (14781 ms)
+
+===== [evidence] Request 5: Bonus: weeksAvailable = 6 (Data Analyst) =====
+2026-12-11T15:34:47.879Z INFO  [tool:start] tavily_search args={"query":"Data Analyst fresher job requirements Pune 2026 skills"}
+2026-12-11T15:34:48.456Z INFO  [tool:end]   tavily_search -> {"query":"Data Analyst fresher job requirements Pune 2026 skills","results":[{"title":"Barclays Fresher Job Openings 2026 | Data Analyst Role in Pune (Apply Now) | Placement Officer ~ Placement Officer","url":"https://www.placement-officer.com/2026/05/barclays... (7634 chars) (577 ms)
+2026-12-11T15:34:53.420Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
+2026-12-11T15:34:53.421Z INFO  [search] 1 search(es): 1 ok, 0 failed, 5 unique URL(s) retrieved
+2026-12-11T15:34:53.421Z INFO  [search] retrieved URLs: https://www.placement-officer.com/2026/05/barclays-fresher-job-openings-2026-data.html , https://www.cybersuccess.biz/entry-level-data-analyst-job , https://dev.to/rohit_cs_730b68ec18a76a55/entry-level-data-analyst-jobs-in-pune-2026-roles-skills-and-salary-expectations-2pjp , https://www.youtube.com/watch?v=G4hbQVhIbq8 , https://www.jobhai.com/data-analyst-jobs-in-pune-cjrl
+2026-12-11T15:34:53.423Z INFO  [http] POST /career/analyze -> 200 (9357 ms)
+
+===== [evidence] Request 6: Missing target role =====
+
+===== [evidence] Request 7: currentSkills is a string, not an array =====
+2026-12-11T15:35:01.447Z INFO  [http] POST /career/analyze -> 400 (6 ms)
+
+===== [evidence] Request 8: Invalid weeksAvailable (bonus field) =====
+2026-12-11T15:35:01.450Z INFO  [http] POST /career/analyze -> 400 (1 ms)
+2026-12-11T15:35:01.455Z INFO  [http] POST /career/analyze -> 400 (2 ms)

@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><title>03 - AI Career Research Assistant (search failure run) - evidence</title><style>
+body{font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1d2330;margin:0;padding:24px}
+h1{font-size:20px;margin:0 0 4px} .meta{color:#5b6475;margin-bottom:18px}
+.card{background:#fff;border:1px solid #dde1e8;border-radius:8px;padding:16px 18px;margin:0 0 18px;width:1040px}
+header{font-size:15px;display:flex;gap:8px;align-items:center} .num{color:#7a8396}
+.badge{margin-left:auto;font:600 12px ui-monospace,monospace;padding:3px 8px;border-radius:4px}
+.s2{background:#e3f6e8;color:#13642e}.s4{background:#fdf0dc;color:#8a5300}.s5{background:#fde4e4;color:#9b1c1c}
+.acc{color:#5b6475;margin:4px 0 10px;font-size:13px}.label{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;margin:10px 0 4px}
+pre{margin:0;padding:10px 12px;border-radius:6px;white-space:pre-wrap;word-break:break-word;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.req{background:#f1f3f7}.resp{background:#0f1720;color:#d7e3f4;border-radius:0}.resp:first-of-type{border-radius:6px 6px 0 0}
+pre.resp.text{color:#b8f2c8;padding-left:24px}.log{background:#101418;color:#c9d1d9;font-size:11.5px}
+.checks{margin:0;padding-left:18px}.pass{color:#13642e}.fail{color:#9b1c1c}
+</style></head><body><h1>03 - AI Career Research Assistant (search failure run)</h1><div class="meta">Live run against 03-career-research on port 4113 - 2026-12-11T15:35:14.111Z - model and search calls are real; API keys are never logged.</div>
+<section class="card" id="req-1">
+  <header><span class="num">#1</span> <b>Search failure (server started with an invalid Tavily key)</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Search failure -&gt; clear disclosure, no invented evidence</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": [
+    "JavaScript",
+    "Node.js"
+  ],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}</pre>
+  <div class="label">Response (4733 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Note: live job-market search was unavailable for this request, so the market requirements below are general guidance and are NOT backed by retrieved sources.
+
+1. Current market requirements
+- Search results could not be retrieved due to a technical error with the search service. Market claims below are based on general industry trends for entry-level backend roles in India.
+- Proficiency in JavaScript and Node.js for server-side development (Sources: none retrieved).
+- Familiarity with a relational or non-relational database such as MongoDB, PostgreSQL, or MySQL (Sources: none retrieved).
+- Basic understanding of RESTful API design, authentication concepts (JWT), and version control systems like Git (Sources: none retrieved).
+
+2. Existing strengths
+- JavaScript: Strong foundation in core JS syntax, asynchronous programming, and callbacks/promises, which directly translates to Node.js development.
+- Node.js: Experience building basic server environments using the Node ecosystem, aligning with JavaScript-centric backend development.
+
+3. Skill gaps and priorities
+- Databases (MongoDB / PostgreSQL): High priority - Essential for building data-driven backend applications and managing persistence.
+- RESTful API Design &amp; Express.js: High priority - Necessary to structure backend routes, middleware, and request-response handling professionally.
+- Authentication &amp; Security (JWT, bcrypt): Medium priority - Required for implementing secure user login, registration, and role management.
+- Git, Version Control &amp; Deployment: Medium priority - Essential for collaboration and hosting applications on cloud platforms (e.g., Render, Vercel, or AWS free tier).
+
+4. 4-week learning roadmap
+- Week 1: Master Express.js and REST API routing, building structured endpoints, handling JSON payloads, and applying basic middleware.
+- Week 2: Integrate databases by learning MongoDB with Mongoose or PostgreSQL with an ORM like Prisma, focusing on schemas, CRUD operations, and data validation.
+- Week 3: Implement user authentication and security using JWT (JSON Web Tokens), bcrypt for password hashing, and secure route protection.
+- Week 4: Learn Git workflows, write basic automated tests (Jest/Supertest), and deploy a complete full-stack/backend project to a cloud platform.
+
+5. Project recommendations
+- E-Commerce REST API: Build a backend with Express and MongoDB featuring product catalog management, cart handling, user authentication, and order processing.
+- Real-Time Chat or Task Management Backend: Develop a Node.js API with database integration that supports user roles, task/message creation, and secure JWT-based access control.
+
+6. Sources
+- Sources: none retrieved</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - discloses search failure</li><li class="pass">PASS - no URLs</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:35:04.347Z INFO  [tool:start] tavily_search args={"query":"Backend Developer fresher job requirements India 2026 skills"}
+Response {
+  status: 401,
+  statusText: 'Unauthorized',
+  headers: Headers {
+    'content-type': 'application/json',
+    'content-length': '64',
+    connection: 'keep-alive',
+    date: 'Fri, 11 Dec 2026 15:35:04 GMT',
+    'content-security-policy': "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';base-uri 'self';form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests;",
+    'x-cache': 'Error from cloudfront',
+    via: '1.1 1246c2d7ac851c7a4e499ad47094f678.cloudfront.net (CloudFront)',
+    'x-amz-cf-pop': 'BOM78-P10',
+    'alt-svc': 'h3=":443"; ma=86400',
+    'x-amz-cf-id': '2P5uLyGme2Pa77-ffDxkWJ4jaC1nOdgt8qHVdyrUZ0N9QsbOVUKT9A=='
+  },
+  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+  bodyUsed: false,
+  ok: false,
+  redirected: false,
+  type: 'basic',
+  url: 'https://api.tavily.com/search'
+}
+2026-12-11T15:35:04.685Z INFO  [tool:end]   tavily_search -&gt; {"error":"Error 401: Unauthorized: missing or invalid API key."} (338 ms)
+2026-12-11T15:35:07.595Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
+2026-12-11T15:35:07.595Z INFO  [search] 1 search(es): 0 ok, 1 failed, 0 unique URL(s) retrieved
+2026-12-11T15:35:07.595Z WARN  [search] failure: Error 401: Unauthorized: missing or invalid API key.
+2026-12-11T15:35:07.597Z INFO  [http] POST /career/analyze -&gt; 200 (4724 ms)</pre>
+</section></body></html>

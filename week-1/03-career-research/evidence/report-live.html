@@ -1,0 +1,397 @@
+<!doctype html><html><head><meta charset="utf-8"><title>03 - AI Career Research Assistant - evidence</title><style>
+body{font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1d2330;margin:0;padding:24px}
+h1{font-size:20px;margin:0 0 4px} .meta{color:#5b6475;margin-bottom:18px}
+.card{background:#fff;border:1px solid #dde1e8;border-radius:8px;padding:16px 18px;margin:0 0 18px;width:1040px}
+header{font-size:15px;display:flex;gap:8px;align-items:center} .num{color:#7a8396}
+.badge{margin-left:auto;font:600 12px ui-monospace,monospace;padding:3px 8px;border-radius:4px}
+.s2{background:#e3f6e8;color:#13642e}.s4{background:#fdf0dc;color:#8a5300}.s5{background:#fde4e4;color:#9b1c1c}
+.acc{color:#5b6475;margin:4px 0 10px;font-size:13px}.label{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;margin:10px 0 4px}
+pre{margin:0;padding:10px 12px;border-radius:6px;white-space:pre-wrap;word-break:break-word;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.req{background:#f1f3f7}.resp{background:#0f1720;color:#d7e3f4;border-radius:0}.resp:first-of-type{border-radius:6px 6px 0 0}
+pre.resp.text{color:#b8f2c8;padding-left:24px}.log{background:#101418;color:#c9d1d9;font-size:11.5px}
+.checks{margin:0;padding-left:18px}.pass{color:#13642e}.fail{color:#9b1c1c}
+</style></head><body><h1>03 - AI Career Research Assistant</h1><div class="meta">Live run against 03-career-research on port 4103 - 2026-12-11T15:35:01.958Z - model and search calls are real; API keys are never logged.</div>
+<section class="card" id="req-1">
+  <header><span class="num">#1</span> <b>Frontend role, React skills (Bengaluru)</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Frontend role -&gt; frontend-specific roadmap</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Frontend Developer",
+  "currentSkills": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React"
+  ],
+  "experienceLevel": "Fresher",
+  "location": "Bengaluru, India"
+}</pre>
+  <div class="label">Response (8048 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">1. Current market requirements
+- Strong command of modern JavaScript (ES6+ features, async/await, DOM manipulation) and fundamental HTML/CSS is expected for fresher roles in Bengaluru (offcampusjobs4u.com).
+- Proficiency in React or similar modern frontend frameworks along with understanding component lifecycles and state management (jobs.dailypharmajobs.in, cloudvyn.com).
+- Growing requirement for TypeScript alongside React in modern web application development (cloudvyn.com, bestkaam.com).
+- Experience with version control (Git) and responsive web development/styling tools like Tailwind CSS (offcampusjobs4u.com, cloudvyn.com).
+- Basic familiarity with REST APIs, handling HTTP requests, and performance optimization or cross-browser debugging (jobs.dailypharmajobs.in).
+
+2. Existing strengths
+- HTML: Solid foundation for structuring web pages.
+- CSS: Core styling skills for building layouts.
+- JavaScript: Essential language foundation required for interactive web development.
+- React: Direct framework knowledge aligned with regional job postings.
+
+3. Skill gaps and priorities
+- TypeScript: High priority - increasingly requested alongside React by tech companies in Bengaluru for type-safe codebases.
+- Version Control (Git/GitHub): High priority - essential for collaboration and portfolio building in every software role.
+- REST API integration &amp; Asynchronous JavaScript: Medium priority - necessary to connect frontend components with backend data sources.
+- Modern CSS / Tailwind CSS: Low priority - helps speed up UI development and matches modern tech stacks like Next.js and Tailwind.
+
+4. 4-week learning roadmap
+- Week 1: Master Git, GitHub, and Advanced JavaScript (Promises, async/await, array methods, ES6+ features).
+- Week 2: Learn TypeScript fundamentals (types, interfaces, generics) and integrate TypeScript with React components.
+- Week 3: Practice REST API integration in React (using `fetch` or Axios, handling loading/error states, and managing local/global state effectively).
+- Week 4: Build, style (using Tailwind CSS or modern CSS modules), and deploy a production-ready portfolio project connected to a public API.
+
+5. Project recommendations
+- Project 1: Interactive Dashboard Application - Build a dashboard in React and TypeScript that fetches data from a public API (e.g., weather, crypto, or GitHub user stats), featuring search, filtering, and responsive styling.
+- Project 2: E-Commerce Storefront - Create a multi-page product catalog using React, TypeScript, and Tailwind CSS with local storage cart management and simulated checkout flow.
+
+6. Sources
+- Razorpay Recruitment 2026 – Frontend Engineer | Bangalore – Fresher Jobs - https://jobs.dailypharmajobs.in/razorpay-recruitment-2026-frontend-engineer-bangalore
+- Toprankers Recruitment 2026 | Full Stack Developer | Bengaluru | OffCampusJobs4u.com - https://offcampusjobs4u.com/toprankers-recruitment-2026-full-stack-developer-bengaluru
+- Frontend Developer Jobs for Freshers in Bangalore (2026) | Cloudvyn - https://www.cloudvyn.com/jobs/frontend-developer/bangalore
+- Frontend Developer Jobs in Bengaluru (2026) | BestKaam - https://www.bestkaam.com/frontend-developer-jobs-in-bangalore
+- 41 web developer – fresher jobs in Bengaluru, December 2026 | Glassdoor - https://www.glassdoor.co.in/Job/bengaluru-web-developer-%E2%80%93-fresher-jobs-SRCH_IL.0,9_IC2940587_KO10,33.htm</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - has all six sections</li><li class="pass">PASS - includes at least one source URL</li><li class="pass">PASS - end-of-bullet domain citations all appear in the Sources list</li><li class="pass">PASS - roadmap has Week 1..Week 4</li><li class="pass">PASS - frontend-specific (TypeScript/Next/testing)</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:33:19.950Z INFO  [tool:start] tavily_search args={"query":"Frontend Developer fresher job requirements Bengaluru 2026"}
+2026-12-11T15:33:21.551Z INFO  [tool:end]   tavily_search -&gt; {"query":"Frontend Developer fresher job requirements Bengaluru 2026","results":[{"title":"Razorpay Recruitment 2026 – Frontend Engineer | Bangalore – Fresher Jobs","url":"https://jobs.dailypharmajobs.in/razorpay-recruitment-2026-frontend-engineer-bangalore","... (5271 chars) (1601 ms)
+2026-12-11T15:33:26.579Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
+2026-12-11T15:33:26.580Z INFO  [search] 1 search(es): 1 ok, 0 failed, 5 unique URL(s) retrieved
+2026-12-11T15:33:26.580Z INFO  [search] retrieved URLs: https://jobs.dailypharmajobs.in/razorpay-recruitment-2026-frontend-engineer-bangalore , https://offcampusjobs4u.com/toprankers-recruitment-2026-full-stack-developer-bengaluru , https://www.cloudvyn.com/jobs/frontend-developer/bangalore , https://www.bestkaam.com/frontend-developer-jobs-in-bangalore , https://www.glassdoor.co.in/Job/bengaluru-web-developer-%E2%80%93-fresher-jobs-SRCH_IL.0,9_IC2940587_KO10,33.htm
+2026-12-11T15:33:26.582Z INFO  [http] POST /career/analyze -&gt; 200 (8042 ms)</pre>
+</section>
+<section class="card" id="req-2">
+  <header><span class="num">#2</span> <b>Backend role, Node.js skills (contract example)</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Backend role -&gt; backend-specific roadmap</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": [
+    "JavaScript",
+    "Node.js",
+    "Express",
+    "MongoDB"
+  ],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}</pre>
+  <div class="label">Response (17578 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">1. Current market requirements
+- Strong foundational understanding of JavaScript (ES6+), asynchronous programming, and event-driven architecture (onjob.io, talentoindia.com).
+- Proficiency in backend frameworks such as Express.js for building scalable RESTful APIs (careerscan.in, talentoindia.com).
+- Experience working with databases, particularly NoSQL databases like MongoDB and relational databases like PostgreSQL/MySQL (coherentlab.com, careerscan.in).
+- Familiarity with version control systems, specifically Git and GitHub, for collaborative development and code management (switchly.in, glassdoor.co.in).
+- Working knowledge of authentication mechanisms (such as JWT), basic containerization tools like Docker, and cloud/deployment environments (coherentlab.com, onjob.io).
+- Understanding of computer science fundamentals (data structures and algorithms) and software engineering best practices for technical interview rounds (jobinaweek.com).
+
+2. Existing strengths
+- JavaScript, Node.js, and Express: These directly align with the core stack demanded by employers hiring for Node.js backend roles.
+- MongoDB: Matches the NoSQL database requirements frequently sought after by startups and modern product companies in India.
+
+3. Skill gaps and priorities
+- Git and GitHub workflows: High priority — essential for version control, project collaboration, and proving development history to recruiters.
+- Authentication and Security (JWT, bcrypt): High priority — required for building secure, production-ready APIs and user management flows.
+- TypeScript: Medium priority — increasingly requested alongside Node.js to bridge basic JavaScript into enterprise-grade typed codebases.
+- Basic SQL / Relational Databases (PostgreSQL): Medium priority — employers frequently look for familiarity with both NoSQL and relational databases.
+- Containerization &amp; Deployment (Docker / Cloud): Low priority for absolute freshers, but valuable for differentiating a portfolio project from tutorial clones.
+
+4. 4-week learning roadmap
+- Week 1: Git, GitHub &amp; Professional Tooling — Master core Git commands (commit, branch, merge, pull requests), set up a professional GitHub profile, and manage collaborative project workflows.
+- Week 2: Security, Authentication &amp; Input Validation — Implement user authentication using JWT and bcrypt, handle password hashing, and add request data validation libraries (e.g., Zod or Joi) in Express.
+- Week 3: TypeScript Integration — Migrate your existing Express and Node.js concepts over to TypeScript, learning static typing, interfaces, and compiling typed code.
+- Week 4: Relational Databases &amp; Deployment — Learn basic SQL fundamentals (PostgreSQL), connect a relational database to a Node application, and deploy your complete backend API to a free-tier cloud host (such as Render or Vercel).
+
+5. Project recommendations
+- E-Commerce Backend API: Build a robust Node/Express/TypeScript backend featuring user authentication (JWT), product catalog management with MongoDB, order history stored in a PostgreSQL database, and comprehensive input validation.
+- Real-Time Chat or Notification Service: Build a backend using Express and WebSockets (Socket.io) with MongoDB persistence, featuring secure rooms, user sessions, and proper error handling.
+
+6. Sources
+- Backend Engineer Jobs for Freshers in India 2026 | Switchly - https://www.switchly.in/backend-engineer-jobs-for-freshers-india
+- 304 backend developer fresher Jobs in India, December 2026 | Glassdoor - https://www.glassdoor.com/Job/backend-developer-fresher-jobs-SRCH_IN115_KO0,25.htm
+- Backend Developer Fresher Career Guide India 2026 — Salary, Interview &amp; Resume | Jobion - https://jobion.in/career-guide/backend-developer-fresher
+- 289 fresher backend developer jobs in India, December 2026 | Glassdoor - https://www.glassdoor.co.in/Job/india-fresher-backend-developer-jobs-SRCH_IL.0,5_IN115_KO6,31.htm
+- Backend Developer Roadmap for Freshers in India (2026 Guide) | Job In A Week - https://jobinaweek.com/blog/backend-developer-roadmap-for-freshers-in-india
+- Hire Node.js Developers in India | Expert Node.js Developers - https://www.coherentlab.com/blog/hire-nodejs-developers-india
+- Backend Developer (Node.js / Express) — India | CareerScan - https://careerscan.in/jobs/backend-developer-node-js-express-muhgh2bt-80416-e080
+- Node.js Developer Jobs in India (2026): Skills &amp; Salary - https://onjob.io/blog/nodejs-developer-jobs-in-india-2026
+- Node.js Backend Development: Job Prospects — TalentoIndia - https://talentoindia.com/blog/backend-developer-jobs-node-python-java
+- Top Backend Developer Jobs in India – Java, Node, Python — TalentoIndia - https://talentoindia.com/blog/top-backend-developer-jobs-in-india-java-node-python</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - has all six sections</li><li class="pass">PASS - includes at least one source URL</li><li class="pass">PASS - end-of-bullet domain citations all appear in the Sources list</li><li class="pass">PASS - roadmap has Week 1..Week 4</li><li class="pass">PASS - backend-specific (SQL/Docker/APIs)</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:33:35.355Z INFO  [tool:start] tavily_search args={"query":"backend developer fresher job requirements India 2026"}
+2026-12-11T15:33:35.745Z INFO  [tool:end]   tavily_search -&gt; {"query":"backend developer fresher job requirements India 2026","results":[{"title":"Backend Engineer Jobs for Freshers in India 2026 | Switchly","url":"https://www.switchly.in/backend-engineer-jobs-for-freshers-india","domain":"switchly.in","content":"# Your... (6639 chars) (390 ms)
+2026-12-11T15:33:43.035Z INFO  [tool:start] tavily_search args={"query":"backend developer skills employers want India node js mongodb"}
+2026-12-11T15:33:45.503Z INFO  [tool:end]   tavily_search -&gt; {"query":"backend developer skills employers want India node js mongodb","results":[{"title":"Hire Node.js Developers in India | Expert Node.js Developers","url":"https://www.coherentlab.com/blog/hire-nodejs-developers-india","domain":"coherentlab.com","conten... (5977 chars) (2468 ms)
+2026-12-11T15:33:52.156Z INFO  [agent] finished: 2 tool call(s) [tavily_search, tavily_search]
+2026-12-11T15:33:52.156Z INFO  [search] 2 search(es): 2 ok, 0 failed, 10 unique URL(s) retrieved
+2026-12-11T15:33:52.156Z INFO  [search] retrieved URLs: https://www.switchly.in/backend-engineer-jobs-for-freshers-india , https://www.glassdoor.com/Job/backend-developer-fresher-jobs-SRCH_IN115_KO0,25.htm , https://jobion.in/career-guide/backend-developer-fresher , https://www.glassdoor.co.in/Job/india-fresher-backend-developer-jobs-SRCH_IL.0,5_IN115_KO6,31.htm , https://jobinaweek.com/blog/backend-developer-roadmap-for-freshers-in-india , https://www.coherentlab.com/blog/hire-nodejs-developers-india , https://careerscan.in/jobs/backend-developer-node-js-express-muhgh2bt-80416-e080 , https://onjob.io/blog/nodejs-developer-jobs-in-india-2026 , https://talentoindia.com/blog/backend-developer-jobs-node-python-java , https://talentoindia.com/blog/top-backend-developer-jobs-in-india-java-node-python
+2026-12-11T15:33:52.159Z INFO  [http] POST /career/analyze -&gt; 200 (17559 ms)</pre>
+</section>
+<section class="card" id="req-3">
+  <header><span class="num">#3</span> <b>AI Engineer with no AI skills (empty skills array)</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: AI Engineer, no AI skills -&gt; beginner-friendly plan</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "AI Engineer",
+  "currentSkills": [],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}</pre>
+  <div class="label">Response (13069 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">1. Current market requirements
+- Python programming (including libraries like Pandas, NumPy, and Scikit-learn) is mandatory for all entry-level AI roles (fueler.io, lumichats.com, aiiispune.org).
+- Core machine learning and deep learning fundamentals, along with frameworks like PyTorch or TensorFlow, are widely demanded (wininlifeacademy.com, lumichats.com, aiiispune.org).
+- Foundational data skills including SQL, data structures and algorithms, and statistics/linear algebra are essential for handling datasets (fueler.io, lumichats.com, aiiispune.org).
+- Modern generative AI stacks, such as LLM APIs, retrieval-augmented generation (RAG), vector databases, and orchestration frameworks (LangChain/LlamaIndex), are heavily sought after by employers (fueler.io, wininlifeacademy.com, faceprep.in).
+- Developer tools like Git, GitHub, and API creation using frameworks like FastAPI are standard requirements for deployment and teamwork (fueler.io, lumichats.com, faceprep.in).
+
+2. Existing strengths
+- As a complete beginner starting from scratch, there are currently no overlapping skills with the market requirements.
+
+3. Skill gaps and priorities
+- Python Programming &amp; Data Libraries: High priority - Absolute prerequisite for writing any machine learning code or interacting with AI libraries.
+- Machine Learning &amp; Deep Learning Basics: High priority - Needed to understand model training, evaluation, and PyTorch/TensorFlow.
+- SQL &amp; Data Handling: Medium priority - Essential for querying databases and preprocessing data for AI models.
+- Generative AI &amp; RAG Fundamentals: High priority - High-demand subfield in the current market offering strong entry-level opportunities.
+- Version Control (Git/GitHub): Medium priority - Required for portfolio building and collaborative team environments.
+
+4. 4-week learning roadmap
+- Week 1: Python fundamentals, basic data structures, NumPy, Pandas, and Git/GitHub setup.
+- Week 2: Exploratory data analysis, SQL basics, and core machine learning fundamentals using Scikit-learn.
+- Week 3: Deep learning introduction with PyTorch, basic model training, evaluation metrics, and API integration basics (FastAPI).
+- Week 4: Generative AI basics, prompt engineering, embedding concepts, vector databases, and building a basic RAG pipeline.
+
+5. Project recommendations
+- End-to-End Predictive ML Web App: Build a pipeline using a public dataset, train a Scikit-learn or PyTorch model, and serve it via a simple web interface using FastAPI, deployed with a clean Git repository.
+- Local RAG Chatbot with Vector Search: Build a document-based question-answering tool using an LLM API, a vector database (such as FAISS or Chroma), and a basic orchestration workflow to retrieve and ground answers in local text files.
+
+6. Sources
+- AI Engineer Salary in India 2026: Skills, Experience and Career Path - https://fueler.io/blog/ai-engineer-salary-in-india-skills-experience-and-career-path
+- Top AI Jobs for Freshers in India (2026): Roles, Skills &amp; Salaries - https://wininlifeacademy.com/ai-jobs-for-freshers-in-india
+- AI Engineer Salary India 2026: Real Numbers for BTech Freshers | LumiChats - https://lumichats.com/blog/ai-engineer-salary-india-2026-btech-freshers-guide
+- How AI Engineers Are Being Hired in India in 2026 — Skills, Salaries &amp; Top Companies - https://aiiispune.org/blogs/how-ai-engineers-are-hired-india-2026
+- AI Engineer vs Data Scientist vs ML Engineer in India 2026 - https://faceprep.in/article/ai-engineer-vs-data-scientist-vs-ml-engineer-indian-fresher-2026</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - has all six sections</li><li class="pass">PASS - includes at least one source URL</li><li class="pass">PASS - end-of-bullet domain citations all appear in the Sources list</li><li class="pass">PASS - starts from fundamentals (Python)</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:34:01.058Z INFO  [tool:start] tavily_search args={"query":"AI Engineer fresher job requirements India 2026 skills"}
+2026-12-11T15:34:04.748Z INFO  [tool:end]   tavily_search -&gt; {"query":"AI Engineer fresher job requirements India 2026 skills","results":[{"title":"AI Engineer Salary in India 2026: Skills, Experience and Career Path","url":"https://fueler.io/blog/ai-engineer-salary-in-india-skills-experience-and-career-path","domain":"... (5694 chars) (3690 ms)
+2026-12-11T15:34:13.242Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
+2026-12-11T15:34:13.243Z INFO  [search] 1 search(es): 1 ok, 0 failed, 5 unique URL(s) retrieved
+2026-12-11T15:34:13.243Z INFO  [search] retrieved URLs: https://fueler.io/blog/ai-engineer-salary-in-india-skills-experience-and-career-path , https://wininlifeacademy.com/ai-jobs-for-freshers-in-india , https://lumichats.com/blog/ai-engineer-salary-india-2026-btech-freshers-guide , https://aiiispune.org/blogs/how-ai-engineers-are-hired-india-2026 , https://faceprep.in/article/ai-engineer-vs-data-scientist-vs-ml-engineer-indian-fresher-2026
+2026-12-11T15:34:13.244Z INFO  [http] POST /career/analyze -&gt; 200 (13051 ms)</pre>
+</section>
+<section class="card" id="req-4">
+  <header><span class="num">#4</span> <b>Different location: Backend Developer in Berlin, Germany</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Different location -&gt; location-relevant research</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": [
+    "Java",
+    "Spring Boot"
+  ],
+  "experienceLevel": "Junior (1 year)",
+  "location": "Berlin, Germany"
+}</pre>
+  <div class="label">Response (14793 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">1. Current market requirements
+- Strong foundational knowledge in backend development languages and frameworks (Java/Spring Boot, Node.js, Python) (stepstone.de, de.indeed.com)
+- Proficiency in designing, building, and integrating RESTful APIs and business logic components (stepstone.de, de.indeed.com)
+- Experience with relational and non-relational databases (MySQL, PostgreSQL, MongoDB) and query optimization (de.indeed.com)
+- Familiarity with containerization and cloud infrastructure fundamentals (Docker, AWS, or similar cloud providers) (de.indeed.com)
+- Version control proficiency using Git and collaborative development workflows (stepstone.de, de.indeed.com)
+
+2. Existing strengths
+- Java
+- Spring Boot
+
+3. Skill gaps and priorities
+- Database Management &amp; ORM (PostgreSQL/MySQL &amp; Hibernate/JPA) — High priority: Essential for persisting state and handling data models in enterprise Java applications.
+- RESTful API Design &amp; Documentation (Spring MVC, OpenAPI/Swagger) — High priority: Required for building decoupled, well-documented backend services.
+- Containerization &amp; Deployment Basics (Docker) — Medium priority: Increasingly expected for local development and standard delivery pipelines.
+- Version Control &amp; Collaboration (Git workflows, CI/CD basics) — Medium priority: Crucial for working efficiently within a junior development team.
+
+4. 4-week learning roadmap
+- Week 1: Advanced Spring Boot &amp; Database Integration: Master Spring Data JPA, Hibernate, connection pooling, and relational database design (PostgreSQL) integrated with your Spring Boot applications.
+- Week 2: Robust REST API Design &amp; Testing: Focus on proper HTTP status codes, exception handling, data validation, and documenting APIs using OpenAPI/Swagger, alongside writing unit and integration tests with JUnit and Mockito.
+- Week 3: Containerization with Docker: Learn how to containerize Java/Spring Boot applications, write efficient Dockerfiles, and orchestrate multi-container setups using Docker Compose alongside a database.
+- Week 4: Professional Git Workflows &amp; Portfolio Polish: Strengthen Git branching strategies, pull request processes, CI/CD pipeline basics (GitHub Actions), and integrate your projects into a polished GitHub portfolio.
+
+5. Project recommendations
+- Enterprise Inventory &amp; Order Management System: A backend service built with Java and Spring Boot connected to a PostgreSQL database via Spring Data JPA. Features secure REST endpoints, comprehensive error handling, input validation, and unit tests using JUnit.
+- Containerized E-commerce Microservice with CI/CD: Take a Spring Boot service, containerize it using Docker and Docker Compose (including a database instance), and set up a basic GitHub Actions workflow to automatically run tests on push.
+
+6. Sources
+- Junior Backend Developer English Jobs in Berlin - 10. Dezember 2026 | Stellenangebote auf Indeed - https://de.indeed.com/q-junior-backend-developer-english-l-berlin-jobs.html
+- Junior Backend Developer Jobs in Berlin - 11. Dezember 2026 | Stellenangebote auf Indeed - https://de.indeed.com/q-junior-backend-developer-l-berlin-jobs.html
+- Junior Backend Developer: 360 Jobs &amp; Stellenangebote in Berlin | 10. Dez. 2026 - https://www.stepstone.de/jobs/junior-backend-developer/in-berlin
+- Junior Backend Engineer Jobs in Berlin - 8. Dezember 2026 | Stellenangebote auf Indeed - https://de.indeed.com/q-junior-backend-engineer-l-berlin-jobs.html
+- Junior Web Developer Jobs in Berlin - 9. Dezember 2026 | Stellenangebote auf Indeed - https://de.indeed.com/q-junior-web-developer-l-berlin-jobs.html</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - has all six sections</li><li class="pass">PASS - includes at least one source URL</li><li class="pass">PASS - end-of-bullet domain citations all appear in the Sources list</li><li class="pass">PASS - mentions Berlin/Germany</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:34:27.482Z INFO  [tool:start] tavily_search args={"query":"Backend Developer junior job requirements Berlin 2026"}
+2026-12-11T15:34:27.870Z INFO  [tool:end]   tavily_search -&gt; {"query":"Backend Developer junior job requirements Berlin 2026","results":[{"title":"Junior Backend Developer English Jobs in Berlin - 10. Dezember 2026 | Stellenangebote auf Indeed","url":"https://de.indeed.com/q-junior-backend-developer-english-l-berlin-job... (7266 chars) (388 ms)
+2026-12-11T15:34:36.038Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
+2026-12-11T15:34:36.039Z INFO  [search] 1 search(es): 1 ok, 0 failed, 5 unique URL(s) retrieved
+2026-12-11T15:34:36.039Z INFO  [search] retrieved URLs: https://de.indeed.com/q-junior-backend-developer-english-l-berlin-jobs.html , https://de.indeed.com/q-junior-backend-developer-l-berlin-jobs.html , https://www.stepstone.de/jobs/junior-backend-developer/in-berlin , https://de.indeed.com/q-junior-backend-engineer-l-berlin-jobs.html , https://de.indeed.com/q-junior-web-developer-l-berlin-jobs.html
+2026-12-11T15:34:36.041Z INFO  [http] POST /career/analyze -&gt; 200 (14781 ms)</pre>
+</section>
+<section class="card" id="req-5">
+  <header><span class="num">#5</span> <b>Bonus: weeksAvailable = 6 (Data Analyst)</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Bonus -&gt; roadmap adapts to weeksAvailable</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Data Analyst",
+  "currentSkills": [
+    "Excel"
+  ],
+  "experienceLevel": "Fresher",
+  "location": "Pune, India",
+  "weeksAvailable": 6
+}</pre>
+  <div class="label">Response (9377 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">1. Current market requirements
+- Strong command of SQL (joins, aggregations, subqueries) as a core filtering criterion for entry-level roles (cybersuccess.biz, dev.to)
+- Proficiency in data visualization and dashboarding tools such as Power BI or Tableau (placement-officer.com, jobhai.com)
+- Microsoft Excel proficiency (pivot tables, VLOOKUP, data cleaning) treated as a baseline requirement (cybersuccess.biz, dev.to)
+- Python fundamentals and libraries like Pandas and NumPy for handling structured data and basic automation (placement-officer.com, youtube.com)
+- Basic statistics, data cleaning methodologies, and business problem-solving mindset (placement-officer.com, cybersuccess.biz)
+
+2. Existing strengths
+- Excel: The student already possesses Microsoft Excel skills, which serves as a foundational baseline for data cleaning and reporting.
+
+3. Skill gaps and priorities
+- SQL: High priority - Essential for querying databases and represents the single biggest differentiator for securing interview calls.
+- Power BI / Tableau: High priority - Necessary for creating dashboards and visual reports demanded across entry-level listings.
+- Python (Pandas/NumPy): Medium priority - Increasingly expected for bridging standard reporting and advanced analytics roles.
+- Descriptive Statistics &amp; Business Problem Solving: Low priority - Important for framing analytical questions and communicating insights to stakeholders.
+
+4. 6-week learning roadmap
+- Week 1: Advanced Excel &amp; Introduction to SQL - Master pivot tables, lookup functions, and basic SQL commands (SELECT, WHERE, GROUP BY).
+- Week 2: Intermediate SQL - Practice complex joins, subqueries, aggregations, and window functions on real-world datasets.
+- Week 3: Data Visualization Fundamentals - Learn Power BI or Tableau, connect data sources, and build interactive dashboards.
+- Week 4: Advanced Dashboarding &amp; DAX - Build comprehensive business reports, implement basic DAX formulas, and refine visual storytelling.
+- Week 5: Python for Data Analysis - Learn Python basics, data structures, and Pandas/NumPy libraries for data cleaning and manipulation.
+- Week 6: Portfolio Integration &amp; Interview Prep - Combine SQL, Excel, and Power BI into 2 complete end-to-end portfolio projects and practice case studies.
+
+5. Project recommendations
+- Retail Sales &amp; Inventory Dashboard: Clean a raw transactional dataset using Excel and SQL, store it in a relational database, and build an interactive Power BI dashboard displaying regional sales, profit margins, and inventory bottlenecks.
+- Customer Churn Analysis: Use Python (Pandas) to clean and analyze a telecom customer dataset, extract exploratory insights, and summarize findings in a short report with visualization.
+
+6. Sources
+- Barclays Fresher Job Openings 2026 | Data Analyst Role in Pune (Apply Now) | Placement Officer ~ Placement Officer - https://www.placement-officer.com/2026/05/barclays-fresher-job-openings-2026-data.html
+- Entry-Level Data Analyst Jobs in Pune 2026 - https://www.cybersuccess.biz/entry-level-data-analyst-job
+- Entry-Level Data Analyst Jobs in Pune 2026: Roles, Skills, and Salary Expectations - DEV Community - https://dev.to/rohit_cs_730b68ec18a76a55/entry-level-data-analyst-jobs-in-pune-2026-roles-skills-and-salary-expectations-2pjp
+- 🚀 Nova Technologies Hiring 2026 | Data Analyst Fresher | ₹4.5–6.5 LPA | Off Campus Opportunity - https://www.youtube.com/watch?v=G4hbQVhIbq8
+- Data Analyst Jobs in Pune | Find Data Analyst Job Openings in Pune - Dec 02, 2026 - https://www.jobhai.com/data-analyst-jobs-in-pune-cjrl</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - has all six sections</li><li class="pass">PASS - includes at least one source URL</li><li class="pass">PASS - end-of-bullet domain citations all appear in the Sources list</li><li class="pass">PASS - roadmap has Week 1..Week 6</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:34:47.879Z INFO  [tool:start] tavily_search args={"query":"Data Analyst fresher job requirements Pune 2026 skills"}
+2026-12-11T15:34:48.456Z INFO  [tool:end]   tavily_search -&gt; {"query":"Data Analyst fresher job requirements Pune 2026 skills","results":[{"title":"Barclays Fresher Job Openings 2026 | Data Analyst Role in Pune (Apply Now) | Placement Officer ~ Placement Officer","url":"https://www.placement-officer.com/2026/05/barclays... (7634 chars) (577 ms)
+2026-12-11T15:34:53.420Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
+2026-12-11T15:34:53.421Z INFO  [search] 1 search(es): 1 ok, 0 failed, 5 unique URL(s) retrieved
+2026-12-11T15:34:53.421Z INFO  [search] retrieved URLs: https://www.placement-officer.com/2026/05/barclays-fresher-job-openings-2026-data.html , https://www.cybersuccess.biz/entry-level-data-analyst-job , https://dev.to/rohit_cs_730b68ec18a76a55/entry-level-data-analyst-jobs-in-pune-2026-roles-skills-and-salary-expectations-2pjp , https://www.youtube.com/watch?v=G4hbQVhIbq8 , https://www.jobhai.com/data-analyst-jobs-in-pune-cjrl
+2026-12-11T15:34:53.423Z INFO  [http] POST /career/analyze -&gt; 200 (9357 ms)</pre>
+</section>
+<section class="card" id="req-6">
+  <header><span class="num">#6</span> <b>Missing target role</b><span class="badge s4">HTTP 400</span></header>
+  <div class="acc">Acceptance: Missing target role -&gt; HTTP 400</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /career/analyze
+Content-Type: application/json
+
+{
+  "currentSkills": [
+    "JavaScript"
+  ],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}</pre>
+  <div class="label">Response (14 ms)</div>
+  <pre class="resp">{
+  "error": "Invalid request body",
+  "details": [
+    {
+      "field": "targetRole",
+      "message": "targetRole is required and must be a string"
+    }
+  ]
+}</pre>
+  
+  
+</section>
+<section class="card" id="req-7">
+  <header><span class="num">#7</span> <b>currentSkills is a string, not an array</b><span class="badge s4">HTTP 400</span></header>
+  <div class="acc">Acceptance: currentSkills must be an array of strings -&gt; 400</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": "JavaScript, Node.js",
+  "experienceLevel": "Fresher",
+  "location": "India"
+}</pre>
+  <div class="label">Response (3 ms)</div>
+  <pre class="resp">{
+  "error": "Invalid request body",
+  "details": [
+    {
+      "field": "currentSkills",
+      "message": "currentSkills is required and must be an array of strings (it may be empty)"
+    }
+  ]
+}</pre>
+  
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:35:01.447Z INFO  [http] POST /career/analyze -&gt; 400 (6 ms)</pre>
+</section>
+<section class="card" id="req-8">
+  <header><span class="num">#8</span> <b>Invalid weeksAvailable (bonus field)</b><span class="badge s4">HTTP 400</span></header>
+  <div class="acc">Acceptance: weeksAvailable validated -&gt; 400</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": [],
+  "experienceLevel": "Fresher",
+  "location": "India",
+  "weeksAvailable": 0
+}</pre>
+  <div class="label">Response (4 ms)</div>
+  <pre class="resp">{
+  "error": "Invalid request body",
+  "details": [
+    {
+      "field": "weeksAvailable",
+      "message": "weeksAvailable must be at least 1"
+    }
+  ]
+}</pre>
+  
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:35:01.450Z INFO  [http] POST /career/analyze -&gt; 400 (1 ms)
+2026-12-11T15:35:01.455Z INFO  [http] POST /career/analyze -&gt; 400 (2 ms)</pre>
+</section></body></html>
