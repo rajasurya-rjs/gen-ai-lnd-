@@ -1,0 +1,90 @@
+2026-12-11T14:06:55.630Z INFO  Smart Expense Assistant listening on http://localhost:4105 (model: gemini-2.5-flash, tools: get_total_expenses, get_category_expenses, get_expense_breakdown, get_budget_status, add_expense)
+
+===== [evidence] Request 1: How much have I spent? =====
+2026-12-11T14:06:55.708Z INFO  [http] GET /health -> 200 (3 ms)
+2026-12-11T14:06:57.012Z INFO  [tool:start] get_total_expenses args={}
+2026-12-11T14:06:57.068Z INFO  [tool:end]   get_total_expenses -> {"currency":"INR","totalSpent":13500,"formatted":"INR 13,500","expenseCount":10} (56 ms)
+2026-12-11T14:07:06.357Z INFO  [agent] finished: 1 tool call(s) [get_total_expenses]
+2026-12-11T14:07:06.357Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:06.358Z INFO  [http] POST /expenses/chat -> 200 (10641 ms)
+
+===== [evidence] Request 2: How much did I spend on food? =====
+2026-12-11T14:07:13.339Z INFO  [tool:start] get_category_expenses args={"category":"food"}
+2026-12-11T14:07:13.340Z INFO  [tool:end]   get_category_expenses -> {"found":true,"category":"food","currency":"INR","total":2200,"formatted":"INR 2,200","entries":3,"shareOfTotalPercent":16.3} (2 ms)
+2026-12-11T14:07:16.551Z INFO  [agent] finished: 1 tool call(s) [get_category_expenses]
+2026-12-11T14:07:16.551Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:16.552Z INFO  [http] POST /expenses/chat -> 200 (4164 ms)
+
+===== [evidence] Request 3: Which category is highest? =====
+2026-12-11T14:07:23.532Z INFO  [tool:start] get_expense_breakdown args={}
+2026-12-11T14:07:23.534Z INFO  [tool:end]   get_expense_breakdown -> {"currency":"INR","totalSpent":13500,"categories":[{"category":"shopping","total":5500,"entries":2,"formatted":"INR 5,500","sharePercent":40.7},{"category":"entertainment","total":2200,"entries":2,"formatted":"INR 2,200","sharePercent":16.3},{"category":"food"... (550 chars) (2 ms)
+2026-12-11T14:07:24.708Z INFO  [agent] finished: 1 tool call(s) [get_expense_breakdown]
+2026-12-11T14:07:24.709Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:24.712Z INFO  [http] POST /expenses/chat -> 200 (2135 ms)
+
+===== [evidence] Request 4: How much budget remains? =====
+2026-12-11T14:07:34.952Z INFO  [tool:start] get_budget_status args={}
+2026-12-11T14:07:34.958Z INFO  [tool:end]   get_budget_status -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"formatted":{"monthlyBudget":"INR 20,000","totalSpent":"INR 13,500","remaining":"INR 6,500"},"percentUsed":67.5,"overBudget":false} (6 ms)
+2026-12-11T14:07:37.573Z INFO  [agent] finished: 1 tool call(s) [get_budget_status]
+2026-12-11T14:07:37.573Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:37.580Z INFO  [http] POST /expenses/chat -> 200 (6768 ms)
+
+===== [evidence] Request 5: Can I spend another INR 8,000? =====
+2026-12-11T14:07:44.974Z INFO  [tool:start] get_budget_status args={"proposedAmount":8000}
+2026-12-11T14:07:44.977Z INFO  [tool:end]   get_budget_status -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"formatted":{"monthlyBudget":"INR 20,000","totalSpent":"INR 13,500","remaining":"INR 6,500"},"percentUsed":67.5,"overBudget":false,"proposedAmount":8000,"remainingAfterProposed":-1500,... (423 chars) (3 ms)
+2026-12-11T14:07:46.175Z INFO  [agent] finished: 1 tool call(s) [get_budget_status]
+2026-12-11T14:07:46.175Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:46.177Z INFO  [http] POST /expenses/chat -> 200 (2548 ms)
+
+===== [evidence] Request 6: How can I reduce expenses? =====
+2026-12-11T14:07:55.704Z INFO  [tool:start] get_expense_breakdown args={}
+2026-12-11T14:07:55.716Z INFO  [tool:end]   get_expense_breakdown -> {"currency":"INR","totalSpent":13500,"categories":[{"category":"shopping","total":5500,"entries":2,"formatted":"INR 5,500","sharePercent":40.7},{"category":"entertainment","total":2200,"entries":2,"formatted":"INR 2,200","sharePercent":16.3},{"category":"food"... (550 chars) (12 ms)
+2026-12-11T14:07:58.214Z INFO  [agent] finished: 1 tool call(s) [get_expense_breakdown]
+2026-12-11T14:07:58.214Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:58.217Z INFO  [http] POST /expenses/chat -> 200 (5971 ms)
+
+===== [evidence] Request 7: How much did I spend on rent? =====
+2026-12-11T14:08:05.208Z INFO  [tool:start] get_category_expenses args={"category":"rent"}
+2026-12-11T14:08:05.208Z INFO  [tool:end]   get_category_expenses -> {"found":false,"category":"rent","message":"No expenses are recorded in the category \"rent\".","knownCategories":["food","travel","shopping","entertainment","utilities"]} (0 ms)
+2026-12-11T14:08:06.162Z INFO  [agent] finished: 1 tool call(s) [get_category_expenses]
+2026-12-11T14:08:06.162Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:08:06.163Z INFO  [http] POST /expenses/chat -> 200 (1923 ms)
+
+===== [evidence] Request 8: Combined: highest category and budget left (contract example) =====
+2026-12-11T14:08:13.795Z INFO  [tool:start] get_expense_breakdown args={}
+2026-12-11T14:08:13.796Z INFO  [tool:start] get_budget_status args={}
+2026-12-11T14:08:13.796Z INFO  [tool:end]   get_expense_breakdown -> {"currency":"INR","totalSpent":13500,"categories":[{"category":"shopping","total":5500,"entries":2,"formatted":"INR 5,500","sharePercent":40.7},{"category":"entertainment","total":2200,"entries":2,"formatted":"INR 2,200","sharePercent":16.3},{"category":"food"... (550 chars) (1 ms)
+2026-12-11T14:08:13.796Z INFO  [tool:end]   get_budget_status -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"formatted":{"monthlyBudget":"INR 20,000","totalSpent":"INR 13,500","remaining":"INR 6,500"},"percentUsed":67.5,"overBudget":false} (0 ms)
+2026-12-11T14:08:14.844Z INFO  [agent] finished: 2 tool call(s) [get_expense_breakdown, get_budget_status]
+2026-12-11T14:08:14.844Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:08:14.846Z INFO  [http] POST /expenses/chat -> 200 (2666 ms)
+
+===== [evidence] Request 9: Bonus: add expense WITHOUT authorization =====
+2026-12-11T14:08:24.071Z INFO  [tool:start] add_expense args={"category":"food","amount":300}
+2026-12-11T14:08:24.072Z INFO  [tool:end]   add_expense -> {"added":false,"status":"authorization_required","message":"Not saved. Changing expense data needs explicit confirmation: resend the request with \"allowExpenseChanges\": true."} (1 ms)
+2026-12-11T14:08:26.196Z INFO  [agent] finished: 1 tool call(s) [add_expense]
+2026-12-11T14:08:26.196Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:08:26.201Z INFO  [http] POST /expenses/chat -> 200 (5329 ms)
+
+===== [evidence] Request 10: Bonus: add expense WITH allowExpenseChanges=true =====
+2026-12-11T14:08:34.280Z INFO  [tool:start] add_expense args={"category":"food","amount":300}
+2026-12-11T14:08:34.283Z INFO  [tool:end]   add_expense -> {"added":true,"expense":{"id":11,"category":"food","amount":300},"note":"Saved in memory only; all added expenses are lost when the server restarts.","updatedTotals":{"monthlyBudget":"INR 20,000","totalSpent":"INR 13,800","remaining":"INR 6,200"}} (3 ms)
+2026-12-11T14:08:35.443Z INFO  [agent] finished: 1 tool call(s) [add_expense]
+2026-12-11T14:08:35.443Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:08:35.444Z INFO  [http] POST /expenses/chat -> 200 (3224 ms)
+
+===== [evidence] Request 11: Bonus: total after the authorized add =====
+2026-12-11T14:08:42.510Z INFO  [tool:start] get_total_expenses args={}
+2026-12-11T14:08:42.511Z INFO  [tool:end]   get_total_expenses -> {"currency":"INR","totalSpent":13800,"formatted":"INR 13,800","expenseCount":11} (1 ms)
+2026-12-11T14:08:45.481Z INFO  [agent] finished: 1 tool call(s) [get_total_expenses]
+2026-12-11T14:08:45.481Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:08:45.482Z INFO  [http] POST /expenses/chat -> 200 (4019 ms)
+
+===== [evidence] Request 12: Empty prompt =====
+
+===== [evidence] Request 13: allowExpenseChanges as a string =====
+2026-12-11T14:08:51.561Z INFO  [http] POST /expenses/chat -> 400 (48 ms)
+
+===== [evidence] Request 14: Malformed JSON =====
+2026-12-11T14:08:51.571Z INFO  [http] POST /expenses/chat -> 400 (3 ms)
+2026-12-11T14:08:51.595Z INFO  [http] POST /expenses/chat -> 400 (11 ms)

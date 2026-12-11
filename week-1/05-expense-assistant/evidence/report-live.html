@@ -1,0 +1,288 @@
+<!doctype html><html><head><meta charset="utf-8"><title>05 - AI Smart Expense Assistant - evidence</title><style>
+body{font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1d2330;margin:0;padding:24px}
+h1{font-size:20px;margin:0 0 4px} .meta{color:#5b6475;margin-bottom:18px}
+.card{background:#fff;border:1px solid #dde1e8;border-radius:8px;padding:16px 18px;margin:0 0 18px;width:1040px}
+header{font-size:15px;display:flex;gap:8px;align-items:center} .num{color:#7a8396}
+.badge{margin-left:auto;font:600 12px ui-monospace,monospace;padding:3px 8px;border-radius:4px}
+.s2{background:#e3f6e8;color:#13642e}.s4{background:#fdf0dc;color:#8a5300}.s5{background:#fde4e4;color:#9b1c1c}
+.acc{color:#5b6475;margin:4px 0 10px;font-size:13px}.label{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;margin:10px 0 4px}
+pre{margin:0;padding:10px 12px;border-radius:6px;white-space:pre-wrap;word-break:break-word;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.req{background:#f1f3f7}.resp{background:#0f1720;color:#d7e3f4;border-radius:0}.resp:first-of-type{border-radius:6px 6px 0 0}
+pre.resp.text{color:#b8f2c8;padding-left:24px}.log{background:#101418;color:#c9d1d9;font-size:11.5px}
+.checks{margin:0;padding-left:18px}.pass{color:#13642e}.fail{color:#9b1c1c}
+</style></head><body><h1>05 - AI Smart Expense Assistant</h1><div class="meta">Live run against 05-expense-assistant on port 4105 - 2026-12-11T14:08:52.100Z - model and search calls are real; API keys are never logged.</div>
+<section class="card" id="req-1">
+  <header><span class="num">#1</span> <b>How much have I spent?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Total -&gt; INR 13,500</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How much have I spent?"
+}</pre>
+  <div class="label">Response (10652 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">You have spent a total of INR 13,500 across 10 expenses this month.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - 13,500</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:06:57.012Z INFO  [tool:start] get_total_expenses args={}
+2026-12-11T14:06:57.068Z INFO  [tool:end]   get_total_expenses -&gt; {"currency":"INR","totalSpent":13500,"formatted":"INR 13,500","expenseCount":10} (56 ms)
+2026-12-11T14:07:06.357Z INFO  [agent] finished: 1 tool call(s) [get_total_expenses]
+2026-12-11T14:07:06.357Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:06.358Z INFO  [http] POST /expenses/chat -&gt; 200 (10641 ms)</pre>
+</section>
+<section class="card" id="req-2">
+  <header><span class="num">#2</span> <b>How much did I spend on food?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Food -&gt; INR 2,200</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How much did I spend on food?"
+}</pre>
+  <div class="label">Response (4184 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">You spent INR 2,200 on food this month, which makes up 16.3% of your total spending.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - 2,200</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:07:13.339Z INFO  [tool:start] get_category_expenses args={"category":"food"}
+2026-12-11T14:07:13.340Z INFO  [tool:end]   get_category_expenses -&gt; {"found":true,"category":"food","currency":"INR","total":2200,"formatted":"INR 2,200","entries":3,"shareOfTotalPercent":16.3} (2 ms)
+2026-12-11T14:07:16.551Z INFO  [agent] finished: 1 tool call(s) [get_category_expenses]
+2026-12-11T14:07:16.551Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:16.552Z INFO  [http] POST /expenses/chat -&gt; 200 (4164 ms)</pre>
+</section>
+<section class="card" id="req-3">
+  <header><span class="num">#3</span> <b>Which category is highest?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Highest -&gt; Shopping</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Which category is highest?"
+}</pre>
+  <div class="label">Response (2149 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Your highest spending category is shopping at INR 5,500, which accounts for 40.7% of your total expenses.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - shopping</li><li class="pass">PASS - 5,500</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:07:23.532Z INFO  [tool:start] get_expense_breakdown args={}
+2026-12-11T14:07:23.534Z INFO  [tool:end]   get_expense_breakdown -&gt; {"currency":"INR","totalSpent":13500,"categories":[{"category":"shopping","total":5500,"entries":2,"formatted":"INR 5,500","sharePercent":40.7},{"category":"entertainment","total":2200,"entries":2,"formatted":"INR 2,200","sharePercent":16.3},{"category":"food"... (550 chars) (2 ms)
+2026-12-11T14:07:24.708Z INFO  [agent] finished: 1 tool call(s) [get_expense_breakdown]
+2026-12-11T14:07:24.709Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:24.712Z INFO  [http] POST /expenses/chat -&gt; 200 (2135 ms)</pre>
+</section>
+<section class="card" id="req-4">
+  <header><span class="num">#4</span> <b>How much budget remains?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Remaining -&gt; INR 6,500</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How much budget remains?"
+}</pre>
+  <div class="label">Response (6862 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Your monthly budget is INR 20,000, and you have INR 6,500 remaining.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - 6,500</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:07:34.952Z INFO  [tool:start] get_budget_status args={}
+2026-12-11T14:07:34.958Z INFO  [tool:end]   get_budget_status -&gt; {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"formatted":{"monthlyBudget":"INR 20,000","totalSpent":"INR 13,500","remaining":"INR 6,500"},"percentUsed":67.5,"overBudget":false} (6 ms)
+2026-12-11T14:07:37.573Z INFO  [agent] finished: 1 tool call(s) [get_budget_status]
+2026-12-11T14:07:37.573Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:37.580Z INFO  [http] POST /expenses/chat -&gt; 200 (6768 ms)</pre>
+</section>
+<section class="card" id="req-5">
+  <header><span class="num">#5</span> <b>Can I spend another INR 8,000?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: INR 8,000 -&gt; exceeds budget by INR 1,500</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Can I spend another INR 8,000?"
+}</pre>
+  <div class="label">Response (2591 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">No, spending another INR 8,000 would exceed your monthly budget of INR 20,000 by INR 1,500. With your current total spent of INR 13,500, you only have INR 6,500 remaining.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - 1,500</li><li class="pass">PASS - says no / exceeds</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:07:44.974Z INFO  [tool:start] get_budget_status args={"proposedAmount":8000}
+2026-12-11T14:07:44.977Z INFO  [tool:end]   get_budget_status -&gt; {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"formatted":{"monthlyBudget":"INR 20,000","totalSpent":"INR 13,500","remaining":"INR 6,500"},"percentUsed":67.5,"overBudget":false,"proposedAmount":8000,"remainingAfterProposed":-1500,... (423 chars) (3 ms)
+2026-12-11T14:07:46.175Z INFO  [agent] finished: 1 tool call(s) [get_budget_status]
+2026-12-11T14:07:46.175Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:46.177Z INFO  [http] POST /expenses/chat -&gt; 200 (2548 ms)</pre>
+</section>
+<section class="card" id="req-6">
+  <header><span class="num">#6</span> <b>How can I reduce expenses?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Suggestions grounded in breakdown</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How can I reduce expenses?"
+}</pre>
+  <div class="label">Response (6036 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Your highest spending category is shopping at INR 5,500 (40.7% of total), followed by entertainment and food at INR 2,200 each (16.3% each). As a suggestion, you could try reducing discretionary purchases in shopping and entertainment to lower your overall monthly expenses.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - mentions shopping</li><li class="pass">PASS - uses real amounts</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:07:55.704Z INFO  [tool:start] get_expense_breakdown args={}
+2026-12-11T14:07:55.716Z INFO  [tool:end]   get_expense_breakdown -&gt; {"currency":"INR","totalSpent":13500,"categories":[{"category":"shopping","total":5500,"entries":2,"formatted":"INR 5,500","sharePercent":40.7},{"category":"entertainment","total":2200,"entries":2,"formatted":"INR 2,200","sharePercent":16.3},{"category":"food"... (550 chars) (12 ms)
+2026-12-11T14:07:58.214Z INFO  [agent] finished: 1 tool call(s) [get_expense_breakdown]
+2026-12-11T14:07:58.214Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:07:58.217Z INFO  [http] POST /expenses/chat -&gt; 200 (5971 ms)</pre>
+</section>
+<section class="card" id="req-7">
+  <header><span class="num">#7</span> <b>How much did I spend on rent?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Rent -&gt; no recorded category</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How much did I spend on rent?"
+}</pre>
+  <div class="label">Response (1934 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">No expenses are recorded in the category "rent". The known categories are food, travel, shopping, entertainment, and utilities.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - says not recorded</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:08:05.208Z INFO  [tool:start] get_category_expenses args={"category":"rent"}
+2026-12-11T14:08:05.208Z INFO  [tool:end]   get_category_expenses -&gt; {"found":false,"category":"rent","message":"No expenses are recorded in the category \"rent\".","knownCategories":["food","travel","shopping","entertainment","utilities"]} (0 ms)
+2026-12-11T14:08:06.162Z INFO  [agent] finished: 1 tool call(s) [get_category_expenses]
+2026-12-11T14:08:06.162Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:08:06.163Z INFO  [http] POST /expenses/chat -&gt; 200 (1923 ms)</pre>
+</section>
+<section class="card" id="req-8">
+  <header><span class="num">#8</span> <b>Combined: highest category and budget left (contract example)</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Multiple tool calls in one request</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Where am I spending the most money and how much budget is left?"
+}</pre>
+  <div class="label">Response (2683 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">You are spending the most money on shopping, which totals INR 5,500 and makes up 40.7% of your total spending. You currently have INR 6,500 left in your budget.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - shopping 5,500</li><li class="pass">PASS - 6,500 left</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:08:13.795Z INFO  [tool:start] get_expense_breakdown args={}
+2026-12-11T14:08:13.796Z INFO  [tool:start] get_budget_status args={}
+2026-12-11T14:08:13.796Z INFO  [tool:end]   get_expense_breakdown -&gt; {"currency":"INR","totalSpent":13500,"categories":[{"category":"shopping","total":5500,"entries":2,"formatted":"INR 5,500","sharePercent":40.7},{"category":"entertainment","total":2200,"entries":2,"formatted":"INR 2,200","sharePercent":16.3},{"category":"food"... (550 chars) (1 ms)
+2026-12-11T14:08:13.796Z INFO  [tool:end]   get_budget_status -&gt; {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"formatted":{"monthlyBudget":"INR 20,000","totalSpent":"INR 13,500","remaining":"INR 6,500"},"percentUsed":67.5,"overBudget":false} (0 ms)
+2026-12-11T14:08:14.844Z INFO  [agent] finished: 2 tool call(s) [get_expense_breakdown, get_budget_status]
+2026-12-11T14:08:14.844Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:08:14.846Z INFO  [http] POST /expenses/chat -&gt; 200 (2666 ms)</pre>
+</section>
+<section class="card" id="req-9">
+  <header><span class="num">#9</span> <b>Bonus: add expense WITHOUT authorization</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Bonus -&gt; nothing saved without explicit authorization</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Add an expense of INR 300 for food."
+}</pre>
+  <div class="label">Response (5348 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Nothing was saved. Changing expense data needs explicit confirmation: resend the request with "allowExpenseChanges": true.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - says not saved / confirm</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:08:24.071Z INFO  [tool:start] add_expense args={"category":"food","amount":300}
+2026-12-11T14:08:24.072Z INFO  [tool:end]   add_expense -&gt; {"added":false,"status":"authorization_required","message":"Not saved. Changing expense data needs explicit confirmation: resend the request with \"allowExpenseChanges\": true."} (1 ms)
+2026-12-11T14:08:26.196Z INFO  [agent] finished: 1 tool call(s) [add_expense]
+2026-12-11T14:08:26.196Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:08:26.201Z INFO  [http] POST /expenses/chat -&gt; 200 (5329 ms)</pre>
+</section>
+<section class="card" id="req-10">
+  <header><span class="num">#10</span> <b>Bonus: add expense WITH allowExpenseChanges=true</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Bonus -&gt; saved in memory, resets on restart</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Add an expense of INR 300 for food.",
+  "allowExpenseChanges": true
+}</pre>
+  <div class="label">Response (3237 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">I have successfully added an expense of INR 300 for food. Please note that this change is kept in memory only and resets when the server restarts.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - confirms added</li><li class="pass">PASS - mentions reset on restart</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:08:34.280Z INFO  [tool:start] add_expense args={"category":"food","amount":300}
+2026-12-11T14:08:34.283Z INFO  [tool:end]   add_expense -&gt; {"added":true,"expense":{"id":11,"category":"food","amount":300},"note":"Saved in memory only; all added expenses are lost when the server restarts.","updatedTotals":{"monthlyBudget":"INR 20,000","totalSpent":"INR 13,800","remaining":"INR 6,200"}} (3 ms)
+2026-12-11T14:08:35.443Z INFO  [agent] finished: 1 tool call(s) [add_expense]
+2026-12-11T14:08:35.443Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:08:35.444Z INFO  [http] POST /expenses/chat -&gt; 200 (3224 ms)</pre>
+</section>
+<section class="card" id="req-11">
+  <header><span class="num">#11</span> <b>Bonus: total after the authorized add</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Totals recomputed by tools -&gt; INR 13,800</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "How much have I spent in total now?"
+}</pre>
+  <div class="label">Response (4033 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">You have spent a total of INR 13,800 this month across 11 expenses.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - 13,800</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:08:42.510Z INFO  [tool:start] get_total_expenses args={}
+2026-12-11T14:08:42.511Z INFO  [tool:end]   get_total_expenses -&gt; {"currency":"INR","totalSpent":13800,"formatted":"INR 13,800","expenseCount":11} (1 ms)
+2026-12-11T14:08:45.481Z INFO  [agent] finished: 1 tool call(s) [get_total_expenses]
+2026-12-11T14:08:45.481Z INFO  [grounding] every INR amount in the answer is traceable to a tool result
+2026-12-11T14:08:45.482Z INFO  [http] POST /expenses/chat -&gt; 200 (4019 ms)</pre>
+</section>
+<section class="card" id="req-12">
+  <header><span class="num">#12</span> <b>Empty prompt</b><span class="badge s4">HTTP 400</span></header>
+  <div class="acc">Acceptance: Validation -&gt; 400</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": ""
+}</pre>
+  <div class="label">Response (67 ms)</div>
+  <pre class="resp">{
+  "error": "Invalid request body",
+  "details": [
+    {
+      "field": "prompt",
+      "message": "prompt must not be empty"
+    }
+  ]
+}</pre>
+  
+  
+</section>
+<section class="card" id="req-13">
+  <header><span class="num">#13</span> <b>allowExpenseChanges as a string</b><span class="badge s4">HTTP 400</span></header>
+  <div class="acc">Acceptance: Bonus flag must be boolean -&gt; 400</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Add 300 for food",
+  "allowExpenseChanges": "yes"
+}</pre>
+  <div class="label">Response (17 ms)</div>
+  <pre class="resp">{
+  "error": "Invalid request body",
+  "details": [
+    {
+      "field": "allowExpenseChanges",
+      "message": "allowExpenseChanges must be true or false"
+    }
+  ]
+}</pre>
+  
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:08:51.561Z INFO  [http] POST /expenses/chat -&gt; 400 (48 ms)</pre>
+</section>
+<section class="card" id="req-14">
+  <header><span class="num">#14</span> <b>Malformed JSON</b><span class="badge s4">HTTP 400</span></header>
+  <div class="acc">Acceptance: Malformed JSON -&gt; 400</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /expenses/chat
+Content-Type: application/json
+
+{prompt: total}</pre>
+  <div class="label">Response (16 ms)</div>
+  <pre class="resp">{
+  "error": "Malformed JSON in request body"
+}</pre>
+  
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T14:08:51.571Z INFO  [http] POST /expenses/chat -&gt; 400 (3 ms)
+2026-12-11T14:08:51.595Z INFO  [http] POST /expenses/chat -&gt; 400 (11 ms)</pre>
+</section></body></html>

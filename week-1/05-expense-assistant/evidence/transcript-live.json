@@ -1,0 +1,333 @@
+{
+  "app": "05-expense-assistant",
+  "label": "live",
+  "port": 4105,
+  "generatedAt": "2026-12-11T14:08:52.100Z",
+  "results": [
+    {
+      "n": 1,
+      "name": "How much have I spent?",
+      "acceptance": "Total -> INR 13,500",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"How much have I spent?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 10652,
+      "attempts": 1,
+      "response": {
+        "response": "You have spent a total of INR 13,500 across 10 expenses this month."
+      },
+      "checks": [
+        {
+          "desc": "13,500",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "How much did I spend on food?",
+      "acceptance": "Food -> INR 2,200",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"How much did I spend on food?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 4184,
+      "attempts": 1,
+      "response": {
+        "response": "You spent INR 2,200 on food this month, which makes up 16.3% of your total spending."
+      },
+      "checks": [
+        {
+          "desc": "2,200",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Which category is highest?",
+      "acceptance": "Highest -> Shopping",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"Which category is highest?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 2149,
+      "attempts": 1,
+      "response": {
+        "response": "Your highest spending category is shopping at INR 5,500, which accounts for 40.7% of your total expenses."
+      },
+      "checks": [
+        {
+          "desc": "shopping",
+          "ok": true
+        },
+        {
+          "desc": "5,500",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "How much budget remains?",
+      "acceptance": "Remaining -> INR 6,500",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"How much budget remains?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 6862,
+      "attempts": 1,
+      "response": {
+        "response": "Your monthly budget is INR 20,000, and you have INR 6,500 remaining."
+      },
+      "checks": [
+        {
+          "desc": "6,500",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Can I spend another INR 8,000?",
+      "acceptance": "INR 8,000 -> exceeds budget by INR 1,500",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"Can I spend another INR 8,000?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 2591,
+      "attempts": 1,
+      "response": {
+        "response": "No, spending another INR 8,000 would exceed your monthly budget of INR 20,000 by INR 1,500. With your current total spent of INR 13,500, you only have INR 6,500 remaining."
+      },
+      "checks": [
+        {
+          "desc": "1,500",
+          "ok": true
+        },
+        {
+          "desc": "says no / exceeds",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "How can I reduce expenses?",
+      "acceptance": "Suggestions grounded in breakdown",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"How can I reduce expenses?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 6036,
+      "attempts": 1,
+      "response": {
+        "response": "Your highest spending category is shopping at INR 5,500 (40.7% of total), followed by entertainment and food at INR 2,200 each (16.3% each). As a suggestion, you could try reducing discretionary purchases in shopping and entertainment to lower your overall monthly expenses."
+      },
+      "checks": [
+        {
+          "desc": "mentions shopping",
+          "ok": true
+        },
+        {
+          "desc": "uses real amounts",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "How much did I spend on rent?",
+      "acceptance": "Rent -> no recorded category",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"How much did I spend on rent?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 1934,
+      "attempts": 1,
+      "response": {
+        "response": "No expenses are recorded in the category \"rent\". The known categories are food, travel, shopping, entertainment, and utilities."
+      },
+      "checks": [
+        {
+          "desc": "says not recorded",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Combined: highest category and budget left (contract example)",
+      "acceptance": "Multiple tool calls in one request",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"Where am I spending the most money and how much budget is left?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 2683,
+      "attempts": 1,
+      "response": {
+        "response": "You are spending the most money on shopping, which totals INR 5,500 and makes up 40.7% of your total spending. You currently have INR 6,500 left in your budget."
+      },
+      "checks": [
+        {
+          "desc": "shopping 5,500",
+          "ok": true
+        },
+        {
+          "desc": "6,500 left",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "name": "Bonus: add expense WITHOUT authorization",
+      "acceptance": "Bonus -> nothing saved without explicit authorization",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"Add an expense of INR 300 for food.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 5348,
+      "attempts": 1,
+      "response": {
+        "response": "Nothing was saved. Changing expense data needs explicit confirmation: resend the request with \"allowExpenseChanges\": true."
+      },
+      "checks": [
+        {
+          "desc": "says not saved / confirm",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "name": "Bonus: add expense WITH allowExpenseChanges=true",
+      "acceptance": "Bonus -> saved in memory, resets on restart",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"Add an expense of INR 300 for food.\",\"allowExpenseChanges\":true}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 3237,
+      "attempts": 1,
+      "response": {
+        "response": "I have successfully added an expense of INR 300 for food. Please note that this change is kept in memory only and resets when the server restarts."
+      },
+      "checks": [
+        {
+          "desc": "confirms added",
+          "ok": true
+        },
+        {
+          "desc": "mentions reset on restart",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "name": "Bonus: total after the authorized add",
+      "acceptance": "Totals recomputed by tools -> INR 13,800",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"How much have I spent in total now?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 4033,
+      "attempts": 1,
+      "response": {
+        "response": "You have spent a total of INR 13,800 this month across 11 expenses."
+      },
+      "checks": [
+        {
+          "desc": "13,800",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "name": "Empty prompt",
+      "acceptance": "Validation -> 400",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"\"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 67,
+      "attempts": 1,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "prompt",
+            "message": "prompt must not be empty"
+          }
+        ]
+      },
+      "checks": []
+    },
+    {
+      "n": 13,
+      "name": "allowExpenseChanges as a string",
+      "acceptance": "Bonus flag must be boolean -> 400",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{\"prompt\":\"Add 300 for food\",\"allowExpenseChanges\":\"yes\"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 17,
+      "attempts": 1,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "allowExpenseChanges",
+            "message": "allowExpenseChanges must be true or false"
+          }
+        ]
+      },
+      "checks": []
+    },
+    {
+      "n": 14,
+      "name": "Malformed JSON",
+      "acceptance": "Malformed JSON -> 400",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "requestBody": "{prompt: total}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 16,
+      "attempts": 1,
+      "response": {
+        "error": "Malformed JSON in request body"
+      },
+      "checks": []
+    }
+  ]
+}
