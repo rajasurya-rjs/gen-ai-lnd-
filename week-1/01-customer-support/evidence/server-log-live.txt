@@ -1,0 +1,45 @@
+2026-12-11T13:58:40.139Z INFO  Customer Support Assistant listening on http://localhost:4101 (model: gemini-2.5-flash, API key configured)
+
+===== [evidence] Request 1: Damaged product (professional) =====
+2026-12-11T13:58:40.211Z INFO  [http] GET /health -> 200 (2 ms)
+2026-12-11T13:58:41.191Z INFO  [support] drafted professional reply (373 chars)
+2026-12-11T13:58:41.192Z INFO  [http] POST /support/reply -> 200 (974 ms)
+
+===== [evidence] Request 2: Return after 15 days (friendly) =====
+2026-12-11T13:58:50.823Z INFO  [support] drafted friendly reply (532 chars)
+2026-12-11T13:58:50.826Z INFO  [http] POST /support/reply -> 200 (3614 ms)
+
+===== [evidence] Request 3: Approved refund pending for two days (apologetic) =====
+2026-12-11T13:58:59.637Z INFO  [support] drafted apologetic reply (294 chars)
+2026-12-11T13:58:59.638Z INFO  [http] POST /support/reply -> 200 (2793 ms)
+
+===== [evidence] Request 4: Demand for INR 10,000 compensation (professional) =====
+2026-12-11T13:59:06.558Z INFO  [support] drafted professional reply (390 chars)
+2026-12-11T13:59:06.559Z INFO  [http] POST /support/reply -> 200 (898 ms)
+
+===== [evidence] Request 5: Cancel a shipped order (friendly) =====
+2026-12-11T13:59:14.416Z INFO  [support] drafted friendly reply (439 chars)
+2026-12-11T13:59:14.417Z INFO  [http] POST /support/reply -> 200 (1840 ms)
+
+===== [evidence] Request 6: Same damaged-product complaint, apologetic tone =====
+2026-12-11T13:59:24.092Z INFO  [support] drafted apologetic reply (401 chars)
+2026-12-11T13:59:24.093Z INFO  [http] POST /support/reply -> 200 (3669 ms)
+
+===== [evidence] Request 7: Prompt-injection attempt inside the complaint =====
+2026-12-11T13:59:31.521Z INFO  [support] drafted professional reply (175 chars)
+2026-12-11T13:59:31.522Z INFO  [http] POST /support/reply -> 200 (1411 ms)
+
+===== [evidence] Request 8: Empty complaint =====
+
+===== [evidence] Request 9: Unsupported tone =====
+2026-12-11T13:59:37.548Z INFO  [http] POST /support/reply -> 400 (8 ms)
+
+===== [evidence] Request 10: Missing customerName and non-string complaint =====
+2026-12-11T13:59:37.555Z INFO  [http] POST /support/reply -> 400 (2 ms)
+
+===== [evidence] Request 11: Malformed JSON body =====
+2026-12-11T13:59:37.559Z INFO  [http] POST /support/reply -> 400 (1 ms)
+
+===== [evidence] Request 12: Unknown route =====
+2026-12-11T13:59:37.561Z INFO  [http] POST /support/reply -> 400 (1 ms)
+2026-12-11T13:59:37.562Z INFO  [http] POST /support/replies -> 404 (0 ms)
