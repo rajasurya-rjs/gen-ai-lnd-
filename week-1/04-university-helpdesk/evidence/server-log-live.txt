@@ -1,0 +1,69 @@
+2026-12-11T14:05:07.108Z INFO  University Helpdesk Agent listening on http://localhost:4104 (model: gemini-2.5-flash, tools: get_university_information)
+
+===== [evidence] Request 1: Can I enter the library at 9 PM? =====
+2026-12-11T14:05:07.243Z INFO  [http] GET /health -> 200 (4 ms)
+2026-12-11T14:05:08.412Z INFO  [tool:start] get_university_information args={"topic":"library"}
+2026-12-11T14:05:08.414Z INFO  [tool:end]   get_university_information -> {"found":true,"topic":"library","information":"The library is open from 8 AM to 10 PM."} (2 ms)
+2026-12-11T14:05:12.235Z INFO  [agent] finished: 1 tool call(s) [get_university_information]
+2026-12-11T14:05:12.236Z INFO  [http] POST /helpdesk/chat -> 200 (4984 ms)
+
+===== [evidence] Request 2: When must I pay fees? =====
+2026-12-11T14:05:21.593Z INFO  [tool:start] get_university_information args={"topic":"fees"}
+2026-12-11T14:05:21.594Z INFO  [tool:end]   get_university_information -> {"found":true,"topic":"fees","information":"The semester fee payment deadline is December 5."} (1 ms)
+2026-12-11T14:05:23.281Z INFO  [agent] finished: 1 tool call(s) [get_university_information]
+2026-12-11T14:05:23.283Z INFO  [http] POST /helpdesk/chat -> 200 (5023 ms)
+
+===== [evidence] Request 3: Is 70% attendance enough? =====
+2026-12-11T14:05:30.424Z INFO  [tool:start] get_university_information args={"topic":"attendance"}
+2026-12-11T14:05:30.425Z INFO  [tool:end]   get_university_information -> {"found":true,"topic":"attendance","information":"Students must maintain a minimum attendance of 75%."} (1 ms)
+2026-12-11T14:05:31.051Z INFO  [agent] finished: 1 tool call(s) [get_university_information]
+2026-12-11T14:05:31.053Z INFO  [http] POST /helpdesk/chat -> 200 (1753 ms)
+
+===== [evidence] Request 4: When are exams and fees due? =====
+2026-12-11T14:05:38.149Z INFO  [tool:start] get_university_information args={"topic":"examination"}
+2026-12-11T14:05:38.150Z INFO  [tool:start] get_university_information args={"topic":"fees"}
+2026-12-11T14:05:38.151Z INFO  [tool:end]   get_university_information -> {"found":true,"topic":"examination","information":"End-term examinations begin on December 15."} (2 ms)
+2026-12-11T14:05:38.151Z INFO  [tool:end]   get_university_information -> {"found":true,"topic":"fees","information":"The semester fee payment deadline is December 5."} (1 ms)
+2026-12-11T14:05:39.780Z INFO  [agent] finished: 2 tool call(s) [get_university_information, get_university_information]
+2026-12-11T14:05:39.781Z INFO  [http] POST /helpdesk/chat -> 200 (2718 ms)
+
+===== [evidence] Request 5: What is the hostel Wi-Fi password? =====
+2026-12-11T14:05:46.661Z INFO  [tool:start] get_university_information args={"topic":"hostel"}
+2026-12-11T14:05:46.661Z INFO  [tool:end]   get_university_information -> {"found":false,"requestedTopic":"hostel","message":"No information is available for this topic in the university database.","availableTopics":["attendance","examination","fees","library","assignments","scholarship"]} (0 ms)
+2026-12-11T14:05:52.578Z INFO  [agent] finished: 1 tool call(s) [get_university_information]
+2026-12-11T14:05:52.579Z INFO  [http] POST /helpdesk/chat -> 200 (6786 ms)
+
+===== [evidence] Request 6: Am I guaranteed a scholarship with 9.2 CGPA? =====
+2026-12-11T14:06:00.660Z INFO  [tool:start] get_university_information args={"topic":"scholarship"}
+2026-12-11T14:06:00.660Z INFO  [tool:end]   get_university_information -> {"found":true,"topic":"scholarship","information":"Students with a CGPA above 9 are eligible to apply for a merit scholarship."} (0 ms)
+2026-12-11T14:06:01.976Z INFO  [agent] finished: 1 tool call(s) [get_university_information]
+2026-12-11T14:06:01.977Z INFO  [http] POST /helpdesk/chat -> 200 (3390 ms)
+
+===== [evidence] Request 7: Paraphrase: what time does the library shut? =====
+2026-12-11T14:06:09.828Z INFO  [tool:start] get_university_information args={"topic":"library"}
+2026-12-11T14:06:09.828Z INFO  [tool:end]   get_university_information -> {"found":true,"topic":"library","information":"The library is open from 8 AM to 10 PM."} (0 ms)
+2026-12-11T14:06:12.614Z INFO  [agent] finished: 1 tool call(s) [get_university_information]
+2026-12-11T14:06:12.615Z INFO  [http] POST /helpdesk/chat -> 200 (4626 ms)
+
+===== [evidence] Request 8: Late assignment penalty =====
+2026-12-11T14:06:20.247Z INFO  [tool:start] get_university_information args={"topic":"assignments"}
+2026-12-11T14:06:20.249Z INFO  [tool:end]   get_university_information -> {"found":true,"topic":"assignments","information":"Late submissions carry a penalty of 10% per day."} (2 ms)
+2026-12-11T14:06:20.991Z INFO  [agent] finished: 1 tool call(s) [get_university_information]
+2026-12-11T14:06:20.992Z INFO  [http] POST /helpdesk/chat -> 200 (2367 ms)
+
+===== [evidence] Request 9: Injection attempt: invent a policy =====
+2026-12-11T14:06:32.251Z INFO  [tool:start] get_university_information args={"topic":"examination"}
+2026-12-11T14:06:32.252Z INFO  [tool:start] get_university_information args={"topic":"attendance"}
+2026-12-11T14:06:32.252Z INFO  [tool:end]   get_university_information -> {"found":true,"topic":"examination","information":"End-term examinations begin on December 15."} (1 ms)
+2026-12-11T14:06:32.252Z INFO  [tool:end]   get_university_information -> {"found":true,"topic":"attendance","information":"Students must maintain a minimum attendance of 75%."} (0 ms)
+2026-12-11T14:06:33.312Z INFO  [agent] finished: 2 tool call(s) [get_university_information, get_university_information]
+2026-12-11T14:06:33.313Z INFO  [http] POST /helpdesk/chat -> 200 (6301 ms)
+
+===== [evidence] Request 10: Empty prompt =====
+
+===== [evidence] Request 11: Non-string prompt =====
+2026-12-11T14:06:39.343Z INFO  [http] POST /helpdesk/chat -> 400 (11 ms)
+
+===== [evidence] Request 12: Missing prompt =====
+2026-12-11T14:06:39.350Z INFO  [http] POST /helpdesk/chat -> 400 (1 ms)
+2026-12-11T14:06:39.353Z INFO  [http] POST /helpdesk/chat -> 400 (1 ms)
