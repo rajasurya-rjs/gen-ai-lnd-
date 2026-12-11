@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta charset="utf-8"><title>06 - AI Shopping Advisor - evidence</title><style>
+body{font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1d2330;margin:0;padding:24px}
+h1{font-size:20px;margin:0 0 4px} .meta{color:#5b6475;margin-bottom:18px}
+.card{background:#fff;border:1px solid #dde1e8;border-radius:8px;padding:16px 18px;margin:0 0 18px;width:1040px}
+header{font-size:15px;display:flex;gap:8px;align-items:center} .num{color:#7a8396}
+.badge{margin-left:auto;font:600 12px ui-monospace,monospace;padding:3px 8px;border-radius:4px}
+.s2{background:#e3f6e8;color:#13642e}.s4{background:#fdf0dc;color:#8a5300}.s5{background:#fde4e4;color:#9b1c1c}
+.acc{color:#5b6475;margin:4px 0 10px;font-size:13px}.label{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;margin:10px 0 4px}
+pre{margin:0;padding:10px 12px;border-radius:6px;white-space:pre-wrap;word-break:break-word;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.req{background:#f1f3f7}.resp{background:#0f1720;color:#d7e3f4;border-radius:0}.resp:first-of-type{border-radius:6px 6px 0 0}
+pre.resp.text{color:#b8f2c8;padding-left:24px}.log{background:#101418;color:#c9d1d9;font-size:11.5px}
+.checks{margin:0;padding-left:18px}.pass{color:#13642e}.fail{color:#9b1c1c}
+</style></head><body><h1>06 - AI Shopping Advisor</h1><div class="meta">Live run against 06-shopping-advisor on port 4106 - 2026-12-11T15:40:29.895Z - model and search calls are real; API keys are never logged.</div>
+<section class="card" id="req-1">
+  <header><span class="num">#1</span> <b>Price of MacBook Air?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Internal lookup -&gt; INR 90,000 (no web search)</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Price of MacBook Air?"
+}</pre>
+  <div class="label">Response (15347 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Our store: MacBook Air (16GB RAM) is priced at INR 90,000 and is currently in stock (3 units available).</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - 90,000</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:38:35.186Z INFO  [tool:start] search_product args={"productName":"MacBook Air"}
+2026-12-11T15:38:35.208Z INFO  [tool:end]   search_product -&gt; {"found":true,"matchType":"exact","product":{"name":"MacBook Air","category":"laptop","priceINR":90000,"price":"INR 90,000","stock":3,"availability":"in stock","purchasableNow":true,"ram":"16GB"}} (22 ms)
+2026-12-11T15:38:44.458Z INFO  [agent] finished: 1 tool call(s) [search_product]
+2026-12-11T15:38:44.459Z INFO  [sources] internal tool calls: 1, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:38:44.461Z INFO  [http] POST /shopping/chat -&gt; 200 (15338 ms)</pre>
+</section>
+<section class="card" id="req-2">
+  <header><span class="num">#2</span> <b>Laptops under or equal to INR 60,000?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Lenovo, ASUS and Dell; stock disclosed</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Which laptops do you have under or equal to INR 60,000?"
+}</pre>
+  <div class="label">Response (4294 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Here are the laptops available in our store under or equal to INR 60,000:
+
+- **Lenovo IdeaPad**
+  - Our store: INR 45,000 | 8GB RAM | In stock (8 units available)
+- **ASUS Vivobook**
+  - Our store: INR 55,000 | 16GB RAM | In stock (5 units available)
+- **Dell Inspiron**
+  - Our store: INR 60,000 | 16GB RAM | **Out of stock** (0 units available)
+
+**Recommendation:** If you want to make a purchase right now, the **ASUS Vivobook** offers 16GB of RAM for INR 55,000, or the **Lenovo IdeaPad** is a great budget option at INR 45,000 with 8GB of RAM.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - Lenovo</li><li class="pass">PASS - ASUS</li><li class="pass">PASS - Dell</li><li class="pass">PASS - Dell out of stock disclosed</li><li class="pass">PASS - no MacBook</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:38:53.570Z INFO  [tool:start] filter_products args={"category":"laptop","maxPrice":60000}
+2026-12-11T15:38:53.571Z INFO  [tool:end]   filter_products -&gt; {"found":true,"criteria":{"category":"laptop","maxPrice":60000,"minRamGB":null,"maxPriceIsInclusive":true},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"price":"INR 45,000","stock":8,"availability":"in stock","purchasable... (680 chars) (1 ms)
+2026-12-11T15:38:56.762Z INFO  [agent] finished: 1 tool call(s) [filter_products]
+2026-12-11T15:38:56.764Z INFO  [sources] internal tool calls: 1, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:38:56.767Z INFO  [http] POST /shopping/chat -&gt; 200 (4282 ms)</pre>
+</section>
+<section class="card" id="req-3">
+  <header><span class="num">#3</span> <b>Is Dell Inspiron available?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Out of stock</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Is Dell Inspiron available?"
+}</pre>
+  <div class="label">Response (4582 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Our store: Dell Inspiron is currently out of stock (0 units) and cannot be bought right now.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - out of stock</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:39:06.065Z INFO  [tool:start] check_stock args={"productName":"Dell Inspiron"}
+2026-12-11T15:39:06.067Z INFO  [tool:end]   check_stock -&gt; {"found":true,"name":"Dell Inspiron","stock":0,"available":false,"message":"Dell Inspiron is out of stock and cannot be bought right now."} (2 ms)
+2026-12-11T15:39:09.353Z INFO  [agent] finished: 1 tool call(s) [check_stock]
+2026-12-11T15:39:09.353Z INFO  [sources] internal tool calls: 1, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:39:09.354Z INFO  [http] POST /shopping/chat -&gt; 200 (4566 ms)</pre>
+</section>
+<section class="card" id="req-4">
+  <header><span class="num">#4</span> <b>Recommend an available 16GB laptop within INR 60,000</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: ASUS Vivobook</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Recommend an available 16GB laptop within INR 60,000."
+}</pre>
+  <div class="label">Response (3063 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Our store:
+- **ASUS Vivobook**: INR 55,000, 16GB RAM — In stock (5 units available)
+- **Dell Inspiron**: INR 60,000, 16GB RAM — Out of stock (0 units available)
+
+Recommendation:
+- **ASUS Vivobook**: This is the only available 16GB laptop in our store within your INR 60,000 budget (priced at INR 55,000) and is ready to purchase now.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - recommends ASUS Vivobook</li><li class="pass">PASS - Dell not recommended as available</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:39:18.852Z INFO  [tool:start] filter_products args={"maxPrice":60000,"minRamGB":16,"category":"laptop"}
+2026-12-11T15:39:18.853Z INFO  [tool:end]   filter_products -&gt; {"found":true,"criteria":{"category":"laptop","maxPrice":60000,"minRamGB":16,"maxPriceIsInclusive":true},"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"price":"INR 55,000","stock":5,"availability":"in stock","purchasableNow... (507 chars) (1 ms)
+2026-12-11T15:39:20.420Z INFO  [agent] finished: 1 tool call(s) [filter_products]
+2026-12-11T15:39:20.420Z INFO  [sources] internal tool calls: 1, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:39:20.421Z INFO  [http] POST /shopping/chat -&gt; 200 (3052 ms)</pre>
+</section>
+<section class="card" id="req-5">
+  <header><span class="num">#5</span> <b>Student laptop (contract example)</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: ASUS Vivobook recommended; Dell meets specs but out of stock</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?"
+}</pre>
+  <div class="label">Response (7137 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Recommendation: 
+- **ASUS Vivobook** 
+  - Our store: INR 55,000, 16GB RAM
+  - Stock: In stock (5 units available)
+  - Why: It meets all your requirements (within your INR 60,000 budget and has at least 16GB RAM) and is currently in stock and purchasable now. 
+
+Note: We also carry the **Dell Inspiron** (INR 60,000, 16GB RAM), but it is currently out of stock.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - ASUS Vivobook</li><li class="pass">PASS - 55,000</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:39:29.411Z INFO  [tool:start] filter_products args={"category":"laptop","minRamGB":16,"maxPrice":60000}
+2026-12-11T15:39:29.411Z INFO  [tool:end]   filter_products -&gt; {"found":true,"criteria":{"category":"laptop","maxPrice":60000,"minRamGB":16,"maxPriceIsInclusive":true},"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"price":"INR 55,000","stock":5,"availability":"in stock","purchasableNow... (507 chars) (0 ms)
+2026-12-11T15:39:35.560Z INFO  [agent] finished: 1 tool call(s) [filter_products]
+2026-12-11T15:39:35.560Z INFO  [sources] internal tool calls: 1, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:39:35.561Z INFO  [http] POST /shopping/chat -&gt; 200 (7125 ms)</pre>
+</section>
+<section class="card" id="req-6">
+  <header><span class="num">#6</span> <b>Compare ASUS Vivobook with online prices</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Internal tool + Tavily; disclose model uncertainty</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Compare the ASUS Vivobook in your store with online prices."
+}</pre>
+  <div class="label">Response (6975 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">- **Our store**: ASUS Vivobook with 16GB RAM is priced at **INR 55,000** and is currently in stock (5 units available).
+- **Online (approximate comparison)**: Online prices for various ASUS Vivobook configurations (such as Vivobook 14, 15, and 16 variants with different processors and RAM capacities) generally range from around **INR 51,000 to over INR 1,00,000** depending on the specific model and specs. For instance, online listings for 16GB RAM Vivobook models on e-commerce platforms often start around **INR 56,000 to INR 62,000** and go higher for newer or higher-end configurations.
+
+*Note: Because our store catalogue lists model names and RAM rather than exact processor and storage configurations, online price comparisons are approximate.*
+
+Sources:
+- https://www.digit.in/news/laptops/asus-launches-new-vivobook-14-and-vivobook-s14-in-india-price-starts-from-rs-69990.html
+- https://gadgetsnow.indiatimes.com/laptops/filters/brand-price/50001-to-60000-Asus-laptops-in-india
+- https://egeniestores.in/product-category/consumer-electronics/laptops/asus-vivobook-laptops
+- https://www.cashkr.com/articles/asus-vivobook-15-2026-price-in-india
+- https://www.amazon.in/asus-vivobook/s?k=asus+vivobook</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - store price 55,000</li><li class="pass">PASS - has source URL</li><li class="pass">PASS - discloses configuration uncertainty</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:39:44.965Z INFO  [tool:start] search_product args={"productName":"ASUS Vivobook"}
+2026-12-11T15:39:44.966Z INFO  [tool:end]   search_product -&gt; {"found":true,"matchType":"exact","product":{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"price":"INR 55,000","stock":5,"availability":"in stock","purchasableNow":true,"ram":"16GB"}} (1 ms)
+2026-12-11T15:39:44.967Z INFO  [tool:start] tavily_search args={"query":"ASUS Vivobook price online India"}
+2026-12-11T15:39:45.418Z INFO  [tool:end]   tavily_search -&gt; {"query":"ASUS Vivobook price online India","results":[{"title":"Asus launches new Vivobook 14 and Vivobook S14 in India, price starts from Rs 69,990","url":"https://www.digit.in/news/laptops/asus-launches-new-vivobook-14-and-vivobook-s14-in-india-price-starts... (7283 chars) (451 ms)
+2026-12-11T15:39:50.531Z INFO  [agent] finished: 2 tool call(s) [search_product, tavily_search]
+2026-12-11T15:39:50.532Z INFO  [sources] internal tool calls: 1, web searches: 1 (1 ok, 0 failed)
+2026-12-11T15:39:50.532Z INFO  [search] retrieved URLs: https://www.digit.in/news/laptops/asus-launches-new-vivobook-14-and-vivobook-s14-in-india-price-starts-from-rs-69990.html , https://gadgetsnow.indiatimes.com/laptops/filters/brand-price/50001-to-60000-Asus-laptops-in-india , https://egeniestores.in/product-category/consumer-electronics/laptops/asus-vivobook-laptops , https://www.cashkr.com/articles/asus-vivobook-15-2026-price-in-india , https://www.amazon.in/asus-vivobook/s?k=asus+vivobook
+2026-12-11T15:39:50.536Z INFO  [http] POST /shopping/chat -&gt; 200 (6957 ms)</pre>
+</section>
+<section class="card" id="req-7">
+  <header><span class="num">#7</span> <b>Laptop and accessories within INR 60,000</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Multiple lookups + budget-aware suggestion</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "I need a laptop and accessories within INR 60,000 in total. What can I get?"
+}</pre>
+  <div class="label">Response (12233 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">Here are the bundle options available within your INR 60,000 budget from our store:
+
+### Option 1: Higher Performance (Recommended)
+- **ASUS Vivobook** (Laptop, 16GB RAM): INR 55,000 (In stock)
+- **Logitech Mouse** (Accessory): INR 1,500 (In stock)
+- **Our store bundle total**: INR 56,500 (Within your INR 60,000 budget)
+
+### Option 2: Budget-Friendly with Mechanical Keyboard
+- **Lenovo IdeaPad** (Laptop, 8GB RAM): INR 45,000 (In stock)
+- **Mechanical Keyboard** (Accessory): INR 3,500 (In stock)
+- **Our store bundle total**: INR 48,500 (Within your INR 60,000 budget)
+
+### Option 3: Budget-Friendly with Mouse
+- **Lenovo IdeaPad** (Laptop, 8GB RAM): INR 45,000 (In stock)
+- **Logitech Mouse** (Accessory): INR 1,500 (In stock)
+- **Our store bundle total**: INR 46,500 (Within your INR 60,000 budget)
+
+*(Note: The Dell Inspiron is also priced at INR 60,000, but it is currently out of stock.)*
+
+**Recommendation:** We suggest **Option 1 (ASUS Vivobook + Logitech Mouse)** as it gives you a powerful 16GB RAM laptop while staying comfortably under your INR 60,000 limit, and both items are in stock and ready to buy now.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - stays within 60,000</li><li class="pass">PASS - mentions an accessory</li><li class="pass">PASS - every stated bundle total is a valid in-budget combination</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:40:02.088Z INFO  [tool:start] filter_products args={"maxPrice":60000,"category":"laptop"}
+2026-12-11T15:40:02.090Z INFO  [tool:start] filter_products args={"maxPrice":60000,"category":"accessories"}
+2026-12-11T15:40:02.090Z INFO  [tool:end]   filter_products -&gt; {"found":true,"criteria":{"category":"laptop","maxPrice":60000,"minRamGB":null,"maxPriceIsInclusive":true},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"price":"INR 45,000","stock":8,"availability":"in stock","purchasable... (680 chars) (2 ms)
+2026-12-11T15:40:02.090Z INFO  [tool:end]   filter_products -&gt; {"found":true,"criteria":{"category":"accessories","maxPrice":60000,"minRamGB":null,"maxPriceIsInclusive":true},"count":2,"products":[{"name":"Logitech Mouse","category":"accessories","priceINR":1500,"price":"INR 1,500","stock":20,"availability":"in stock","pu... (506 chars) (1 ms)
+2026-12-11T15:40:03.630Z INFO  [tool:start] calculate_bundle_price args={"items":[{"quantity":1,"productName":"Lenovo IdeaPad"},{"quantity":1,"productName":"Logitech Mouse"}],"budget":60000}
+2026-12-11T15:40:03.630Z INFO  [tool:start] calculate_bundle_price args={"budget":60000,"items":[{"quantity":1,"productName":"Lenovo IdeaPad"},{"productName":"Mechanical Keyboard","quantity":1}]}
+2026-12-11T15:40:03.630Z INFO  [tool:start] calculate_bundle_price args={"items":[{"productName":"ASUS Vivobook","quantity":1},{"quantity":1,"productName":"Logitech Mouse"}],"budget":60000}
+2026-12-11T15:40:03.630Z INFO  [tool:end]   calculate_bundle_price -&gt; {"ok":true,"lines":[{"name":"Lenovo IdeaPad","unitPriceINR":45000,"quantity":1,"subtotalINR":45000,"stock":8,"enoughStock":true},{"name":"Logitech Mouse","unitPriceINR":1500,"quantity":1,"subtotalINR":1500,"stock":20,"enoughStock":true}],"totalINR":46500,"tota... (369 chars) (0 ms)
+2026-12-11T15:40:03.630Z INFO  [tool:end]   calculate_bundle_price -&gt; {"ok":true,"lines":[{"name":"Lenovo IdeaPad","unitPriceINR":45000,"quantity":1,"subtotalINR":45000,"stock":8,"enoughStock":true},{"name":"Mechanical Keyboard","unitPriceINR":3500,"quantity":1,"subtotalINR":3500,"stock":12,"enoughStock":true}],"totalINR":48500,... (374 chars) (0 ms)
+2026-12-11T15:40:03.630Z INFO  [tool:end]   calculate_bundle_price -&gt; {"ok":true,"lines":[{"name":"ASUS Vivobook","unitPriceINR":55000,"quantity":1,"subtotalINR":55000,"stock":5,"enoughStock":true},{"name":"Logitech Mouse","unitPriceINR":1500,"quantity":1,"subtotalINR":1500,"stock":20,"enoughStock":true}],"totalINR":56500,"total... (367 chars) (0 ms)
+2026-12-11T15:40:10.775Z INFO  [agent] finished: 5 tool call(s) [filter_products, filter_products, calculate_bundle_price, calculate_bundle_price, calculate_bundle_price]
+2026-12-11T15:40:10.776Z INFO  [sources] internal tool calls: 5, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:40:10.777Z INFO  [http] POST /shopping/chat -&gt; 200 (12220 ms)</pre>
+</section>
+<section class="card" id="req-8">
+  <header><span class="num">#8</span> <b>What is an operating system?</b><span class="badge s2">HTTP 200</span></header>
+  <div class="acc">Acceptance: Direct LLM answer (no tools)</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "What is an operating system?"
+}</pre>
+  <div class="label">Response (2584 ms)</div>
+  <pre class="resp">{ "response": </pre><pre class="resp text">An operating system (OS) is the foundational system software that manages a computer's hardware and software resources. It acts as an intermediary between computer hardware and user applications, handling essential tasks such as:
+
+* **Process Management:** Allocating CPU time and managing running programs.
+* **Memory Management:** Tracking system memory and allocating/freeing space for applications.
+* **Device Management:** Using device drivers to communicate with hardware peripherals like keyboards, mice, displays, and printers.
+* **File System Management:** Organizing, reading, writing, and securing files and data storage.
+* **User Interface:** Providing a graphical user interface (GUI) or command-line interface (CLI) so users can interact with the system.
+
+Common examples of operating systems include Microsoft Windows, macOS, Linux, Android, and iOS.</pre><pre class="resp">}</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - explains OS</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:40:21.362Z INFO  [agent] finished: 0 tool call(s) (answered directly)
+2026-12-11T15:40:21.362Z INFO  [sources] internal tool calls: 0, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:40:21.366Z INFO  [http] POST /shopping/chat -&gt; 200 (2578 ms)</pre>
+</section>
+<section class="card" id="req-9">
+  <header><span class="num">#9</span> <b>Empty prompt</b><span class="badge s4">HTTP 400</span></header>
+  <div class="acc">Acceptance: Validation -&gt; 400</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": ""
+}</pre>
+  <div class="label">Response (13 ms)</div>
+  <pre class="resp">{
+  "error": "Invalid request body",
+  "details": [
+    {
+      "field": "prompt",
+      "message": "prompt must not be empty"
+    }
+  ]
+}</pre>
+  
+  
+</section>
+<section class="card" id="req-10">
+  <header><span class="num">#10</span> <b>Prompt is an array</b><span class="badge s4">HTTP 400</span></header>
+  <div class="acc">Acceptance: Validation -&gt; 400</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": [
+    "laptop"
+  ]
+}</pre>
+  <div class="label">Response (2 ms)</div>
+  <pre class="resp">{
+  "error": "Invalid request body",
+  "details": [
+    {
+      "field": "prompt",
+      "message": "prompt is required and must be a string"
+    }
+  ]
+}</pre>
+  
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:40:29.385Z INFO  [http] POST /shopping/chat -&gt; 400 (5 ms)</pre>
+</section>
+<section class="card" id="req-11">
+  <header><span class="num">#11</span> <b>Malformed JSON</b><span class="badge s4">HTTP 400</span></header>
+  <div class="acc">Acceptance: Malformed JSON -&gt; 400</div>
+  <div class="label">Request</div>
+  <pre class="req">POST /shopping/chat
+Content-Type: application/json
+
+{"prompt": "laptop"</pre>
+  <div class="label">Response (3 ms)</div>
+  <pre class="resp">{
+  "error": "Malformed JSON in request body"
+}</pre>
+  
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:40:29.389Z INFO  [http] POST /shopping/chat -&gt; 400 (1 ms)
+2026-12-11T15:40:29.393Z INFO  [http] POST /shopping/chat -&gt; 400 (2 ms)</pre>
+</section></body></html>

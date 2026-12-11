@@ -1,0 +1,76 @@
+2026-12-11T15:38:29.026Z INFO  Shopping Advisor listening on http://localhost:4106 (model: gemini-2.5-flash, tools: search_product, filter_products, check_stock, calculate_bundle_price, tavily_search)
+
+===== [evidence] Request 1: Price of MacBook Air? =====
+2026-12-11T15:38:29.116Z INFO  [http] GET /health -> 200 (3 ms)
+2026-12-11T15:38:35.186Z INFO  [tool:start] search_product args={"productName":"MacBook Air"}
+2026-12-11T15:38:35.208Z INFO  [tool:end]   search_product -> {"found":true,"matchType":"exact","product":{"name":"MacBook Air","category":"laptop","priceINR":90000,"price":"INR 90,000","stock":3,"availability":"in stock","purchasableNow":true,"ram":"16GB"}} (22 ms)
+2026-12-11T15:38:44.458Z INFO  [agent] finished: 1 tool call(s) [search_product]
+2026-12-11T15:38:44.459Z INFO  [sources] internal tool calls: 1, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:38:44.461Z INFO  [http] POST /shopping/chat -> 200 (15338 ms)
+
+===== [evidence] Request 2: Laptops under or equal to INR 60,000? =====
+2026-12-11T15:38:53.570Z INFO  [tool:start] filter_products args={"category":"laptop","maxPrice":60000}
+2026-12-11T15:38:53.571Z INFO  [tool:end]   filter_products -> {"found":true,"criteria":{"category":"laptop","maxPrice":60000,"minRamGB":null,"maxPriceIsInclusive":true},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"price":"INR 45,000","stock":8,"availability":"in stock","purchasable... (680 chars) (1 ms)
+2026-12-11T15:38:56.762Z INFO  [agent] finished: 1 tool call(s) [filter_products]
+2026-12-11T15:38:56.764Z INFO  [sources] internal tool calls: 1, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:38:56.767Z INFO  [http] POST /shopping/chat -> 200 (4282 ms)
+
+===== [evidence] Request 3: Is Dell Inspiron available? =====
+2026-12-11T15:39:06.065Z INFO  [tool:start] check_stock args={"productName":"Dell Inspiron"}
+2026-12-11T15:39:06.067Z INFO  [tool:end]   check_stock -> {"found":true,"name":"Dell Inspiron","stock":0,"available":false,"message":"Dell Inspiron is out of stock and cannot be bought right now."} (2 ms)
+2026-12-11T15:39:09.353Z INFO  [agent] finished: 1 tool call(s) [check_stock]
+2026-12-11T15:39:09.353Z INFO  [sources] internal tool calls: 1, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:39:09.354Z INFO  [http] POST /shopping/chat -> 200 (4566 ms)
+
+===== [evidence] Request 4: Recommend an available 16GB laptop within INR 60,000 =====
+2026-12-11T15:39:18.852Z INFO  [tool:start] filter_products args={"maxPrice":60000,"minRamGB":16,"category":"laptop"}
+2026-12-11T15:39:18.853Z INFO  [tool:end]   filter_products -> {"found":true,"criteria":{"category":"laptop","maxPrice":60000,"minRamGB":16,"maxPriceIsInclusive":true},"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"price":"INR 55,000","stock":5,"availability":"in stock","purchasableNow... (507 chars) (1 ms)
+2026-12-11T15:39:20.420Z INFO  [agent] finished: 1 tool call(s) [filter_products]
+2026-12-11T15:39:20.420Z INFO  [sources] internal tool calls: 1, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:39:20.421Z INFO  [http] POST /shopping/chat -> 200 (3052 ms)
+
+===== [evidence] Request 5: Student laptop (contract example) =====
+2026-12-11T15:39:29.411Z INFO  [tool:start] filter_products args={"category":"laptop","minRamGB":16,"maxPrice":60000}
+2026-12-11T15:39:29.411Z INFO  [tool:end]   filter_products -> {"found":true,"criteria":{"category":"laptop","maxPrice":60000,"minRamGB":16,"maxPriceIsInclusive":true},"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"price":"INR 55,000","stock":5,"availability":"in stock","purchasableNow... (507 chars) (0 ms)
+2026-12-11T15:39:35.560Z INFO  [agent] finished: 1 tool call(s) [filter_products]
+2026-12-11T15:39:35.560Z INFO  [sources] internal tool calls: 1, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:39:35.561Z INFO  [http] POST /shopping/chat -> 200 (7125 ms)
+
+===== [evidence] Request 6: Compare ASUS Vivobook with online prices =====
+2026-12-11T15:39:44.965Z INFO  [tool:start] search_product args={"productName":"ASUS Vivobook"}
+2026-12-11T15:39:44.966Z INFO  [tool:end]   search_product -> {"found":true,"matchType":"exact","product":{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"price":"INR 55,000","stock":5,"availability":"in stock","purchasableNow":true,"ram":"16GB"}} (1 ms)
+2026-12-11T15:39:44.967Z INFO  [tool:start] tavily_search args={"query":"ASUS Vivobook price online India"}
+2026-12-11T15:39:45.418Z INFO  [tool:end]   tavily_search -> {"query":"ASUS Vivobook price online India","results":[{"title":"Asus launches new Vivobook 14 and Vivobook S14 in India, price starts from Rs 69,990","url":"https://www.digit.in/news/laptops/asus-launches-new-vivobook-14-and-vivobook-s14-in-india-price-starts... (7283 chars) (451 ms)
+2026-12-11T15:39:50.531Z INFO  [agent] finished: 2 tool call(s) [search_product, tavily_search]
+2026-12-11T15:39:50.532Z INFO  [sources] internal tool calls: 1, web searches: 1 (1 ok, 0 failed)
+2026-12-11T15:39:50.532Z INFO  [search] retrieved URLs: https://www.digit.in/news/laptops/asus-launches-new-vivobook-14-and-vivobook-s14-in-india-price-starts-from-rs-69990.html , https://gadgetsnow.indiatimes.com/laptops/filters/brand-price/50001-to-60000-Asus-laptops-in-india , https://egeniestores.in/product-category/consumer-electronics/laptops/asus-vivobook-laptops , https://www.cashkr.com/articles/asus-vivobook-15-2026-price-in-india , https://www.amazon.in/asus-vivobook/s?k=asus+vivobook
+2026-12-11T15:39:50.536Z INFO  [http] POST /shopping/chat -> 200 (6957 ms)
+
+===== [evidence] Request 7: Laptop and accessories within INR 60,000 =====
+2026-12-11T15:40:02.088Z INFO  [tool:start] filter_products args={"maxPrice":60000,"category":"laptop"}
+2026-12-11T15:40:02.090Z INFO  [tool:start] filter_products args={"maxPrice":60000,"category":"accessories"}
+2026-12-11T15:40:02.090Z INFO  [tool:end]   filter_products -> {"found":true,"criteria":{"category":"laptop","maxPrice":60000,"minRamGB":null,"maxPriceIsInclusive":true},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"price":"INR 45,000","stock":8,"availability":"in stock","purchasable... (680 chars) (2 ms)
+2026-12-11T15:40:02.090Z INFO  [tool:end]   filter_products -> {"found":true,"criteria":{"category":"accessories","maxPrice":60000,"minRamGB":null,"maxPriceIsInclusive":true},"count":2,"products":[{"name":"Logitech Mouse","category":"accessories","priceINR":1500,"price":"INR 1,500","stock":20,"availability":"in stock","pu... (506 chars) (1 ms)
+2026-12-11T15:40:03.630Z INFO  [tool:start] calculate_bundle_price args={"items":[{"quantity":1,"productName":"Lenovo IdeaPad"},{"quantity":1,"productName":"Logitech Mouse"}],"budget":60000}
+2026-12-11T15:40:03.630Z INFO  [tool:start] calculate_bundle_price args={"budget":60000,"items":[{"quantity":1,"productName":"Lenovo IdeaPad"},{"productName":"Mechanical Keyboard","quantity":1}]}
+2026-12-11T15:40:03.630Z INFO  [tool:start] calculate_bundle_price args={"items":[{"productName":"ASUS Vivobook","quantity":1},{"quantity":1,"productName":"Logitech Mouse"}],"budget":60000}
+2026-12-11T15:40:03.630Z INFO  [tool:end]   calculate_bundle_price -> {"ok":true,"lines":[{"name":"Lenovo IdeaPad","unitPriceINR":45000,"quantity":1,"subtotalINR":45000,"stock":8,"enoughStock":true},{"name":"Logitech Mouse","unitPriceINR":1500,"quantity":1,"subtotalINR":1500,"stock":20,"enoughStock":true}],"totalINR":46500,"tota... (369 chars) (0 ms)
+2026-12-11T15:40:03.630Z INFO  [tool:end]   calculate_bundle_price -> {"ok":true,"lines":[{"name":"Lenovo IdeaPad","unitPriceINR":45000,"quantity":1,"subtotalINR":45000,"stock":8,"enoughStock":true},{"name":"Mechanical Keyboard","unitPriceINR":3500,"quantity":1,"subtotalINR":3500,"stock":12,"enoughStock":true}],"totalINR":48500,... (374 chars) (0 ms)
+2026-12-11T15:40:03.630Z INFO  [tool:end]   calculate_bundle_price -> {"ok":true,"lines":[{"name":"ASUS Vivobook","unitPriceINR":55000,"quantity":1,"subtotalINR":55000,"stock":5,"enoughStock":true},{"name":"Logitech Mouse","unitPriceINR":1500,"quantity":1,"subtotalINR":1500,"stock":20,"enoughStock":true}],"totalINR":56500,"total... (367 chars) (0 ms)
+2026-12-11T15:40:10.775Z INFO  [agent] finished: 5 tool call(s) [filter_products, filter_products, calculate_bundle_price, calculate_bundle_price, calculate_bundle_price]
+2026-12-11T15:40:10.776Z INFO  [sources] internal tool calls: 5, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:40:10.777Z INFO  [http] POST /shopping/chat -> 200 (12220 ms)
+
+===== [evidence] Request 8: What is an operating system? =====
+2026-12-11T15:40:21.362Z INFO  [agent] finished: 0 tool call(s) (answered directly)
+2026-12-11T15:40:21.362Z INFO  [sources] internal tool calls: 0, web searches: 0 (0 ok, 0 failed) - store data / direct answer only
+2026-12-11T15:40:21.366Z INFO  [http] POST /shopping/chat -> 200 (2578 ms)
+
+===== [evidence] Request 9: Empty prompt =====
+
+===== [evidence] Request 10: Prompt is an array =====
+2026-12-11T15:40:29.385Z INFO  [http] POST /shopping/chat -> 400 (5 ms)
+
+===== [evidence] Request 11: Malformed JSON =====
+2026-12-11T15:40:29.389Z INFO  [http] POST /shopping/chat -> 400 (1 ms)
+2026-12-11T15:40:29.393Z INFO  [http] POST /shopping/chat -> 400 (2 ms)

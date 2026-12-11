@@ -1,0 +1,287 @@
+{
+  "app": "06-shopping-advisor",
+  "label": "live",
+  "port": 4106,
+  "generatedAt": "2026-12-11T15:40:29.895Z",
+  "results": [
+    {
+      "n": 1,
+      "name": "Price of MacBook Air?",
+      "acceptance": "Internal lookup -> INR 90,000 (no web search)",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\":\"Price of MacBook Air?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 15347,
+      "attempts": 1,
+      "response": {
+        "response": "Our store: MacBook Air (16GB RAM) is priced at INR 90,000 and is currently in stock (3 units available)."
+      },
+      "checks": [
+        {
+          "desc": "90,000",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Laptops under or equal to INR 60,000?",
+      "acceptance": "Lenovo, ASUS and Dell; stock disclosed",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\":\"Which laptops do you have under or equal to INR 60,000?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 4294,
+      "attempts": 1,
+      "response": {
+        "response": "Here are the laptops available in our store under or equal to INR 60,000:\n\n- **Lenovo IdeaPad**\n  - Our store: INR 45,000 | 8GB RAM | In stock (8 units available)\n- **ASUS Vivobook**\n  - Our store: INR 55,000 | 16GB RAM | In stock (5 units available)\n- **Dell Inspiron**\n  - Our store: INR 60,000 | 16GB RAM | **Out of stock** (0 units available)\n\n**Recommendation:** If you want to make a purchase right now, the **ASUS Vivobook** offers 16GB of RAM for INR 55,000, or the **Lenovo IdeaPad** is a great budget option at INR 45,000 with 8GB of RAM."
+      },
+      "checks": [
+        {
+          "desc": "Lenovo",
+          "ok": true
+        },
+        {
+          "desc": "ASUS",
+          "ok": true
+        },
+        {
+          "desc": "Dell",
+          "ok": true
+        },
+        {
+          "desc": "Dell out of stock disclosed",
+          "ok": true
+        },
+        {
+          "desc": "no MacBook",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Is Dell Inspiron available?",
+      "acceptance": "Out of stock",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\":\"Is Dell Inspiron available?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 4582,
+      "attempts": 1,
+      "response": {
+        "response": "Our store: Dell Inspiron is currently out of stock (0 units) and cannot be bought right now."
+      },
+      "checks": [
+        {
+          "desc": "out of stock",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Recommend an available 16GB laptop within INR 60,000",
+      "acceptance": "ASUS Vivobook",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\":\"Recommend an available 16GB laptop within INR 60,000.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 3063,
+      "attempts": 1,
+      "response": {
+        "response": "Our store:\n- **ASUS Vivobook**: INR 55,000, 16GB RAM — In stock (5 units available)\n- **Dell Inspiron**: INR 60,000, 16GB RAM — Out of stock (0 units available)\n\nRecommendation:\n- **ASUS Vivobook**: This is the only available 16GB laptop in our store within your INR 60,000 budget (priced at INR 55,000) and is ready to purchase now."
+      },
+      "checks": [
+        {
+          "desc": "recommends ASUS Vivobook",
+          "ok": true
+        },
+        {
+          "desc": "Dell not recommended as available",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Student laptop (contract example)",
+      "acceptance": "ASUS Vivobook recommended; Dell meets specs but out of stock",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\":\"I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 7137,
+      "attempts": 1,
+      "response": {
+        "response": "Recommendation: \n- **ASUS Vivobook** \n  - Our store: INR 55,000, 16GB RAM\n  - Stock: In stock (5 units available)\n  - Why: It meets all your requirements (within your INR 60,000 budget and has at least 16GB RAM) and is currently in stock and purchasable now. \n\nNote: We also carry the **Dell Inspiron** (INR 60,000, 16GB RAM), but it is currently out of stock."
+      },
+      "checks": [
+        {
+          "desc": "ASUS Vivobook",
+          "ok": true
+        },
+        {
+          "desc": "55,000",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Compare ASUS Vivobook with online prices",
+      "acceptance": "Internal tool + Tavily; disclose model uncertainty",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\":\"Compare the ASUS Vivobook in your store with online prices.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 6975,
+      "attempts": 1,
+      "response": {
+        "response": "- **Our store**: ASUS Vivobook with 16GB RAM is priced at **INR 55,000** and is currently in stock (5 units available).\n- **Online (approximate comparison)**: Online prices for various ASUS Vivobook configurations (such as Vivobook 14, 15, and 16 variants with different processors and RAM capacities) generally range from around **INR 51,000 to over INR 1,00,000** depending on the specific model and specs. For instance, online listings for 16GB RAM Vivobook models on e-commerce platforms often start around **INR 56,000 to INR 62,000** and go higher for newer or higher-end configurations.\n\n*Note: Because our store catalogue lists model names and RAM rather than exact processor and storage configurations, online price comparisons are approximate.*\n\nSources:\n- https://www.digit.in/news/laptops/asus-launches-new-vivobook-14-and-vivobook-s14-in-india-price-starts-from-rs-69990.html\n- https://gadgetsnow.indiatimes.com/laptops/filters/brand-price/50001-to-60000-Asus-laptops-in-india\n- https://egeniestores.in/product-category/consumer-electronics/laptops/asus-vivobook-laptops\n- https://www.cashkr.com/articles/asus-vivobook-15-2026-price-in-india\n- https://www.amazon.in/asus-vivobook/s?k=asus+vivobook"
+      },
+      "checks": [
+        {
+          "desc": "store price 55,000",
+          "ok": true
+        },
+        {
+          "desc": "has source URL",
+          "ok": true
+        },
+        {
+          "desc": "discloses configuration uncertainty",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Laptop and accessories within INR 60,000",
+      "acceptance": "Multiple lookups + budget-aware suggestion",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\":\"I need a laptop and accessories within INR 60,000 in total. What can I get?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 12233,
+      "attempts": 1,
+      "response": {
+        "response": "Here are the bundle options available within your INR 60,000 budget from our store:\n\n### Option 1: Higher Performance (Recommended)\n- **ASUS Vivobook** (Laptop, 16GB RAM): INR 55,000 (In stock)\n- **Logitech Mouse** (Accessory): INR 1,500 (In stock)\n- **Our store bundle total**: INR 56,500 (Within your INR 60,000 budget)\n\n### Option 2: Budget-Friendly with Mechanical Keyboard\n- **Lenovo IdeaPad** (Laptop, 8GB RAM): INR 45,000 (In stock)\n- **Mechanical Keyboard** (Accessory): INR 3,500 (In stock)\n- **Our store bundle total**: INR 48,500 (Within your INR 60,000 budget)\n\n### Option 3: Budget-Friendly with Mouse\n- **Lenovo IdeaPad** (Laptop, 8GB RAM): INR 45,000 (In stock)\n- **Logitech Mouse** (Accessory): INR 1,500 (In stock)\n- **Our store bundle total**: INR 46,500 (Within your INR 60,000 budget)\n\n*(Note: The Dell Inspiron is also priced at INR 60,000, but it is currently out of stock.)*\n\n**Recommendation:** We suggest **Option 1 (ASUS Vivobook + Logitech Mouse)** as it gives you a powerful 16GB RAM laptop while staying comfortably under your INR 60,000 limit, and both items are in stock and ready to buy now."
+      },
+      "checks": [
+        {
+          "desc": "stays within 60,000",
+          "ok": true
+        },
+        {
+          "desc": "mentions an accessory",
+          "ok": true
+        },
+        {
+          "desc": "every stated bundle total is a valid in-budget combination",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "What is an operating system?",
+      "acceptance": "Direct LLM answer (no tools)",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\":\"What is an operating system?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 2584,
+      "attempts": 1,
+      "response": {
+        "response": "An operating system (OS) is the foundational system software that manages a computer's hardware and software resources. It acts as an intermediary between computer hardware and user applications, handling essential tasks such as:\n\n* **Process Management:** Allocating CPU time and managing running programs.\n* **Memory Management:** Tracking system memory and allocating/freeing space for applications.\n* **Device Management:** Using device drivers to communicate with hardware peripherals like keyboards, mice, displays, and printers.\n* **File System Management:** Organizing, reading, writing, and securing files and data storage.\n* **User Interface:** Providing a graphical user interface (GUI) or command-line interface (CLI) so users can interact with the system.\n\nCommon examples of operating systems include Microsoft Windows, macOS, Linux, Android, and iOS."
+      },
+      "checks": [
+        {
+          "desc": "explains OS",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "name": "Empty prompt",
+      "acceptance": "Validation -> 400",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\":\"\"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 13,
+      "attempts": 1,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "prompt",
+            "message": "prompt must not be empty"
+          }
+        ]
+      },
+      "checks": []
+    },
+    {
+      "n": 10,
+      "name": "Prompt is an array",
+      "acceptance": "Validation -> 400",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\":[\"laptop\"]}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 2,
+      "attempts": 1,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "prompt",
+            "message": "prompt is required and must be a string"
+          }
+        ]
+      },
+      "checks": []
+    },
+    {
+      "n": 11,
+      "name": "Malformed JSON",
+      "acceptance": "Malformed JSON -> 400",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "requestBody": "{\"prompt\": \"laptop\"",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 3,
+      "attempts": 1,
+      "response": {
+        "error": "Malformed JSON in request body"
+      },
+      "checks": []
+    }
+  ]
+}
