@@ -1,0 +1,26 @@
+{
+  "name": "w1-02-interview-evaluator",
+  "version": "1.0.0",
+  "description": "AI Interview Feedback System - rubric-based answer evaluation with LangChain llm.invoke()",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "smoke": "node scripts/smoke.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/google": "^0.2.17",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.8",
+    "zod": "^4.6.7"
+  }
+}
