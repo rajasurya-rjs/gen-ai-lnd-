@@ -1,0 +1,1434 @@
+{
+  "app": "w3-01-memory-enabled-tutor",
+  "label": "live",
+  "model": "gemini-2.5-flash",
+  "generatedAt": "2026-12-22T06:09:42.036Z",
+  "summary": {
+    "steps": 29,
+    "passed": 29
+  },
+  "results": [
+    {
+      "n": 1,
+      "stage": "stateless",
+      "name": "Stateless: chat A states preference",
+      "acceptance": "Stage 1 - system + current user only",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"stage1-chat-a\",\"prompt\":\"My preferred language is JavaScript. Please use it for examples in this chat.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 1278,
+      "response": {
+        "conversationId": "stage1-chat-a",
+        "response": "Got it! We'll use JavaScript for all our examples from now on. What would you like to learn or practice today?"
+      },
+      "modelInput": {
+        "mode": "stateless",
+        "conversation": "stage1-chat-a",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=stateless conversation=stage1-chat-a messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm] output conversation=stage1-chat-a chars=110 ms=1091",
+        "INFO  [memory] mode=stateless: turn discarded, nothing stored for conversation=stage1-chat-a",
+        "INFO  [http] POST /api/tutor/chat -> 200 (1099 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "stateless",
+      "name": "Stateless: chat A follow-up 'which language?'",
+      "acceptance": "Stage 1 - follow-up has no context",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"stage1-chat-a\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 2,
+      "durationMs": 51980,
+      "response": {
+        "conversationId": "stage1-chat-a",
+        "response": "You haven't mentioned a preferred programming language in our conversation yet, so please let me know which one you'd like to use!"
+      },
+      "modelInput": {
+        "mode": "stateless",
+        "conversation": "stage1-chat-a",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=stateless conversation=stage1-chat-a messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=stage1-chat-a chars=130 ms=1643",
+        "INFO  [memory] mode=stateless: turn discarded, nothing stored for conversation=stage1-chat-a",
+        "INFO  [http] POST /api/tutor/chat -> 200 (1645 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user",
+          "pass": true
+        },
+        {
+          "name": "answer does not recall JavaScript (no context)",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "array",
+      "name": "Array: chat A states JavaScript",
+      "acceptance": "Stage 2 - array stores A's turn",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"stage2-chat-a\",\"prompt\":\"My preferred language is JavaScript. Please use it for examples in this chat.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 10778,
+      "response": {
+        "conversationId": "stage2-chat-a",
+        "response": "Got it! From now on, I'll use JavaScript for all our code examples. \n\nWhat would you like to learn or practice today? We can cover anything from the basics like variables and loops to functions, arrays, or solving a specific problem you're working on."
+      },
+      "modelInput": {
+        "mode": "array",
+        "conversation": "stage2-chat-a",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=array conversation=stage2-chat-a messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm] output conversation=stage2-chat-a chars=251 ms=10606",
+        "INFO  [memory] stored turn mode=array conversation=stage2-chat-a history=0->2 (store: conversations=1 messages=2)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (10615 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "array",
+      "name": "Array: chat B states Python (input already contains A's turn)",
+      "acceptance": "Stage 2 - shared-history leak",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"stage2-chat-b\",\"prompt\":\"My preferred language is Python. Please use it for examples in this chat.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 7177,
+      "response": {
+        "conversationId": "stage2-chat-b",
+        "response": "No problem at all! I've switched your preferred language to Python. \n\nWhat would you like to learn or practice today? We can dive into anything from basic variables and loops to functions, lists, or working through a specific problem."
+      },
+      "modelInput": {
+        "mode": "array",
+        "conversation": "stage2-chat-b",
+        "messages": 4,
+        "history": 2,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "#2 assistant \"Got it! From now on, I'll use JavaScript for all our code examples. Wh... (249 chars)\"",
+        "#3 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=array conversation=stage2-chat-b messages=4 history=2 roles=system,user,assistant,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm]   #2 assistant \"Got it! From now on, I'll use JavaScript for all our code examples. Wh... (249 chars)\"",
+        "INFO  [llm]   #3 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\"",
+        "INFO  [llm] output conversation=stage2-chat-b chars=234 ms=7017",
+        "INFO  [memory] stored turn mode=array conversation=stage2-chat-b history=2->4 (store: conversations=1 messages=4)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (7018 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user,assistant,user",
+          "pass": true
+        },
+        {
+          "name": "chat B's model input contains chat A's JavaScript message",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "array",
+      "name": "Array: chat B asks 'which language?'",
+      "acceptance": "Stage 2 - B's answer is built from A+B mixed history",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"stage2-chat-b\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 2,
+      "durationMs": 25709,
+      "response": {
+        "conversationId": "stage2-chat-b",
+        "response": "You said your preferred programming language is Python."
+      },
+      "modelInput": {
+        "mode": "array",
+        "conversation": "stage2-chat-b",
+        "messages": 6,
+        "history": 4,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "#2 assistant \"Got it! From now on, I'll use JavaScript for all our code examples. Wh... (249 chars)\"",
+        "#3 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\"",
+        "#4 assistant \"No problem at all! I've switched your preferred language to Python. Wh... (232 chars)\"",
+        "#5 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=array conversation=stage2-chat-b messages=6 history=4 roles=system,user,assistant,user,assistant,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm]   #2 assistant \"Got it! From now on, I'll use JavaScript for all our code examples. Wh... (249 chars)\"",
+        "INFO  [llm]   #3 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\"",
+        "INFO  [llm]   #4 assistant \"No problem at all! I've switched your preferred language to Python. Wh... (232 chars)\"",
+        "INFO  [llm]   #5 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=stage2-chat-b chars=55 ms=5242",
+        "INFO  [memory] stored turn mode=array conversation=stage2-chat-b history=4->6 (store: conversations=1 messages=6)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (5248 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user,assistant,user,assistant,user",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "array",
+      "name": "Array: chat A asks 'which language?' (input now contains B's Python turn)",
+      "acceptance": "Stage 2 - A's answer is contaminated by B",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"stage2-chat-a\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 5865,
+      "response": {
+        "conversationId": "stage2-chat-a",
+        "response": "You said your preferred programming language is Python."
+      },
+      "modelInput": {
+        "mode": "array",
+        "conversation": "stage2-chat-a",
+        "messages": 8,
+        "history": 6,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "#2 assistant \"Got it! From now on, I'll use JavaScript for all our code examples. Wh... (249 chars)\"",
+        "#3 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\"",
+        "#4 assistant \"No problem at all! I've switched your preferred language to Python. Wh... (232 chars)\"",
+        "#5 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "#6 assistant \"You said your preferred programming language is Python.\"",
+        "#7 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=array conversation=stage2-chat-a messages=8 history=6 roles=system,user,assistant,user,assistant,user,assistant,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm]   #2 assistant \"Got it! From now on, I'll use JavaScript for all our code examples. Wh... (249 chars)\"",
+        "INFO  [llm]   #3 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\"",
+        "INFO  [llm]   #4 assistant \"No problem at all! I've switched your preferred language to Python. Wh... (232 chars)\"",
+        "INFO  [llm]   #5 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm]   #6 assistant \"You said your preferred programming language is Python.\"",
+        "INFO  [llm]   #7 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=stage2-chat-a chars=55 ms=5704",
+        "INFO  [memory] stored turn mode=array conversation=stage2-chat-a history=6->8 (store: conversations=1 messages=8)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (5706 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user,assistant,user,assistant,user,assistant,user",
+          "pass": true
+        },
+        {
+          "name": "chat A's model input contains chat B's Python message",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "array",
+      "name": "Array: DELETE chat A",
+      "acceptance": "Stage 2 - cannot clear one conversation",
+      "method": "DELETE",
+      "path": "/api/tutor/conversations/stage2-chat-a",
+      "port": 4301,
+      "requestBody": null,
+      "status": 204,
+      "expectStatus": 204,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 154,
+      "response": null,
+      "modelInput": null,
+      "modelInputPreview": [],
+      "serverLogLines": [
+        "WARN  [memory] mode=array cannot clear only conversation=stage2-chat-a: the single array has no partition, so ALL 8 messages of every conversation were cleared",
+        "INFO  [memory] cleared mode=array conversation=stage2-chat-a removedMessages=8 (store: conversations=0 messages=0)",
+        "INFO  [http] DELETE /api/tutor/conversations/stage2-chat-a -> 204 (1 ms)"
+      ],
+      "checks": [
+        {
+          "name": "server warns that ALL conversations were cleared",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "stage": "array",
+      "name": "Array: chat B after clearing A has lost its history too",
+      "acceptance": "Stage 2 - clear A wiped B",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"stage2-chat-b\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 5958,
+      "response": {
+        "conversationId": "stage2-chat-b",
+        "response": "You haven't told me your preferred programming language yet, so please let me know which one you'd like to use!"
+      },
+      "modelInput": {
+        "mode": "array",
+        "conversation": "stage2-chat-b",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=array conversation=stage2-chat-b messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=stage2-chat-b chars=111 ms=5801",
+        "INFO  [memory] stored turn mode=array conversation=stage2-chat-b history=0->2 (store: conversations=1 messages=2)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (5802 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "stage": "map",
+      "name": "Map: chat A states JavaScript",
+      "acceptance": "Chat A: preferred language JavaScript",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-a\",\"prompt\":\"My preferred language is JavaScript. Please use it for examples in this chat.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 6137,
+      "response": {
+        "conversationId": "chat-a",
+        "response": "Got it! JavaScript is a fantastic language to learn. \n\nSince you've set your preference, whenever you need an example or have a coding question, I'll use JavaScript to help explain things clearly. \n\nWhat would you like to learn or work on today?"
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-a",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-a messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm] output conversation=chat-a chars=245 ms=5967",
+        "INFO  [memory] stored turn mode=map conversation=chat-a history=0->2 (store: conversations=1 messages=2)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (5980 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "stage": "map",
+      "name": "Map: chat A asks which language",
+      "acceptance": "Chat A: recalls JavaScript",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-a\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 1116,
+      "response": {
+        "conversationId": "chat-a",
+        "response": "You said your preferred programming language is JavaScript."
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-a",
+        "messages": 4,
+        "history": 2,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "#2 assistant \"Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)\"",
+        "#3 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-a messages=4 history=2 roles=system,user,assistant,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm]   #2 assistant \"Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)\"",
+        "INFO  [llm]   #3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=chat-a chars=59 ms=960",
+        "INFO  [memory] stored turn mode=map conversation=chat-a history=2->4 (store: conversations=1 messages=4)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (962 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user,assistant,user",
+          "pass": true
+        },
+        {
+          "name": "answer recalls JavaScript",
+          "pass": true
+        },
+        {
+          "name": "answer does not mention Python",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "stage": "map",
+      "name": "Map: chat B states Python",
+      "acceptance": "Chat B: preferred language Python",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-b\",\"prompt\":\"My preferred language is Python. Please use it for examples in this chat.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 27820,
+      "response": {
+        "conversationId": "chat-b",
+        "response": "Got it! From now on, I'll use Python for all our examples. What programming concept would you like to explore today?"
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-b",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-b messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\"",
+        "INFO  [llm] output conversation=chat-b chars=116 ms=27662",
+        "INFO  [memory] stored turn mode=map conversation=chat-b history=0->2 (store: conversations=2 messages=6)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (27664 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "stage": "map",
+      "name": "Map: chat B asks which language",
+      "acceptance": "Chat B: recalls Python, not A's information",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-b\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 2,
+      "durationMs": 27041,
+      "response": {
+        "conversationId": "chat-b",
+        "response": "You said you prefer Python."
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-b",
+        "messages": 4,
+        "history": 2,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\"",
+        "#2 assistant \"Got it! From now on, I'll use Python for all our examples. What progra... (116 chars)\"",
+        "#3 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-b messages=4 history=2 roles=system,user,assistant,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\"",
+        "INFO  [llm]   #2 assistant \"Got it! From now on, I'll use Python for all our examples. What progra... (116 chars)\"",
+        "INFO  [llm]   #3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=chat-b chars=27 ms=6592",
+        "INFO  [memory] stored turn mode=map conversation=chat-b history=2->4 (store: conversations=2 messages=8)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (6595 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user,assistant,user",
+          "pass": true
+        },
+        {
+          "name": "answer recalls Python",
+          "pass": true
+        },
+        {
+          "name": "answer does not mention JavaScript",
+          "pass": true
+        },
+        {
+          "name": "chat B's model input has no JavaScript message",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "map",
+      "name": "Map: chat A asks for a closure example",
+      "acceptance": "Simplify previous example (setup)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-a\",\"prompt\":\"Show me a small closure example (at most 8 lines of code).\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 18338,
+      "response": {
+        "conversationId": "chat-a",
+        "response": "A closure is a function that remembers and can access variables from its outer scope, even after that outer function has finished running. \n\nHere is a quick example where the inner function remembers the `count` variable:\n\n```javascript\nfunction makeCounter() {\n  let count = 0;\n  return function() {\n    return ++count;\n  };\n}\n\nconst counter = makeCounter();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2\n```"
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-a",
+        "messages": 6,
+        "history": 4,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "#2 assistant \"Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)\"",
+        "#3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "#4 assistant \"You said your preferred programming language is JavaScript.\"",
+        "#5 user      \"Show me a small closure example (at most 8 lines of code).\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-a messages=6 history=4 roles=system,user,assistant,user,assistant,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm]   #2 assistant \"Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)\"",
+        "INFO  [llm]   #3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm]   #4 assistant \"You said your preferred programming language is JavaScript.\"",
+        "INFO  [llm]   #5 user      \"Show me a small closure example (at most 8 lines of code).\"",
+        "INFO  [llm] output conversation=chat-a chars=421 ms=18182",
+        "INFO  [memory] stored turn mode=map conversation=chat-a history=4->6 (store: conversations=2 messages=10)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (18185 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user,assistant,user,assistant,user",
+          "pass": true
+        },
+        {
+          "name": "answer contains JavaScript code",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "map",
+      "name": "Map: chat A asks to simplify the previous example",
+      "acceptance": "Uses previous assistant message",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-a\",\"prompt\":\"Simplify the previous example even further.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 7142,
+      "response": {
+        "conversationId": "chat-a",
+        "response": "We can simplify it by using an arrow function to return a function that modifies an outer variable directly. \n\nHere is an even shorter closure:\n\n```javascript\nfunction createCounter() {\n  let count = 0;\n  return () => ++count;\n}\n\nconst count = createCounter();\nconsole.log(count()); // 1\nconsole.log(count()); // 2\n```"
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-a",
+        "messages": 8,
+        "history": 6,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "#2 assistant \"Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)\"",
+        "#3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "#4 assistant \"You said your preferred programming language is JavaScript.\"",
+        "#5 user      \"Show me a small closure example (at most 8 lines of code).\"",
+        "#6 assistant \"A closure is a function that remembers and can access variables from i... (407 chars)\"",
+        "#7 user      \"Simplify the previous example even further.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-a messages=8 history=6 roles=system,user,assistant,user,assistant,user,assistant,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm]   #2 assistant \"Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)\"",
+        "INFO  [llm]   #3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm]   #4 assistant \"You said your preferred programming language is JavaScript.\"",
+        "INFO  [llm]   #5 user      \"Show me a small closure example (at most 8 lines of code).\"",
+        "INFO  [llm]   #6 assistant \"A closure is a function that remembers and can access variables from i... (407 chars)\"",
+        "INFO  [llm]   #7 user      \"Simplify the previous example even further.\"",
+        "INFO  [llm] output conversation=chat-a chars=318 ms=6983",
+        "INFO  [memory] stored turn mode=map conversation=chat-a history=6->8 (store: conversations=2 messages=12)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (6986 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user,assistant,user,assistant,user,assistant,user",
+          "pass": true
+        },
+        {
+          "name": "message #6 sent to the model is the previous assistant example",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "map",
+      "name": "Map: chat A model failure (SIMULATED provider error via marker)",
+      "acceptance": "Model failure: 502, successful-turn history unchanged",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-a\",\"prompt\":\"Explain hoisting. __simulate_provider_failure__\"}",
+      "status": 502,
+      "expectStatus": 502,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 156,
+      "response": {
+        "error": "AI service failed to produce a response. Please try again later."
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-a",
+        "messages": 10,
+        "history": 8,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "#2 assistant \"Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)\"",
+        "#3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "#4 assistant \"You said your preferred programming language is JavaScript.\"",
+        "#5 user      \"Show me a small closure example (at most 8 lines of code).\"",
+        "#6 assistant \"A closure is a function that remembers and can access variables from i... (407 chars)\"",
+        "#7 user      \"Simplify the previous example even further.\"",
+        "#8 assistant \"We can simplify it by using an arrow function to return a function tha... (310 chars)\"",
+        "#9 user      \"Explain hoisting. __simulate_provider_failure__\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-a messages=10 history=8 roles=system,user,assistant,user,assistant,user,assistant,user,assistant,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm]   #2 assistant \"Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)\"",
+        "INFO  [llm]   #3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm]   #4 assistant \"You said your preferred programming language is JavaScript.\"",
+        "INFO  [llm]   #5 user      \"Show me a small closure example (at most 8 lines of code).\"",
+        "INFO  [llm]   #6 assistant \"A closure is a function that remembers and can access variables from i... (407 chars)\"",
+        "INFO  [llm]   #7 user      \"Simplify the previous example even further.\"",
+        "INFO  [llm]   #8 assistant \"We can simplify it by using an arrow function to return a function tha... (310 chars)\"",
+        "INFO  [llm]   #9 user      \"Explain hoisting. __simulate_provider_failure__\"",
+        "WARN  [llm] SIMULATED provider failure (marker found in current prompt); Gemini not called",
+        "WARN  [memory] turn NOT stored (provider failure) conversation=chat-a history=8 unchanged",
+        "ERROR [upstream] POST /api/tutor/chat: LangChain llm.invoke failed | cause: Simulated provider failure (SIMULATE_LLM_FAILURE_MARKER)",
+        "INFO  [http] POST /api/tutor/chat -> 502 (2 ms)"
+      ],
+      "checks": [
+        {
+          "name": "log: turn NOT stored, history=8 unchanged",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "map",
+      "name": "Map: chat A after the failure - history still the 8 successful messages",
+      "acceptance": "Model failure: next turn sees only successful turns",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-a\",\"prompt\":\"What topic did we cover most recently? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 6399,
+      "response": {
+        "conversationId": "chat-a",
+        "response": "We most recently covered closures by simplifying a counter example using an arrow function."
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-a",
+        "messages": 10,
+        "history": 8,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "#2 assistant \"Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)\"",
+        "#3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "#4 assistant \"You said your preferred programming language is JavaScript.\"",
+        "#5 user      \"Show me a small closure example (at most 8 lines of code).\"",
+        "#6 assistant \"A closure is a function that remembers and can access variables from i... (407 chars)\"",
+        "#7 user      \"Simplify the previous example even further.\"",
+        "#8 assistant \"We can simplify it by using an arrow function to return a function tha... (310 chars)\"",
+        "#9 user      \"What topic did we cover most recently? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-a messages=10 history=8 roles=system,user,assistant,user,assistant,user,assistant,user,assistant,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "INFO  [llm]   #2 assistant \"Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)\"",
+        "INFO  [llm]   #3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm]   #4 assistant \"You said your preferred programming language is JavaScript.\"",
+        "INFO  [llm]   #5 user      \"Show me a small closure example (at most 8 lines of code).\"",
+        "INFO  [llm]   #6 assistant \"A closure is a function that remembers and can access variables from i... (407 chars)\"",
+        "INFO  [llm]   #7 user      \"Simplify the previous example even further.\"",
+        "INFO  [llm]   #8 assistant \"We can simplify it by using an arrow function to return a function tha... (310 chars)\"",
+        "INFO  [llm]   #9 user      \"What topic did we cover most recently? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=chat-a chars=91 ms=6240",
+        "INFO  [memory] stored turn mode=map conversation=chat-a history=8->10 (store: conversations=2 messages=14)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (6243 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input history = 8 (failed prompt not stored)",
+          "pass": true
+        },
+        {
+          "name": "failed 'hoisting' prompt is not in the model input",
+          "pass": true
+        },
+        {
+          "name": "answer refers to closures",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "map",
+      "name": "Map: DELETE chat A",
+      "acceptance": "Clear chat A: 204",
+      "method": "DELETE",
+      "path": "/api/tutor/conversations/chat-a",
+      "port": 4301,
+      "requestBody": null,
+      "status": 204,
+      "expectStatus": 204,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 154,
+      "response": null,
+      "modelInput": null,
+      "modelInputPreview": [],
+      "serverLogLines": [
+        "INFO  [memory] cleared mode=map conversation=chat-a removedMessages=10 (store: conversations=1 messages=4)",
+        "INFO  [http] DELETE /api/tutor/conversations/chat-a -> 204 (1 ms)"
+      ],
+      "checks": [
+        {
+          "name": "log: A removed (10 msgs), B's 4 remain",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "map",
+      "name": "Map: chat A after clear asks which language",
+      "acceptance": "Clear chat A: subsequent A request has empty previous history",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-a\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 6162,
+      "response": {
+        "conversationId": "chat-a",
+        "response": "You have not mentioned a preferred programming language yet in our conversation!"
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-a",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-a messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=chat-a chars=80 ms=6006",
+        "INFO  [memory] stored turn mode=map conversation=chat-a history=0->2 (store: conversations=2 messages=6)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (6008 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user",
+          "pass": true
+        },
+        {
+          "name": "answer does not recall JavaScript",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "map",
+      "name": "Map: chat B after clearing A asks which language",
+      "acceptance": "Chat B after clearing A: history unaffected",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-b\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 5847,
+      "response": {
+        "conversationId": "chat-b",
+        "response": "You said your preferred programming language is Python."
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-b",
+        "messages": 6,
+        "history": 4,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\"",
+        "#2 assistant \"Got it! From now on, I'll use Python for all our examples. What progra... (116 chars)\"",
+        "#3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "#4 assistant \"You said you prefer Python.\"",
+        "#5 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-b messages=6 history=4 roles=system,user,assistant,user,assistant,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is Python. Please use it for examples in this ch... (73 chars)\"",
+        "INFO  [llm]   #2 assistant \"Got it! From now on, I'll use Python for all our examples. What progra... (116 chars)\"",
+        "INFO  [llm]   #3 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm]   #4 assistant \"You said you prefer Python.\"",
+        "INFO  [llm]   #5 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=chat-b chars=55 ms=5690",
+        "INFO  [memory] stored turn mode=map conversation=chat-b history=4->6 (store: conversations=2 messages=8)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (5692 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user,assistant,user,assistant,user",
+          "pass": true
+        },
+        {
+          "name": "answer still recalls Python",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "map",
+      "name": "Missing conversationId",
+      "acceptance": "Missing ID: 400",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"prompt\":\"Explain closures.\"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 153,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "conversationId",
+            "message": "conversationId is required and must be a string"
+          }
+        ]
+      },
+      "modelInput": null,
+      "modelInputPreview": [],
+      "serverLogLines": [
+        "INFO  [http] POST /api/tutor/chat -> 400 (1 ms)"
+      ],
+      "checks": []
+    },
+    {
+      "n": 21,
+      "stage": "map",
+      "name": "Empty prompt",
+      "acceptance": "Empty prompt: 400",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-b\",\"prompt\":\"   \"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 155,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "prompt",
+            "message": "prompt must not be empty or whitespace"
+          }
+        ]
+      },
+      "modelInput": null,
+      "modelInputPreview": [],
+      "serverLogLines": [
+        "INFO  [http] POST /api/tutor/chat -> 400 (1 ms)"
+      ],
+      "checks": []
+    },
+    {
+      "n": 22,
+      "stage": "map",
+      "name": "Invalid ID characters",
+      "acceptance": "ID validation: 400",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat b/../x\",\"prompt\":\"Hi\"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 153,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "conversationId",
+            "message": "conversationId must be 1-100 characters: letters, digits, hyphens or underscores"
+          }
+        ]
+      },
+      "modelInput": null,
+      "modelInputPreview": [],
+      "serverLogLines": [
+        "INFO  [http] POST /api/tutor/chat -> 400 (1 ms)"
+      ],
+      "checks": []
+    },
+    {
+      "n": 23,
+      "stage": "map",
+      "name": "ID longer than 100 characters",
+      "acceptance": "ID validation: 400",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"prompt\":\"Hi\"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 156,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "conversationId",
+            "message": "conversationId must be 1-100 characters: letters, digits, hyphens or underscores"
+          }
+        ]
+      },
+      "modelInput": null,
+      "modelInputPreview": [],
+      "serverLogLines": [
+        "INFO  [http] POST /api/tutor/chat -> 400 (1 ms)"
+      ],
+      "checks": []
+    },
+    {
+      "n": 24,
+      "stage": "map",
+      "name": "DELETE with invalid ID",
+      "acceptance": "ID validation on clear: 400",
+      "method": "DELETE",
+      "path": "/api/tutor/conversations/bad%20id",
+      "port": 4301,
+      "requestBody": null,
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 153,
+      "response": {
+        "error": "Invalid conversation ID",
+        "details": [
+          {
+            "field": "id",
+            "message": "id must be 1-100 characters: letters, digits, hyphens or underscores"
+          }
+        ]
+      },
+      "modelInput": null,
+      "modelInputPreview": [],
+      "serverLogLines": [
+        "INFO  [http] DELETE /api/tutor/conversations/bad%20id -> 400 (1 ms)"
+      ],
+      "checks": []
+    },
+    {
+      "n": 25,
+      "stage": "map",
+      "name": "Malformed JSON",
+      "acceptance": "Invalid request: 400",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\": \"chat-b\",",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 155,
+      "response": {
+        "error": "Malformed JSON in request body"
+      },
+      "modelInput": null,
+      "modelInputPreview": [],
+      "serverLogLines": [
+        "INFO  [http] POST /api/tutor/chat -> 400 (2 ms)"
+      ],
+      "checks": []
+    },
+    {
+      "n": 26,
+      "stage": "map-restarted",
+      "name": "After restart: chat B asks which language",
+      "acceptance": "Restart backend: all Map histories disappear",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-b\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 7245,
+      "response": {
+        "conversationId": "chat-b",
+        "response": "You haven't mentioned a preferred programming language yet in our conversation."
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-b",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-b messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=chat-b chars=79 ms=7077",
+        "INFO  [memory] stored turn mode=map conversation=chat-b history=0->2 (store: conversations=1 messages=2)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (7088 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user",
+          "pass": true
+        },
+        {
+          "name": "answer does not recall Python",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "stage": "map-restarted",
+      "name": "After restart: chat A asks which language",
+      "acceptance": "Restart backend: all Map histories disappear",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4301,
+      "requestBody": "{\"conversationId\":\"chat-a\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 6867,
+      "response": {
+        "conversationId": "chat-a",
+        "response": "You have not mentioned a preferred programming language yet in our conversation."
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-a",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-a messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "INFO  [llm] output conversation=chat-a chars=80 ms=6710",
+        "INFO  [memory] stored turn mode=map conversation=chat-a history=0->2 (store: conversations=2 messages=4)",
+        "INFO  [http] POST /api/tutor/chat -> 200 (6713 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input roles = system,user",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "map-bad-model",
+      "name": "Real Gemini error (invalid model name) -> 502",
+      "acceptance": "Model failure: 502 (genuine provider error)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4311,
+      "requestBody": "{\"conversationId\":\"chat-fail\",\"prompt\":\"My preferred language is JavaScript. Please use it for examples in this chat.\"}",
+      "status": 502,
+      "expectStatus": 502,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 445,
+      "response": {
+        "error": "AI service failed to produce a response. Please try again later."
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-fail",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-fail messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"My preferred language is JavaScript. Please use it for examples in thi... (77 chars)\"",
+        "WARN  [memory] turn NOT stored (provider failure) conversation=chat-fail history=0 unchanged",
+        "ERROR [upstream] POST /api/tutor/chat: LangChain llm.invoke failed | cause: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-model-that-does-not-exist:generateContent: [404 Not Found] models/gemini-model-that-does-not-exist is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+        "INFO  [http] POST /api/tutor/chat -> 502 (289 ms)"
+      ],
+      "checks": [
+        {
+          "name": "log: upstream cause recorded",
+          "pass": true
+        },
+        {
+          "name": "log: nothing stored",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "map-bad-model",
+      "name": "Same ID again: history still empty after the failure",
+      "acceptance": "Model failure: history unchanged",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "port": 4311,
+      "requestBody": "{\"conversationId\":\"chat-fail\",\"prompt\":\"Which programming language did I say I prefer? Answer in one sentence.\"}",
+      "status": 502,
+      "expectStatus": 502,
+      "statusOk": true,
+      "attempts": 1,
+      "durationMs": 355,
+      "response": {
+        "error": "AI service failed to produce a response. Please try again later."
+      },
+      "modelInput": {
+        "mode": "map",
+        "conversation": "chat-fail",
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "modelInputPreview": [
+        "#0 system    (tutor system prompt, 976 chars)",
+        "#1 user      \"Which programming language did I say I prefer? Answer in one sentence.\""
+      ],
+      "serverLogLines": [
+        "INFO  [llm] input mode=map conversation=chat-fail messages=2 history=0 roles=system,user",
+        "INFO  [llm]   #0 system    (tutor system prompt, 976 chars)",
+        "INFO  [llm]   #1 user      \"Which programming language did I say I prefer? Answer in one sentence.\"",
+        "WARN  [memory] turn NOT stored (provider failure) conversation=chat-fail history=0 unchanged",
+        "ERROR [upstream] POST /api/tutor/chat: LangChain llm.invoke failed | cause: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-model-that-does-not-exist:generateContent: [404 Not Found] models/gemini-model-that-does-not-exist is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+        "INFO  [http] POST /api/tutor/chat -> 502 (202 ms)"
+      ],
+      "checks": [
+        {
+          "name": "model input = system,user (failed turn was not stored)",
+          "pass": true
+        },
+        {
+          "name": "log: history=0 unchanged",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
