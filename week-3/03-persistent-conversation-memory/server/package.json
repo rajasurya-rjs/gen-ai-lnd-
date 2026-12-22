@@ -1,0 +1,30 @@
+{
+  "name": "w3-03-persistent-conversation-memory",
+  "version": "1.0.0",
+  "description": "Coding tutor with MongoDB-backed conversation memory (Conversation + Message models) and history retrieval API",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-concurrency=1",
+    "smoke": "node scripts/smoke.js",
+    "evidence": "node scripts/live-evidence.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@langchain/core": "^1.5.6",
+    "@langchain/google-genai": "^2.3.11",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0"
+  }
+}
