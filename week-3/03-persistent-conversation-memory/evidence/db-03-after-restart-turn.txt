@@ -1,0 +1,14 @@
+# After the first turn on the NEW process (history read back from MongoDB)
+# captured 2026-12-22T06:22:10.054Z with: mongosh --quiet mongodb://127.0.0.1:27017/w3_tutor_memory --eval '<snapshot script in server/scripts/live-evidence.js>'
+# synthetic classroom data only
+conversations: 1, messages: 6
+- Conversation _id=0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01 title="My preferred language is JavaScript. Please use it for examples in this chat." createdAt=2026-12-22T06:21:45.190Z updatedAt=2026-12-22T06:22:08.979Z messages=6
+
+Messages of 0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01 (sorted createdAt, _id):
+  _id=6b2a16f9b7029201e518ef94 createdAt=2026-12-22T06:21:45.190Z role=user      content="My preferred language is JavaScript. Please use it for examples in thi..."
+  _id=6b2a16f9b7029201e518ef95 createdAt=2026-12-22T06:21:45.190Z role=assistant content="Got it! JavaScript is a fantastic language to learn. \n\nSince you've se..."
+  _id=6b2a16ffb7029201e518ef96 createdAt=2026-12-22T06:21:51.983Z role=user      content="Which programming language did I say I prefer? Answer in one sentence."
+  _id=6b2a16ffb7029201e518ef97 createdAt=2026-12-22T06:21:51.983Z role=assistant content="You said you prefer JavaScript."
+  _id=6b2a171023aae1493918d1bd createdAt=2026-12-22T06:22:08.979Z role=user      content="Show a one-line hello world in the language I prefer."
+  _id=6b2a171023aae1493918d1be createdAt=2026-12-22T06:22:08.979Z role=assistant content="Here is a one-line \"Hello, World!\" in JavaScript:\n\n```javascript\nconso..."
+COUNTS {"conversations":1,"messages":6,"focus":{"conversations":1,"messages":6}}

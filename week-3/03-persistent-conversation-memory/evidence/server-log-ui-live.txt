@@ -1,0 +1,65 @@
+
+===== [evidence] START Assignment 03 server (port 4303, MongoDB w3_tutor_memory) =====
+2026-12-22T06:22:33.770Z INFO  [db] connected to MongoDB 127.0.0.1:27017/w3_tutor_memory (indexes ensured)
+2026-12-22T06:22:33.774Z INFO  Persistent tutor listening on http://localhost:4303 (store: MongoDB, model: gemini-2.5-flash, API key configured)
+2026-12-22T06:22:33.774Z WARN  LOG_MODEL_INPUT_PREVIEW=true: message previews are logged (synthetic classroom data only)
+
+===== [evidence] UI step 1: Open the page: saved chats load from MongoDB =====
+2026-12-22T06:22:34.884Z INFO  [http] GET /api/conversations -> 200 (7 ms)
+2026-12-22T06:22:34.889Z INFO  [http] GET /api/conversations -> 200 (2 ms)
+2026-12-22T06:22:34.914Z INFO  [db] history conversation=0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01 messages=8
+2026-12-22T06:22:34.914Z INFO  [http] GET /api/conversations/0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01/messages -> 200 (4 ms)
+
+===== [evidence] UI step 2: New chat: two turns (Python) =====
+2026-12-22T06:22:35.461Z INFO  [db] history conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac messages=0
+2026-12-22T06:22:35.461Z INFO  [llm] input store=mongodb conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac messages=2 history=0 roles=system,user
+2026-12-22T06:22:35.461Z INFO  [llm]   #0 system    (tutor system prompt, 976 chars)
+2026-12-22T06:22:35.461Z INFO  [llm]   #1 user      "My preferred language is Python. Please use it for examples in this ch... (73 chars)"
+2026-12-22T06:22:38.350Z INFO  [llm] output conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac chars=172 ms=2889
+2026-12-22T06:22:38.355Z INFO  [db] upsert conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac inserted (title set)
+2026-12-22T06:22:38.365Z INFO  [db] insert messages=2 conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac (user + assistant)
+2026-12-22T06:22:38.366Z INFO  [http] POST /api/tutor/chat -> 200 (2913 ms)
+2026-12-22T06:22:38.671Z INFO  [db] history conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac messages=2
+2026-12-22T06:22:38.671Z INFO  [llm] input store=mongodb conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac messages=4 history=2 roles=system,user,assistant,user
+2026-12-22T06:22:38.671Z INFO  [llm]   #0 system    (tutor system prompt, 976 chars)
+2026-12-22T06:22:38.671Z INFO  [llm]   #1 user      "My preferred language is Python. Please use it for examples in this ch... (73 chars)"
+2026-12-22T06:22:38.671Z INFO  [llm]   #2 assistant "Got it! I have set your preferred language to Python. Whenever you nee... (170 chars)"
+2026-12-22T06:22:38.671Z INFO  [llm]   #3 user      "Which programming language did I say I prefer? Answer in one sentence."
+2026-12-22T06:22:43.789Z INFO  [llm] output conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac chars=27 ms=5118
+2026-12-22T06:22:43.794Z INFO  [db] upsert conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac matched (title kept, updatedAt touched)
+2026-12-22T06:22:43.887Z INFO  [db] insert messages=2 conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac (user + assistant)
+2026-12-22T06:22:43.888Z INFO  [http] POST /api/tutor/chat -> 200 (5218 ms)
+
+===== [evidence] UI step 3: Refresh the browser: chats reopen =====
+2026-12-22T06:22:44.273Z INFO  [http] GET /api/conversations -> 200 (2 ms)
+2026-12-22T06:22:44.277Z INFO  [http] GET /api/conversations -> 200 (2 ms)
+2026-12-22T06:22:44.285Z INFO  [db] history conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac messages=4
+2026-12-22T06:22:44.285Z INFO  [http] GET /api/conversations/c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac/messages -> 200 (2 ms)
+
+===== [evidence] UI step 4: Open chat A and continue it =====
+2026-12-22T06:22:44.740Z INFO  [db] history conversation=0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01 messages=8
+2026-12-22T06:22:44.741Z INFO  [http] GET /api/conversations/0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01/messages -> 200 (3 ms)
+2026-12-22T06:22:45.123Z INFO  [db] history conversation=0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01 messages=8
+2026-12-22T06:22:45.123Z INFO  [llm] input store=mongodb conversation=0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01 messages=10 history=8 roles=system,user,assistant,user,assistant,user,assistant,user,assistant,user
+2026-12-22T06:22:45.123Z INFO  [llm]   #0 system    (tutor system prompt, 976 chars)
+2026-12-22T06:22:45.123Z INFO  [llm]   #1 user      "My preferred language is JavaScript. Please use it for examples in thi... (77 chars)"
+2026-12-22T06:22:45.123Z INFO  [llm]   #2 assistant "Got it! JavaScript is a fantastic language to learn. Since you've set ... (241 chars)"
+2026-12-22T06:22:45.124Z INFO  [llm]   #3 user      "Which programming language did I say I prefer? Answer in one sentence."
+2026-12-22T06:22:45.124Z INFO  [llm]   #4 assistant "You said you prefer JavaScript."
+2026-12-22T06:22:45.124Z INFO  [llm]   #5 user      "Show a one-line hello world in the language I prefer."
+2026-12-22T06:22:45.124Z INFO  [llm]   #6 assistant "Here is a one-line "Hello, World!" in JavaScript: ```javascript consol... (97 chars)"
+2026-12-22T06:22:45.124Z INFO  [llm]   #7 user      "Thanks! In one sentence, what is a closure?"
+2026-12-22T06:22:45.124Z INFO  [llm]   #8 assistant "A closure is a function that remembers and has access to variables in ... (254 chars)"
+2026-12-22T06:22:45.124Z INFO  [llm]   #9 user      "Remind me: which language do I prefer? One sentence."
+2026-12-22T06:22:45.818Z INFO  [llm] output conversation=0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01 chars=59 ms=694
+2026-12-22T06:22:45.822Z INFO  [db] upsert conversation=0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01 matched (title kept, updatedAt touched)
+2026-12-22T06:22:45.825Z INFO  [db] insert messages=2 conversation=0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01 (user + assistant)
+2026-12-22T06:22:45.825Z INFO  [http] POST /api/tutor/chat -> 200 (705 ms)
+
+===== [evidence] UI step 5: Delete the Python chat from the database and refresh =====
+2026-12-22T06:22:46.577Z INFO  [db] delete conversation=c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac conversations=1 messages=4
+2026-12-22T06:22:46.577Z INFO  [http] DELETE /api/tutor/conversations/c9daf028-4cbe-4bc6-b0b3-df3a61ad47ac -> 204 (5 ms)
+2026-12-22T06:22:46.631Z INFO  [http] GET /api/conversations -> 200 (2 ms)
+2026-12-22T06:22:46.635Z INFO  [http] GET /api/conversations -> 200 (2 ms)
+2026-12-22T06:22:46.644Z INFO  [db] history conversation=0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01 messages=10
+2026-12-22T06:22:46.644Z INFO  [http] GET /api/conversations/0b6f3c1e-7a2d-4e59-9c11-5a1d2e3f4a01/messages -> 200 (3 ms)

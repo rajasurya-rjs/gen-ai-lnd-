@@ -1,0 +1,10 @@
+# Private outage database before mongod is killed
+# captured 2026-12-22T06:22:19.491Z with: mongosh --quiet mongodb://127.0.0.1:27399/w3_tutor_memory_outage --eval '<snapshot script in server/scripts/live-evidence.js>'
+# synthetic classroom data only
+conversations: 1, messages: 2
+- Conversation _id=d4e5f6a7-1829-4b3a-9c4d-5e6f7a8b9c04 title="My preferred language is JavaScript. Please use it for examples in this chat." createdAt=2026-12-22T06:22:18.870Z updatedAt=2026-12-22T06:22:18.870Z messages=2
+
+Messages of d4e5f6a7-1829-4b3a-9c4d-5e6f7a8b9c04 (sorted createdAt, _id):
+  _id=6b2a171a113477bb013a3414 createdAt=2026-12-22T06:22:18.870Z role=user      content="My preferred language is JavaScript. Please use it for examples in thi..."
+  _id=6b2a171a113477bb013a3415 createdAt=2026-12-22T06:22:18.870Z role=assistant content="Got it! JavaScript is a fantastic language to learn. \n\nSince you've se..."
+COUNTS {"conversations":1,"messages":2,"focus":{"conversations":1,"messages":2}}
