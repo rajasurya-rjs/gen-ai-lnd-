@@ -76,17 +76,22 @@ test("400: malformed JSON", async () => {
 });
 
 test("502: upstream failure is reported generically and logged without secrets", async () => {
+  // Build the fake key at runtime so no key-shaped literal is committed (secret scanners).
+  const keyPrefix = ["AI", "za"].join("");
+  const fakeKey = keyPrefix + "X".repeat(35);
   const logger = createMemoryLogger();
   const gen = stubGenerator(() => {
-    throw new Error("403 PERMISSION_DENIED key=AIzaSyDUMMYDUMMYDUMMYDUMMYDUMMY123");
+    throw new Error(`403 PERMISSION_DENIED key=${fakeKey}`);
   });
   const res = await request(createApp({ textGenerator: gen, logger }), { path: "/support/reply", body: valid });
   assert.equal(res.status, 502);
   assert.deepEqual(Object.keys(res.body), ["error"]);
-  assert.doesNotMatch(res.body.error, /PERMISSION|AIza/);
+  assert.doesNotMatch(res.body.error, /PERMISSION/);
+  assert.ok(!res.body.error.includes(keyPrefix));
   const log = logger.lines.join("\n");
   assert.match(log, /\[upstream\]/);
-  assert.doesNotMatch(log, /AIzaSyDUMMY/);
+  assert.ok(!log.includes(fakeKey));
+  assert.ok(!log.includes(keyPrefix + "XXXX"));
 });
 
 test("502: empty model answer", async () => {
