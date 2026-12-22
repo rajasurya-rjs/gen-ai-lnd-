@@ -1,0 +1,137 @@
+2026-12-22T06:11:29.201Z INFO  [db] MongoDB connected: mongodb://127.0.0.1:27017/w2_studypilot (db: w2_studypilot)
+2026-12-22T06:11:29.205Z INFO  StudyPilot API listening on http://localhost:4201 (model: gemini-2.5-flash, maxOutputTokens: 8192, API key configured, CORS origin: http://localhost:5201)
+2026-12-22T06:11:31.557Z INFO  [http] GET /health -> 200 (2 ms)
+2026-12-22T06:11:34.357Z INFO  [http] GET /health -> 200 (1 ms)
+2026-12-22T06:11:34.367Z INFO  [http] GET /api/goals -> 200 (6 ms)
+
+===== [evidence] Step 1: Preview: React goal (deadline today+4, 1.5 h/day) =====
+2026-12-22T06:11:35.288Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=7.5h (2026-12-22..2026-12-26)
+2026-12-22T06:11:35.288Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:11:47.548Z INFO  [llm] result purpose=study-plan chars=1208 finishReason=STOP ms=12260
+2026-12-22T06:11:47.549Z INFO  [plan] preview ready goal=6b2a148e3b4e2aea4a8312c0 chars=1208 dayHeadings=5 plannedHours=7.5 attempts=1 (no DB write)
+2026-12-22T06:11:47.551Z INFO  [http] POST /api/plans/preview -> 200 (12272 ms)
+
+===== [evidence] Step 2: Regenerate preview (same goal) =====
+2026-12-22T06:11:52.893Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=7.5h (2026-12-22..2026-12-26)
+2026-12-22T06:11:52.893Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:12:00.622Z INFO  [llm] result purpose=study-plan chars=1143 finishReason=STOP ms=7729
+2026-12-22T06:12:00.622Z INFO  [plan] preview ready goal=6b2a148e3b4e2aea4a8312c0 chars=1143 dayHeadings=5 plannedHours=7.5 attempts=1 (no DB write)
+2026-12-22T06:12:00.623Z INFO  [http] POST /api/plans/preview -> 200 (7732 ms)
+
+===== [evidence] Step 3: Confirm the regenerated preview =====
+2026-12-22T06:12:01.707Z INFO  [db] StudyPlan.create id=6b2a14b1f70c77fc25f4693a goalId=6b2a148e3b4e2aea4a8312c0 source=ai chars=1143 previewId=93085cfa-b0bc-44a9-a554-0a428b74bb6a
+2026-12-22T06:12:01.708Z INFO  [http] POST /api/plans/confirm -> 201 (10 ms)
+
+===== [evidence] Step 4: Bonus: confirm the same preview again (double click) =====
+2026-12-22T06:12:02.774Z INFO  [plan] confirm replay previewId=93085cfa-b0bc-44a9-a554-0a428b74bb6a -> existing plan 6b2a14b1f70c77fc25f4693a (no new document)
+2026-12-22T06:12:02.774Z INFO  [http] POST /api/plans/confirm -> 200 (2 ms)
+2026-12-22T06:12:03.394Z INFO  [http] GET /api/goals -> 200 (2 ms)
+
+===== [evidence] Step 5: Edit the React goal (hoursPerDay 1.5 -> 2) after preview #1 =====
+2026-12-22T06:12:03.801Z INFO  [db] StudyGoal.update id=6b2a148e3b4e2aea4a8312c0 updatedAt=2026-12-22T06:12:03.798Z
+2026-12-22T06:12:03.802Z INFO  [http] PATCH /api/goals/6b2a148e3b4e2aea4a8312c0 -> 200 (4 ms)
+
+===== [evidence] Step 6: Confirm preview #1 after the goal was edited =====
+2026-12-22T06:12:04.841Z INFO  [http] POST /api/plans/confirm -> 409 (4 ms)
+
+===== [evidence] Step 7: Fresh preview after the edit uses the new DB hours =====
+2026-12-22T06:12:09.942Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=10h (2026-12-22..2026-12-26)
+2026-12-22T06:12:09.942Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:12:19.667Z INFO  [llm] result purpose=study-plan chars=1331 finishReason=STOP ms=9725
+2026-12-22T06:12:19.667Z INFO  [plan] preview ready goal=6b2a148e3b4e2aea4a8312c0 chars=1331 dayHeadings=5 plannedHours=10 attempts=1 (no DB write)
+2026-12-22T06:12:19.667Z INFO  [http] POST /api/plans/preview -> 200 (9727 ms)
+
+===== [evidence] Step 8: Restore the React goal to 1.5 h/day =====
+2026-12-22T06:12:21.261Z INFO  [db] StudyGoal.update id=6b2a148e3b4e2aea4a8312c0 updatedAt=2026-12-22T06:12:21.259Z
+2026-12-22T06:12:21.261Z INFO  [http] PATCH /api/goals/6b2a148e3b4e2aea4a8312c0 -> 200 (2 ms)
+
+===== [evidence] Setup: create synthetic goals for the date-window scenarios =====
+2026-12-22T06:12:21.883Z INFO  [db] StudyGoal.create id=6b2a14c5f70c77fc25f4693b subject="TypeScript basics"
+2026-12-22T06:12:21.883Z INFO  [http] POST /api/goals -> 201 (3 ms)
+
+===== [evidence] Step 9: Preview: deadline today (2 h/day) =====
+2026-12-22T06:12:26.336Z INFO  [plan] preview goal=6b2a14c5f70c77fc25f4693b days=1 budget=2h (2026-12-22..2026-12-22)
+2026-12-22T06:12:26.336Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:12:27.348Z INFO  [llm] result purpose=study-plan chars=395 finishReason=STOP ms=1012
+2026-12-22T06:12:27.349Z INFO  [plan] preview ready goal=6b2a14c5f70c77fc25f4693b chars=395 dayHeadings=1 plannedHours=2 attempts=1 (no DB write)
+2026-12-22T06:12:27.349Z INFO  [http] POST /api/plans/preview -> 200 (1015 ms)
+2026-12-22T06:12:28.006Z INFO  [db] StudyGoal.create id=6b2a14ccf70c77fc25f4693c subject="Past deadline goal (synthetic)"
+2026-12-22T06:12:28.006Z INFO  [http] POST /api/goals -> 201 (2 ms)
+
+===== [evidence] Step 10: Preview: deadline yesterday =====
+2026-12-22T06:12:28.409Z INFO  [http] POST /api/plans/preview -> 400 (2 ms)
+2026-12-22T06:12:29.043Z INFO  [db] StudyGoal.create id=6b2a14cdf70c77fc25f4693d subject="31-day goal (synthetic)"
+2026-12-22T06:12:29.043Z INFO  [http] POST /api/goals -> 201 (2 ms)
+
+===== [evidence] Step 11: Preview: deadline today+30 (31 inclusive days) =====
+2026-12-22T06:12:29.445Z INFO  [http] POST /api/plans/preview -> 400 (1 ms)
+
+===== [evidence] Step 12: Preview: invalid ID 'abc' =====
+2026-12-22T06:12:30.477Z INFO  [http] POST /api/plans/preview -> 400 (1 ms)
+
+===== [evidence] Step 13: Preview: unknown (well-formed) ID =====
+2026-12-22T06:12:31.539Z INFO  [http] POST /api/plans/preview -> 404 (1 ms)
+
+===== [evidence] Step 14: Confirm: unknown (well-formed) ID =====
+2026-12-22T06:12:32.655Z INFO  [http] POST /api/plans/confirm -> 404 (2 ms)
+
+===== [evidence] Step 15: Preview: malformed JSON =====
+2026-12-22T06:12:33.766Z INFO  [http] POST /api/plans/preview -> 400 (1 ms)
+
+===== [evidence] Step 16: Preview: client tries to send hoursPerDay/deadline =====
+2026-12-22T06:12:34.822Z INFO  [http] POST /api/plans/preview -> 400 (1 ms)
+
+===== [evidence] Step 17: Confirm: blank generatedPlan =====
+2026-12-22T06:12:35.902Z INFO  [http] POST /api/plans/confirm -> 400 (1 ms)
+
+===== [evidence] Step 18: Confirm: 50,001-character generatedPlan =====
+2026-12-22T06:12:36.954Z INFO  [http] POST /api/plans/confirm -> 400 (1 ms)
+
+===== [evidence] Step 19: Retired coupled endpoint POST /api/plans/generate =====
+2026-12-22T06:12:38.000Z INFO  [http] POST /api/plans/generate -> 410 (0 ms)
+
+===== [evidence] Step 20: Assistant chat (stateless, same LangChain model) =====
+2026-12-22T06:12:44.076Z INFO  [llm] invoke purpose=assistant-chat messages=2
+2026-12-22T06:12:50.321Z INFO  [llm] result purpose=assistant-chat chars=322 ms=6245
+2026-12-22T06:12:50.322Z INFO  [http] POST /api/ai/chat -> 200 (6247 ms)
+2026-12-22T06:13:06.800Z INFO  [http] GET /api/goals -> 200 (3 ms)
+2026-12-22T06:13:06.809Z INFO  [http] GET /api/plans -> 200 (11 ms)
+2026-12-22T06:13:07.498Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=7.5h (2026-12-22..2026-12-26)
+2026-12-22T06:13:07.498Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:13:14.575Z INFO  [llm] result purpose=study-plan chars=1206 finishReason=STOP ms=7077
+2026-12-22T06:13:14.575Z INFO  [plan] preview ready goal=6b2a148e3b4e2aea4a8312c0 chars=1206 dayHeadings=5 plannedHours=7.5 attempts=1 (no DB write)
+2026-12-22T06:13:14.576Z INFO  [http] POST /api/plans/preview -> 200 (7079 ms)
+2026-12-22T06:13:15.415Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=7.5h (2026-12-22..2026-12-26)
+2026-12-22T06:13:15.416Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:13:16.912Z INFO  [llm] result purpose=study-plan chars=1072 finishReason=STOP ms=1496
+2026-12-22T06:13:16.912Z INFO  [plan] preview ready goal=6b2a148e3b4e2aea4a8312c0 chars=1072 dayHeadings=5 plannedHours=7.5 attempts=1 (no DB write)
+2026-12-22T06:13:16.913Z INFO  [http] POST /api/plans/preview -> 200 (1498 ms)
+2026-12-22T06:13:17.503Z INFO  [db] StudyPlan.create id=6b2a14fdf70c77fc25f4693e goalId=6b2a148e3b4e2aea4a8312c0 source=ai chars=1119 previewId=3bb49a76-1277-49f5-8bb7-3197ba845357
+2026-12-22T06:13:17.503Z INFO  [http] POST /api/plans/confirm -> 201 (3 ms)
+2026-12-22T06:13:17.516Z INFO  [http] GET /api/goals -> 304 (2 ms)
+2026-12-22T06:13:17.517Z INFO  [http] GET /api/plans -> 200 (3 ms)
+2026-12-22T06:13:18.081Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=7.5h (2026-12-22..2026-12-26)
+2026-12-22T06:13:18.082Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:13:25.574Z INFO  [llm] result purpose=study-plan chars=1097 finishReason=STOP ms=7492
+2026-12-22T06:13:25.574Z INFO  [plan] preview ready goal=6b2a148e3b4e2aea4a8312c0 chars=1097 dayHeadings=5 plannedHours=7.5 attempts=1 (no DB write)
+2026-12-22T06:13:25.575Z INFO  [http] POST /api/plans/preview -> 200 (7495 ms)
+2026-12-22T06:13:26.003Z INFO  [db] StudyGoal.update id=6b2a148e3b4e2aea4a8312c0 updatedAt=2026-12-22T06:13:26.000Z
+2026-12-22T06:13:26.003Z INFO  [http] PATCH /api/goals/6b2a148e3b4e2aea4a8312c0 -> 200 (4 ms)
+2026-12-22T06:13:26.018Z INFO  [http] GET /api/goals -> 200 (2 ms)
+2026-12-22T06:13:26.021Z INFO  [http] GET /api/plans -> 304 (5 ms)
+2026-12-22T06:13:26.651Z INFO  [http] POST /api/plans/confirm -> 409 (4 ms)
+2026-12-22T06:13:27.314Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=10h (2026-12-22..2026-12-26)
+2026-12-22T06:13:27.314Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:13:34.051Z INFO  [llm] result purpose=study-plan chars=1174 finishReason=STOP ms=6737
+2026-12-22T06:13:34.052Z INFO  [plan] preview ready goal=6b2a148e3b4e2aea4a8312c0 chars=1174 dayHeadings=5 plannedHours=10 attempts=1 (no DB write)
+2026-12-22T06:13:34.052Z INFO  [http] POST /api/plans/preview -> 200 (6740 ms)
+2026-12-22T06:13:34.751Z INFO  [http] POST /api/plans/preview -> 400 (1 ms)
+2026-12-22T06:13:34.831Z INFO  [plan] preview goal=6b2a14c5f70c77fc25f4693b days=1 budget=2h (2026-12-22..2026-12-22)
+2026-12-22T06:13:34.831Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:13:41.456Z INFO  [llm] result purpose=study-plan chars=420 finishReason=STOP ms=6625
+2026-12-22T06:13:41.456Z INFO  [plan] preview ready goal=6b2a14c5f70c77fc25f4693b chars=420 dayHeadings=1 plannedHours=2 attempts=1 (no DB write)
+2026-12-22T06:13:41.457Z INFO  [http] POST /api/plans/preview -> 200 (6627 ms)
+2026-12-22T06:13:42.265Z INFO  [db] StudyGoal.update id=6b2a148e3b4e2aea4a8312c0 updatedAt=2026-12-22T06:13:42.264Z
+2026-12-22T06:13:42.265Z INFO  [http] PATCH /api/goals/6b2a148e3b4e2aea4a8312c0 -> 200 (2 ms)
+2026-12-22T06:13:42.280Z INFO  [http] GET /api/goals -> 200 (2 ms)
+2026-12-22T06:13:42.282Z INFO  [http] GET /api/plans -> 304 (3 ms)

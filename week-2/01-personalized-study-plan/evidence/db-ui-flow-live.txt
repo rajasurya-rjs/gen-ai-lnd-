@@ -1,0 +1,9 @@
+# StudyPlan counts (mongosh, mongodb://127.0.0.1:27017/w2_studypilot) during the Playwright UI run 2026-12-22T06:13:06.549Z
+[ui] before preview: db.studyplans.countDocuments() = 1
+[ui] after preview: db.studyplans.countDocuments() = 1
+[ui] after regenerate: db.studyplans.countDocuments() = 1
+[ui] after confirm: db.studyplans.countDocuments() = 2
+[ui] before stale confirm: db.studyplans.countDocuments() = 2
+[ui] after stale confirm (409): db.studyplans.countDocuments() = 2
+[ui] after fresh preview: db.studyplans.countDocuments() = 2
+[ui] end of UI run: db.studyplans.countDocuments() = 2

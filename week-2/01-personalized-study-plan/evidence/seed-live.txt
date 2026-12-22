@@ -1,0 +1,23 @@
+
+> w2-01-studypilot-study-plan-server@1.0.0 seed
+> node scripts/seed.js --reset
+
+2026-12-22T06:11:26.401Z INFO  [db] MongoDB connected: mongodb://127.0.0.1:27017/w2_studypilot (db: w2_studypilot)
+2026-12-22T06:11:26.406Z INFO  [seed] --reset removed 4 goal(s) and 1 plan(s) from mongodb://127.0.0.1:27017/w2_studypilot
+2026-12-22T06:11:26.412Z INFO  [seed] React goal ready: id=6b2a148e3b4e2aea4a8312c0 deadline=2026-12-26 hoursPerDay=1.5 proficiency=Beginner
+{
+  "_id": "6b2a148e3b4e2aea4a8312c0",
+  "subject": "React",
+  "__v": 0,
+  "createdAt": "2026-12-22T06:11:26.407Z",
+  "deadline": "2026-12-26T00:00:00.000Z",
+  "hoursPerDay": 1.5,
+  "proficiency": "Beginner",
+  "status": "active",
+  "topics": [
+    "Hooks",
+    "Routing",
+    "Redux"
+  ],
+  "updatedAt": "2026-12-22T06:11:26.407Z"
+}

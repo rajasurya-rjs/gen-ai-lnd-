@@ -1,0 +1,21 @@
+# Server output of separately started processes with deliberately broken model settings (2026-12-22T06:12:51.040Z)
+
+===== [evidence] induced failure server: INDUCED: unknown model name (GEMINI_MODEL=gemini-0-nonexistent) (port 4291) =====
+2026-12-22T06:12:51.620Z INFO  [db] MongoDB connected: mongodb://127.0.0.1:27017/w2_studypilot (db: w2_studypilot)
+2026-12-22T06:12:51.624Z INFO  StudyPilot API listening on http://localhost:4291 (model: gemini-0-nonexistent, maxOutputTokens: 8192, API key configured, CORS origin: http://localhost:5201)
+2026-12-22T06:12:51.806Z INFO  [http] GET /health -> 200 (2 ms)
+2026-12-22T06:12:52.262Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=7.5h (2026-12-22..2026-12-26)
+2026-12-22T06:12:52.263Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:12:52.483Z WARN  [llm] failed purpose=study-plan after 220 ms: Error
+2026-12-22T06:12:52.483Z ERROR [upstream] POST /api/plans/preview -> 502: llm.invoke failed (study-plan) | cause: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-0-nonexistent:generateContent: [404 Not Found] models/gemini-0-nonexistent is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see 
+2026-12-22T06:12:52.484Z INFO  [http] POST /api/plans/preview -> 502 (233 ms)
+
+===== [evidence] induced failure server: INDUCED: LLM_MAX_OUTPUT_TOKENS=64 (answer cut off by the token cap) (port 4292) =====
+2026-12-22T06:12:53.864Z INFO  [db] MongoDB connected: mongodb://127.0.0.1:27017/w2_studypilot (db: w2_studypilot)
+2026-12-22T06:12:53.869Z INFO  StudyPilot API listening on http://localhost:4292 (model: gemini-2.5-flash, maxOutputTokens: 64, API key configured, CORS origin: http://localhost:5201)
+2026-12-22T06:12:54.039Z INFO  [http] GET /health -> 200 (2 ms)
+2026-12-22T06:12:54.507Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=7.5h (2026-12-22..2026-12-26)
+2026-12-22T06:12:54.508Z INFO  [llm] invoke purpose=study-plan messages=2
+2026-12-22T06:13:00.351Z INFO  [llm] result purpose=study-plan chars=198 finishReason=MAX_TOKENS ms=5843
+2026-12-22T06:13:00.352Z ERROR [upstream] POST /api/plans/preview -> 502: plan was cut off at maxOutputTokens (finishReason=MAX_TOKENS, 198 chars) 
+2026-12-22T06:13:00.353Z INFO  [http] POST /api/plans/preview -> 502 (5855 ms)

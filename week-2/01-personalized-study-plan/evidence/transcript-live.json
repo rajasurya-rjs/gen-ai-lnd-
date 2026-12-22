@@ -1,0 +1,1175 @@
+{
+  "app": "w2-01-personalized-study-plan (StudyPilot)",
+  "label": "live",
+  "base": "http://localhost:4201",
+  "model": "gemini-2.5-flash",
+  "generatedAt": "2026-12-22T06:13:02.244Z",
+  "results": [
+    {
+      "n": 1,
+      "name": "Preview: React goal (deadline today+4, 1.5 h/day)",
+      "acceptance": "Goal four days after today, 1.5 hours/day -> 5 inclusive days; 7.5-hour budget",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 12275,
+      "attempts": 1,
+      "response": {
+        "goalId": "6b2a148e3b4e2aea4a8312c0",
+        "previewId": "ffe4e0c2-e2d5-45ac-8b34-e5ea3b116cdb",
+        "subject": "React",
+        "days": 5,
+        "hoursPerDay": 1.5,
+        "availableHours": 7.5,
+        "startDate": "2026-12-22",
+        "endDate": "2026-12-26",
+        "goalVersion": "2026-12-22T06:11:26.407Z",
+        "budgetCheck": {
+          "dayHeadings": 5,
+          "expectedDays": 5,
+          "missingDays": [],
+          "plannedHours": 7.5,
+          "availableHours": 7.5,
+          "withinBudget": true
+        },
+        "generatedPlan": "Day 1 (2026-12-22) - 1.5 h\n- 60 min: Introduction to React fundamentals and basic Hooks like useState (learn)\n- 30 min: Build a simple counter component to practice useState (practice)\n\nDay 2 (2026-12-23) - 1.5 h\n- 15 min: Quick revision of useState and basic components (revision)\n- 45 min: Learn useEffect and useContext Hooks for side effects and state sharing (learn)\n- 30 min: Implement a component that fetches data using useEffect (practice)\n\nDay 3 (2026-12-24) - 1.5 h\n- 15 min: Review of previous Hooks concepts (revision)\n- 45 min: Introduction to React Router for single page navigation (learn)\n- 30 min: Create a multi-page app with Home and About routes (practice)\n\nDay 4 (2026-12-25) - 1.5 h\n- 15 min: Review of routing and navigation concepts (revision)\n- 45 min: Introduction to Redux Toolkit for global state management (learn)\n- 30 min: Set up a basic Redux store and connect a component to it (practice)\n\nDay 5 (2026-12-26) - 1.5 h\n- 30 min: Comprehensive revision of Hooks, Routing, and Redux (revision)\n- 45 min: Build a mini project combining routing and Redux state (practice)\n- 15 min: Final self-assessment and review of React fundamentals (revision)\n\nTotal: 7.5 h of 7.5 h available"
+      },
+      "studyPlanCount": {
+        "before": 0,
+        "after": 0
+      },
+      "llmInvocations": 1,
+      "serverLog": [
+        "2026-12-22T06:11:35.288Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=7.5h (2026-12-22..2026-12-26)",
+        "2026-12-22T06:11:35.288Z INFO  [llm] invoke purpose=study-plan messages=2",
+        "2026-12-22T06:11:47.548Z INFO  [llm] result purpose=study-plan chars=1208 finishReason=STOP ms=12260",
+        "2026-12-22T06:11:47.549Z INFO  [plan] preview ready goal=6b2a148e3b4e2aea4a8312c0 chars=1208 dayHeadings=5 plannedHours=7.5 attempts=1 (no DB write)",
+        "2026-12-22T06:11:47.551Z INFO  [http] POST /api/plans/preview -> 200 (12272 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 200",
+          "ok": true
+        },
+        {
+          "desc": "days = 5",
+          "ok": true
+        },
+        {
+          "desc": "availableHours = 7.5",
+          "ok": true
+        },
+        {
+          "desc": "goalVersion = goal.updatedAt",
+          "ok": true
+        },
+        {
+          "desc": "non-empty generatedPlan",
+          "ok": true
+        },
+        {
+          "desc": "5 day heading(s) (found 5)",
+          "ok": true
+        },
+        {
+          "desc": "every day <= 1.5 h by heading",
+          "ok": true
+        },
+        {
+          "desc": "session minutes per day <= 90 min (90/90/90/90/90)",
+          "ok": true
+        },
+        {
+          "desc": "total 7.5 h of sessions <= 7.5 h budget",
+          "ok": true
+        },
+        {
+          "desc": "mentions practice and revision",
+          "ok": true
+        },
+        {
+          "desc": "model invoked (llm invocations: 1)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 0 -> 0)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Regenerate preview (same goal)",
+      "acceptance": "Preview and regenerate -> no new StudyPlan documents",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 7740,
+      "attempts": 1,
+      "response": {
+        "goalId": "6b2a148e3b4e2aea4a8312c0",
+        "previewId": "93085cfa-b0bc-44a9-a554-0a428b74bb6a",
+        "subject": "React",
+        "days": 5,
+        "hoursPerDay": 1.5,
+        "availableHours": 7.5,
+        "startDate": "2026-12-22",
+        "endDate": "2026-12-26",
+        "goalVersion": "2026-12-22T06:11:26.407Z",
+        "budgetCheck": {
+          "dayHeadings": 5,
+          "expectedDays": 5,
+          "missingDays": [],
+          "plannedHours": 7.5,
+          "availableHours": 7.5,
+          "withinBudget": true
+        },
+        "generatedPlan": "Day 1 (2026-12-22) - 1.5 h\n- 30 min: Introduction to React Fundamentals and State (learn)\n- 45 min: Core React Hooks such as useState and useEffect (learn)\n- 15 min: Build a simple counter component using hooks (practice)\n\nDay 2 (2026-12-23) - 1.5 h\n- 15 min: Revision of useState and useEffect hooks (revision)\n- 45 min: Advanced React Hooks like useRef and useContext (learn)\n- 30 min: Practice building a theme toggler with useContext (practice)\n\nDay 3 (2026-12-24) - 1.5 h\n- 15 min: Revision of React hooks and context (revision)\n- 45 min: Introduction to React Router and setup (learn)\n- 30 min: Practice creating multi-page navigation (practice)\n\nDay 4 (2026-12-25) - 1.5 h\n- 15 min: Revision of routing and page navigation (revision)\n- 45 min: Introduction to Redux Toolkit and store setup (learn)\n- 30 min: Practice connecting a component to the Redux store (practice)\n\nDay 5 (2026-12-26) - 1.5 h\n- 30 min: Comprehensive revision of hooks, routing, and Redux (revision)\n- 45 min: Final mini-project integrating hooks, routing, and Redux state (practice)\n- 15 min: Self-assessment and wrap-up (revision)\n\nTotal: 7.5 h of 7.5 h available"
+      },
+      "studyPlanCount": {
+        "before": 0,
+        "after": 0
+      },
+      "llmInvocations": 1,
+      "serverLog": [
+        "2026-12-22T06:11:52.893Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=7.5h (2026-12-22..2026-12-26)",
+        "2026-12-22T06:11:52.893Z INFO  [llm] invoke purpose=study-plan messages=2",
+        "2026-12-22T06:12:00.622Z INFO  [llm] result purpose=study-plan chars=1143 finishReason=STOP ms=7729",
+        "2026-12-22T06:12:00.622Z INFO  [plan] preview ready goal=6b2a148e3b4e2aea4a8312c0 chars=1143 dayHeadings=5 plannedHours=7.5 attempts=1 (no DB write)",
+        "2026-12-22T06:12:00.623Z INFO  [http] POST /api/plans/preview -> 200 (7732 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 200",
+          "ok": true
+        },
+        {
+          "desc": "new previewId",
+          "ok": true
+        },
+        {
+          "desc": "same goalVersion (goal unchanged)",
+          "ok": true
+        },
+        {
+          "desc": "text differs from first preview",
+          "ok": true
+        },
+        {
+          "desc": "5 day heading(s) (found 5)",
+          "ok": true
+        },
+        {
+          "desc": "every day <= 1.5 h by heading",
+          "ok": true
+        },
+        {
+          "desc": "session minutes per day <= 90 min (90/90/90/90/90)",
+          "ok": true
+        },
+        {
+          "desc": "total 7.5 h of sessions <= 7.5 h budget",
+          "ok": true
+        },
+        {
+          "desc": "mentions practice and revision",
+          "ok": true
+        },
+        {
+          "desc": "model invoked (llm invocations: 1)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 0 -> 0)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Confirm the regenerated preview",
+      "acceptance": "Confirm preview -> one saved plan with correct goalId",
+      "method": "POST",
+      "path": "/api/plans/confirm",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"goalVersion\":\"2026-12-22T06:11:26.407Z\",\"generatedPlan\":\"Day 1 (2026-12-22) - 1.5 h\\n- 30 min: Introduction to React Fundamentals and State (learn)\\n- 45 min: Core React Hooks such as useState and useEffect (learn)\\n- 15 min: Build a simple counter component using hooks (practice)\\n\\nDay 2 (2026-12-23) - 1.5 h\\n- 15 min: Revision of useState and useEffect hooks (revision)\\n- 45 min: Advanced React Hooks like useRef and useContext (learn)\\n- 30 min: Practice building a theme toggler with useContext (practice)\\n\\nDay 3 (2026-12-24) - 1.5 h\\n- 15 min: Revision of React hooks and context (revision)\\n- 45 min: Introduction to React Router and setup (learn)\\n- 30 min: Practice creating multi-page navigation (practice)\\n\\nDay 4 (2026-12-25) - 1.5 h\\n- 15 min: Revision of routing and page navigation (revision)\\n- 45 min: Introduction to Redux Toolkit and store setup (learn)\\n- 30 min: Practice connecting a component to the Redux store (practice)\\n\\nDay 5 (2026-12-26) - 1.5 h\\n- 30 min: Comprehensive revision of hooks, routing, and Redux (revision)\\n- 45 min: Final mini-project integrating hooks, routing, and Redux state (practice)\\n- 15 min: Self-assessment and wrap-up (revision)\\n\\nTotal: 7.5 h of 7.5 h available\",\"previewId\":\"93085cfa-b0bc-44a9-a554-0a428b74bb6a\",\"days\":5}",
+      "status": 201,
+      "expectStatus": 201,
+      "statusOk": true,
+      "durationMs": 11,
+      "attempts": 1,
+      "response": {
+        "goalId": "6b2a148e3b4e2aea4a8312c0",
+        "title": "AI Study Plan: React",
+        "generatedPlan": "Day 1 (2026-12-22) - 1.5 h\n- 30 min: Introduction to React Fundamentals and State (learn)\n- 45 min: Core React Hooks such as useState and useEffect (learn)\n- 15 min: Build a simple counter component using hooks (practice)\n\nDay 2 (2026-12-23) - 1.5 h\n- 15 min: Revision of useState and useEffect hooks (revision)\n- 45 min: Advanced React Hooks like useRef and useContext (learn)\n- 30 min: Practice building a theme toggler with useContext (practice)\n\nDay 3 (2026-12-24) - 1.5 h\n- 15 min: Revision of React hooks and context (revision)\n- 45 min: Introduction to React Router and setup (learn)\n- 30 min: Practice creating multi-page navigation (practice)\n\nDay 4 (2026-12-25) - 1.5 h\n- 15 min: Revision of routing and page navigation (revision)\n- 45 min: Introduction to Redux Toolkit and store setup (learn)\n- 30 min: Practice connecting a component to the Redux store (practice)\n\nDay 5 (2026-12-26) - 1.5 h\n- 30 min: Comprehensive revision of hooks, routing, and Redux (revision)\n- 45 min: Final mini-project integrating hooks, routing, and Redux state (practice)\n- 15 min: Self-assessment and wrap-up (revision)\n\nTotal: 7.5 h of 7.5 h available",
+        "source": "ai",
+        "tasks": [],
+        "goalVersion": "2026-12-22T06:11:26.407Z",
+        "previewId": "93085cfa-b0bc-44a9-a554-0a428b74bb6a",
+        "_id": "6b2a14b1f70c77fc25f4693a",
+        "createdAt": "2026-12-22T06:12:01.705Z",
+        "updatedAt": "2026-12-22T06:12:01.705Z",
+        "__v": 0
+      },
+      "studyPlanCount": {
+        "before": 0,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:01.707Z INFO  [db] StudyPlan.create id=6b2a14b1f70c77fc25f4693a goalId=6b2a148e3b4e2aea4a8312c0 source=ai chars=1143 previewId=93085cfa-b0bc-44a9-a554-0a428b74bb6a",
+        "2026-12-22T06:12:01.708Z INFO  [http] POST /api/plans/confirm -> 201 (10 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 201",
+          "ok": true
+        },
+        {
+          "desc": "count +1",
+          "ok": true
+        },
+        {
+          "desc": "goalId matches",
+          "ok": true
+        },
+        {
+          "desc": "source = \"ai\"",
+          "ok": true
+        },
+        {
+          "desc": "generatedPlan = approved preview text",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "server log shows [db] StudyPlan.create",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Bonus: confirm the same preview again (double click)",
+      "acceptance": "Bonus: duplicate confirmation prevented",
+      "method": "POST",
+      "path": "/api/plans/confirm",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"goalVersion\":\"2026-12-22T06:11:26.407Z\",\"generatedPlan\":\"Day 1 (2026-12-22) - 1.5 h\\n- 30 min: Introduction to React Fundamentals and State (learn)\\n- 45 min: Core React Hooks such as useState and useEffect (learn)\\n- 15 min: Build a simple counter component using hooks (practice)\\n\\nDay 2 (2026-12-23) - 1.5 h\\n- 15 min: Revision of useState and useEffect hooks (revision)\\n- 45 min: Advanced React Hooks like useRef and useContext (learn)\\n- 30 min: Practice building a theme toggler with useContext (practice)\\n\\nDay 3 (2026-12-24) - 1.5 h\\n- 15 min: Revision of React hooks and context (revision)\\n- 45 min: Introduction to React Router and setup (learn)\\n- 30 min: Practice creating multi-page navigation (practice)\\n\\nDay 4 (2026-12-25) - 1.5 h\\n- 15 min: Revision of routing and page navigation (revision)\\n- 45 min: Introduction to Redux Toolkit and store setup (learn)\\n- 30 min: Practice connecting a component to the Redux store (practice)\\n\\nDay 5 (2026-12-26) - 1.5 h\\n- 30 min: Comprehensive revision of hooks, routing, and Redux (revision)\\n- 45 min: Final mini-project integrating hooks, routing, and Redux state (practice)\\n- 15 min: Self-assessment and wrap-up (revision)\\n\\nTotal: 7.5 h of 7.5 h available\",\"previewId\":\"93085cfa-b0bc-44a9-a554-0a428b74bb6a\",\"days\":5}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 4,
+      "attempts": 1,
+      "idempotentReplayHeader": "true",
+      "response": {
+        "_id": "6b2a14b1f70c77fc25f4693a",
+        "goalId": "6b2a148e3b4e2aea4a8312c0",
+        "title": "AI Study Plan: React",
+        "generatedPlan": "Day 1 (2026-12-22) - 1.5 h\n- 30 min: Introduction to React Fundamentals and State (learn)\n- 45 min: Core React Hooks such as useState and useEffect (learn)\n- 15 min: Build a simple counter component using hooks (practice)\n\nDay 2 (2026-12-23) - 1.5 h\n- 15 min: Revision of useState and useEffect hooks (revision)\n- 45 min: Advanced React Hooks like useRef and useContext (learn)\n- 30 min: Practice building a theme toggler with useContext (practice)\n\nDay 3 (2026-12-24) - 1.5 h\n- 15 min: Revision of React hooks and context (revision)\n- 45 min: Introduction to React Router and setup (learn)\n- 30 min: Practice creating multi-page navigation (practice)\n\nDay 4 (2026-12-25) - 1.5 h\n- 15 min: Revision of routing and page navigation (revision)\n- 45 min: Introduction to Redux Toolkit and store setup (learn)\n- 30 min: Practice connecting a component to the Redux store (practice)\n\nDay 5 (2026-12-26) - 1.5 h\n- 30 min: Comprehensive revision of hooks, routing, and Redux (revision)\n- 45 min: Final mini-project integrating hooks, routing, and Redux state (practice)\n- 15 min: Self-assessment and wrap-up (revision)\n\nTotal: 7.5 h of 7.5 h available",
+        "source": "ai",
+        "tasks": [],
+        "goalVersion": "2026-12-22T06:11:26.407Z",
+        "previewId": "93085cfa-b0bc-44a9-a554-0a428b74bb6a",
+        "createdAt": "2026-12-22T06:12:01.705Z",
+        "updatedAt": "2026-12-22T06:12:01.705Z",
+        "__v": 0
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:02.774Z INFO  [plan] confirm replay previewId=93085cfa-b0bc-44a9-a554-0a428b74bb6a -> existing plan 6b2a14b1f70c77fc25f4693a (no new document)",
+        "2026-12-22T06:12:02.774Z INFO  [http] POST /api/plans/confirm -> 200 (2 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 200",
+          "ok": true
+        },
+        {
+          "desc": "same plan _id returned",
+          "ok": true
+        },
+        {
+          "desc": "Idempotent-Replay: true header",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Edit the React goal (hoursPerDay 1.5 -> 2) after preview #1",
+      "acceptance": "(setup for the stale-preview test)",
+      "method": "PATCH",
+      "path": "/api/goals/6b2a148e3b4e2aea4a8312c0",
+      "requestBody": "{\"hoursPerDay\":2}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 7,
+      "attempts": 1,
+      "response": {
+        "_id": "6b2a148e3b4e2aea4a8312c0",
+        "subject": "React",
+        "__v": 0,
+        "createdAt": "2026-12-22T06:11:26.407Z",
+        "deadline": "2026-12-26T00:00:00.000Z",
+        "hoursPerDay": 2,
+        "proficiency": "Beginner",
+        "status": "active",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "updatedAt": "2026-12-22T06:12:03.798Z"
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:03.801Z INFO  [db] StudyGoal.update id=6b2a148e3b4e2aea4a8312c0 updatedAt=2026-12-22T06:12:03.798Z",
+        "2026-12-22T06:12:03.802Z INFO  [http] PATCH /api/goals/6b2a148e3b4e2aea4a8312c0 -> 200 (4 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 200",
+          "ok": true
+        },
+        {
+          "desc": "updatedAt changed",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Confirm preview #1 after the goal was edited",
+      "acceptance": "Goal edited after preview -> HTTP 409; request a new preview",
+      "method": "POST",
+      "path": "/api/plans/confirm",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"goalVersion\":\"2026-12-22T06:11:26.407Z\",\"generatedPlan\":\"Day 1 (2026-12-22) - 1.5 h\\n- 60 min: Introduction to React fundamentals and basic Hooks like useState (learn)\\n- 30 min: Build a simple counter component to practice useState (practice)\\n\\nDay 2 (2026-12-23) - 1.5 h\\n- 15 min: Quick revision of useState and basic components (revision)\\n- 45 min: Learn useEffect and useContext Hooks for side effects and state sharing (learn)\\n- 30 min: Implement a component that fetches data using useEffect (practice)\\n\\nDay 3 (2026-12-24) - 1.5 h\\n- 15 min: Review of previous Hooks concepts (revision)\\n- 45 min: Introduction to React Router for single page navigation (learn)\\n- 30 min: Create a multi-page app with Home and About routes (practice)\\n\\nDay 4 (2026-12-25) - 1.5 h\\n- 15 min: Review of routing and navigation concepts (revision)\\n- 45 min: Introduction to Redux Toolkit for global state management (learn)\\n- 30 min: Set up a basic Redux store and connect a component to it (practice)\\n\\nDay 5 (2026-12-26) - 1.5 h\\n- 30 min: Comprehensive revision of Hooks, Routing, and Redux (revision)\\n- 45 min: Build a mini project combining routing and Redux state (practice)\\n- 15 min: Final self-assessment and review of React fundamentals (revision)\\n\\nTotal: 7.5 h of 7.5 h available\",\"previewId\":\"ffe4e0c2-e2d5-45ac-8b34-e5ea3b116cdb\",\"days\":5}",
+      "status": 409,
+      "expectStatus": 409,
+      "statusOk": true,
+      "durationMs": 6,
+      "attempts": 1,
+      "response": {
+        "error": "This goal was edited after the preview was generated. Generate a new preview before confirming.",
+        "code": "STALE_PREVIEW"
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:04.841Z INFO  [http] POST /api/plans/confirm -> 409 (4 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 409",
+          "ok": true
+        },
+        {
+          "desc": "code STALE_PREVIEW",
+          "ok": true
+        },
+        {
+          "desc": "message asks for a new preview",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Fresh preview after the edit uses the new DB hours",
+      "acceptance": "Fetch goal details from MongoDB (never trust client hours)",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 9730,
+      "attempts": 1,
+      "response": {
+        "goalId": "6b2a148e3b4e2aea4a8312c0",
+        "previewId": "a76b6b73-2910-4845-9c37-3e74dc865357",
+        "subject": "React",
+        "days": 5,
+        "hoursPerDay": 2,
+        "availableHours": 10,
+        "startDate": "2026-12-22",
+        "endDate": "2026-12-26",
+        "goalVersion": "2026-12-22T06:12:03.798Z",
+        "budgetCheck": {
+          "dayHeadings": 5,
+          "expectedDays": 5,
+          "missingDays": [],
+          "plannedHours": 10,
+          "availableHours": 10,
+          "withinBudget": true
+        },
+        "generatedPlan": "Day 1 (2026-12-22) - 2 h\n- 30 min: Introduction to React fundamentals and useState Hook (learn)\n- 40 min: Deep dive into useEffect Hook and side effects (learn)\n- 50 min: Hands-on practice building a simple counter and data fetching component with Hooks (practice)\n\nDay 2 (2026-12-23) - 2 h\n- 20 min: Revision of useState and useEffect Hooks (revision)\n- 40 min: Exploring custom Hooks and useRef Hook (learn)\n- 60 min: Hands-on practice creating a custom input validation Hook (practice)\n\nDay 3 (2026-12-24) - 2 h\n- 20 min: Revision of various React Hooks (revision)\n- 40 min: Introduction to React Router, route configuration, and navigation (learn)\n- 60 min: Hands-on practice setting up multi-page routing with dynamic parameters (practice)\n\nDay 4 (2026-12-25) - 2 h\n- 20 min: Revision of React Router setup and navigation (revision)\n- 40 min: Introduction to Redux Toolkit, store configuration, and slices (learn)\n- 60 min: Hands-on practice connecting Redux store and dispatching actions in components (practice)\n\nDay 5 (2026-12-26) - 2 h\n- 30 min: Comprehensive revision of Hooks, Routing, and Redux integration (revision)\n- 50 min: Final hands-on practice combining routing and Redux in a small project (practice)\n- 40 min: Self-assessment quiz and code review of the final project (revision)\n\nTotal: 10 h of 10 h available"
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 1,
+      "serverLog": [
+        "2026-12-22T06:12:09.942Z INFO  [plan] preview goal=6b2a148e3b4e2aea4a8312c0 days=5 budget=10h (2026-12-22..2026-12-26)",
+        "2026-12-22T06:12:09.942Z INFO  [llm] invoke purpose=study-plan messages=2",
+        "2026-12-22T06:12:19.667Z INFO  [llm] result purpose=study-plan chars=1331 finishReason=STOP ms=9725",
+        "2026-12-22T06:12:19.667Z INFO  [plan] preview ready goal=6b2a148e3b4e2aea4a8312c0 chars=1331 dayHeadings=5 plannedHours=10 attempts=1 (no DB write)",
+        "2026-12-22T06:12:19.667Z INFO  [http] POST /api/plans/preview -> 200 (9727 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 200",
+          "ok": true
+        },
+        {
+          "desc": "days = 5",
+          "ok": true
+        },
+        {
+          "desc": "availableHours = 10 (5 x 2 h from the edited goal)",
+          "ok": true
+        },
+        {
+          "desc": "new goalVersion",
+          "ok": true
+        },
+        {
+          "desc": "5 day heading(s) (found 5)",
+          "ok": true
+        },
+        {
+          "desc": "every day <= 2 h by heading",
+          "ok": true
+        },
+        {
+          "desc": "session minutes per day <= 120 min (120/120/120/120/120)",
+          "ok": true
+        },
+        {
+          "desc": "total 10 h of sessions <= 10 h budget",
+          "ok": true
+        },
+        {
+          "desc": "mentions practice and revision",
+          "ok": true
+        },
+        {
+          "desc": "model invoked (llm invocations: 1)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Restore the React goal to 1.5 h/day",
+      "acceptance": "(cleanup)",
+      "method": "PATCH",
+      "path": "/api/goals/6b2a148e3b4e2aea4a8312c0",
+      "requestBody": "{\"hoursPerDay\":1.5}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 3,
+      "attempts": 1,
+      "response": {
+        "_id": "6b2a148e3b4e2aea4a8312c0",
+        "subject": "React",
+        "__v": 0,
+        "createdAt": "2026-12-22T06:11:26.407Z",
+        "deadline": "2026-12-26T00:00:00.000Z",
+        "hoursPerDay": 1.5,
+        "proficiency": "Beginner",
+        "status": "active",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "updatedAt": "2026-12-22T06:12:21.259Z"
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:21.261Z INFO  [db] StudyGoal.update id=6b2a148e3b4e2aea4a8312c0 updatedAt=2026-12-22T06:12:21.259Z",
+        "2026-12-22T06:12:21.261Z INFO  [http] PATCH /api/goals/6b2a148e3b4e2aea4a8312c0 -> 200 (2 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 200",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "name": "Preview: deadline today (2 h/day)",
+      "acceptance": "Deadline today -> one-day plan",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"6b2a14c5f70c77fc25f4693b\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 1019,
+      "attempts": 1,
+      "response": {
+        "goalId": "6b2a14c5f70c77fc25f4693b",
+        "previewId": "daedd32a-00cb-4360-87d7-5bc86030674d",
+        "subject": "TypeScript basics",
+        "days": 1,
+        "hoursPerDay": 2,
+        "availableHours": 2,
+        "startDate": "2026-12-22",
+        "endDate": "2026-12-22",
+        "goalVersion": "2026-12-22T06:12:21.882Z",
+        "budgetCheck": {
+          "dayHeadings": 1,
+          "expectedDays": 1,
+          "missingDays": [],
+          "plannedHours": 2,
+          "availableHours": 2,
+          "withinBudget": true
+        },
+        "generatedPlan": "Day 1 (2026-12-22) - 2 h\n- 30 min: Introduction to TypeScript and basic types (learn)\n- 30 min: Understanding and creating interfaces (learn)\n- 30 min: Introduction to generics and their basic use cases (learn)\n- 25 min: Hands-on practice coding with types, interfaces, and simple generics (practice)\n- 5 min: Self-assessment and review of covered concepts (revision)\nTotal: 2 h of 2 h available"
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 1,
+      "serverLog": [
+        "2026-12-22T06:12:26.336Z INFO  [plan] preview goal=6b2a14c5f70c77fc25f4693b days=1 budget=2h (2026-12-22..2026-12-22)",
+        "2026-12-22T06:12:26.336Z INFO  [llm] invoke purpose=study-plan messages=2",
+        "2026-12-22T06:12:27.348Z INFO  [llm] result purpose=study-plan chars=395 finishReason=STOP ms=1012",
+        "2026-12-22T06:12:27.349Z INFO  [plan] preview ready goal=6b2a14c5f70c77fc25f4693b chars=395 dayHeadings=1 plannedHours=2 attempts=1 (no DB write)",
+        "2026-12-22T06:12:27.349Z INFO  [http] POST /api/plans/preview -> 200 (1015 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 200",
+          "ok": true
+        },
+        {
+          "desc": "days = 1",
+          "ok": true
+        },
+        {
+          "desc": "availableHours = 2",
+          "ok": true
+        },
+        {
+          "desc": "1 day heading(s) (found 1)",
+          "ok": true
+        },
+        {
+          "desc": "every day <= 2 h by heading",
+          "ok": true
+        },
+        {
+          "desc": "session minutes per day <= 120 min (120)",
+          "ok": true
+        },
+        {
+          "desc": "total 2 h of sessions <= 2 h budget",
+          "ok": true
+        },
+        {
+          "desc": "mentions practice and revision",
+          "ok": true
+        },
+        {
+          "desc": "model invoked (llm invocations: 1)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "name": "Preview: deadline yesterday",
+      "acceptance": "Past deadline -> HTTP 400; no model invocation",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"6b2a14ccf70c77fc25f4693c\"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 5,
+      "attempts": 1,
+      "response": {
+        "error": "The goal deadline (2026-12-21) has already passed (today is 2026-12-22 UTC). Update the deadline before generating a plan.",
+        "code": "DEADLINE_PASSED"
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:28.409Z INFO  [http] POST /api/plans/preview -> 400 (2 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 400",
+          "ok": true
+        },
+        {
+          "desc": "code DEADLINE_PASSED",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "name": "Preview: deadline today+30 (31 inclusive days)",
+      "acceptance": "Over 30 days -> HTTP 400; no model invocation",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"6b2a14cdf70c77fc25f4693d\"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 2,
+      "attempts": 1,
+      "response": {
+        "error": "AI plans support at most 30 days; this goal spans 31 days (2026-12-22 to 2027-01-21, inclusive).",
+        "code": "WINDOW_TOO_LONG"
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:29.445Z INFO  [http] POST /api/plans/preview -> 400 (1 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 400",
+          "ok": true
+        },
+        {
+          "desc": "code WINDOW_TOO_LONG",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "name": "Preview: invalid ID 'abc'",
+      "acceptance": "Invalid ID -> HTTP 400",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"abc\"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 1,
+      "attempts": 1,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "goalId",
+            "message": "goalId must be a valid MongoDB ObjectId (24 hex characters)"
+          }
+        ]
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:30.477Z INFO  [http] POST /api/plans/preview -> 400 (1 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 400",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "name": "Preview: unknown (well-formed) ID",
+      "acceptance": "Unknown ID -> HTTP 404",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"64b7f0c2a1b2c3d4e5f60718\"}",
+      "status": 404,
+      "expectStatus": 404,
+      "statusOk": true,
+      "durationMs": 2,
+      "attempts": 1,
+      "response": {
+        "error": "Study goal not found"
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:31.539Z INFO  [http] POST /api/plans/preview -> 404 (1 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 404",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "name": "Confirm: unknown (well-formed) ID",
+      "acceptance": "Unknown ID -> HTTP 404 (confirm)",
+      "method": "POST",
+      "path": "/api/plans/confirm",
+      "requestBody": "{\"goalId\":\"64b7f0c2a1b2c3d4e5f60718\",\"goalVersion\":\"2026-12-22T06:11:26.407Z\",\"generatedPlan\":\"Day 1 - 1 h\"}",
+      "status": 404,
+      "expectStatus": 404,
+      "statusOk": true,
+      "durationMs": 4,
+      "attempts": 1,
+      "response": {
+        "error": "Study goal not found"
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:32.655Z INFO  [http] POST /api/plans/confirm -> 404 (2 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 404",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "name": "Preview: malformed JSON",
+      "acceptance": "Malformed input -> HTTP 400",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\": ",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 1,
+      "attempts": 1,
+      "response": {
+        "error": "Malformed JSON in request body"
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:33.766Z INFO  [http] POST /api/plans/preview -> 400 (1 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 400",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "name": "Preview: client tries to send hoursPerDay/deadline",
+      "acceptance": "Never trust client-supplied hours or deadline",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"hoursPerDay\":10,\"deadline\":\"2027-01-11\"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 2,
+      "attempts": 1,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "body",
+            "message": "Only goalId is accepted; remove: hoursPerDay, deadline"
+          }
+        ]
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:34.822Z INFO  [http] POST /api/plans/preview -> 400 (1 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 400",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "name": "Confirm: blank generatedPlan",
+      "acceptance": "Reject blank text",
+      "method": "POST",
+      "path": "/api/plans/confirm",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"goalVersion\":\"2026-12-22T06:11:26.407Z\",\"generatedPlan\":\"   \"}",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 1,
+      "attempts": 1,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "generatedPlan",
+            "message": "generatedPlan must not be empty or whitespace"
+          }
+        ]
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:35.902Z INFO  [http] POST /api/plans/confirm -> 400 (1 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 400",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "name": "Confirm: 50,001-character generatedPlan",
+      "acceptance": "Reject text over 50,000 characters",
+      "method": "POST",
+      "path": "/api/plans/confirm",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"goalVersion\":\"2026-12-22T06:11:26.407Z\",\"generatedPlan\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (50098 chars in total)",
+      "status": 400,
+      "expectStatus": 400,
+      "statusOk": true,
+      "durationMs": 2,
+      "attempts": 1,
+      "response": {
+        "error": "Invalid request body",
+        "details": [
+          {
+            "field": "generatedPlan",
+            "message": "generatedPlan must be at most 50000 characters"
+          }
+        ]
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:36.954Z INFO  [http] POST /api/plans/confirm -> 400 (1 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 400",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "name": "Retired coupled endpoint POST /api/plans/generate",
+      "acceptance": "Old generate-and-save path removed",
+      "method": "POST",
+      "path": "/api/plans/generate",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\"}",
+      "status": 410,
+      "expectStatus": 410,
+      "statusOk": true,
+      "durationMs": 1,
+      "attempts": 1,
+      "response": {
+        "error": "POST /api/plans/generate was replaced by POST /api/plans/preview (generate, no save) and POST /api/plans/confirm (save the approved draft)."
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 0,
+      "serverLog": [
+        "2026-12-22T06:12:38.000Z INFO  [http] POST /api/plans/generate -> 410 (0 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 410",
+          "ok": true
+        },
+        {
+          "desc": "no model invocation (llm invocations: 0)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "name": "Assistant chat (stateless, same LangChain model)",
+      "acceptance": "Existing AI assistant still works",
+      "method": "POST",
+      "path": "/api/ai/chat",
+      "requestBody": "{\"prompt\":\"In two sentences, what is the difference between useEffect and useLayoutEffect?\"}",
+      "status": 200,
+      "expectStatus": 200,
+      "statusOk": true,
+      "durationMs": 6255,
+      "attempts": 1,
+      "response": {
+        "response": "`useEffect` runs asynchronously *after* the browser has painted the screen, making it ideal for non-visual tasks like data fetching. In contrast, `useEffect`'s counterpart, `useLayoutEffect`, runs synchronously *before* the browser paints, which is useful when you need to measure DOM elements and prevent visual flickers."
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "llmInvocations": 1,
+      "serverLog": [
+        "2026-12-22T06:12:44.076Z INFO  [llm] invoke purpose=assistant-chat messages=2",
+        "2026-12-22T06:12:50.321Z INFO  [llm] result purpose=assistant-chat chars=322 ms=6245",
+        "2026-12-22T06:12:50.322Z INFO  [http] POST /api/ai/chat -> 200 (6247 ms)"
+      ],
+      "checks": [
+        {
+          "desc": "HTTP 200",
+          "ok": true
+        },
+        {
+          "desc": "non-empty response",
+          "ok": true
+        },
+        {
+          "desc": "model invoked (llm invocations: 1)",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "name": "INDUCED: unknown model name (GEMINI_MODEL=gemini-0-nonexistent)",
+      "acceptance": "Model failure -> HTTP 502; no saved plan",
+      "induced": true,
+      "env": {
+        "GEMINI_MODEL": "gemini-0-nonexistent"
+      },
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\"}",
+      "status": 502,
+      "expectStatus": 502,
+      "statusOk": true,
+      "durationMs": 237,
+      "response": {
+        "error": "The AI planner failed to produce a plan. No plan was saved. Please try again."
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "checks": [
+        {
+          "desc": "HTTP 502",
+          "ok": true
+        },
+        {
+          "desc": "message says no plan was saved",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "name": "INDUCED: LLM_MAX_OUTPUT_TOKENS=64 (answer cut off by the token cap)",
+      "acceptance": "Empty/unusable model answer -> HTTP 502; no saved plan",
+      "induced": true,
+      "env": {
+        "LLM_MAX_OUTPUT_TOKENS": "64"
+      },
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\"}",
+      "status": 502,
+      "expectStatus": 502,
+      "statusOk": true,
+      "durationMs": 5858,
+      "response": {
+        "error": "The AI planner failed to produce a plan. No plan was saved. Please try again."
+      },
+      "studyPlanCount": {
+        "before": 1,
+        "after": 1
+      },
+      "checks": [
+        {
+          "desc": "HTTP 502",
+          "ok": true
+        },
+        {
+          "desc": "message says no plan was saved",
+          "ok": true
+        },
+        {
+          "desc": "no StudyPlan written (count 1 -> 1)",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

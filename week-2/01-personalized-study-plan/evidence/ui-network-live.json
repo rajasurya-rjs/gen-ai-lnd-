@@ -1,0 +1,130 @@
+{
+  "base": "http://localhost:5201",
+  "generatedAt": "2026-12-22T06:13:42.285Z",
+  "checks": [
+    {
+      "desc": "preview created no StudyPlan",
+      "ok": true
+    },
+    {
+      "desc": "regenerate created no StudyPlan",
+      "ok": true
+    },
+    {
+      "desc": "confirm created exactly one StudyPlan",
+      "ok": true
+    },
+    {
+      "desc": "stale confirm (409) created no StudyPlan",
+      "ok": true
+    },
+    {
+      "desc": "fresh preview / error / one-day previews created no StudyPlan",
+      "ok": true
+    },
+    {
+      "desc": "UI saw a 409 from /api/plans/confirm",
+      "ok": true
+    },
+    {
+      "desc": "UI saw a 201 from /api/plans/confirm",
+      "ok": true
+    },
+    {
+      "desc": "confirm request carried the edited text",
+      "ok": true
+    }
+  ],
+  "requests": [
+    {
+      "at": "2026-12-22T06:13:14.598Z",
+      "method": "POST",
+      "url": "/api/plans/preview",
+      "status": 200,
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\"}",
+      "requestHasStudentEdit": false,
+      "responseBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"previewId\":\"60a36e80-995a-41d4-81bb-9b976f4c7049\",\"subject\":\"React\",\"days\":5,\"hoursPerDay\":1.5,\"availableHours\":7.5,\"startDate\":\"2026-12-22\",\"endDate\":\"2026-12-26\",\"goalVersion\":\"2026-12-22T06:12:21.259Z\",\"budgetCheck\":{\"dayHeadings\":5,\"expectedDays\":5,\"missingDays\":[],\"plannedHours\":7.5,\"availableHours\":7.5,\"withinBudget\":true},\"generatedPlan\":\"Day 1 (2026-12-22) - 1.5 h\\n- 30 min: Introduction to React Fundamentals and useState Hook (learn)\\n- 30 min: Understanding useEffect Hook basics (learn)\\n- 30 min: Build a simple counter and toggle component using... (1619 chars)"
+    },
+    {
+      "at": "2026-12-22T06:13:16.920Z",
+      "method": "POST",
+      "url": "/api/plans/preview",
+      "status": 200,
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\"}",
+      "requestHasStudentEdit": false,
+      "responseBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"previewId\":\"3bb49a76-1277-49f5-8bb7-3197ba845357\",\"subject\":\"React\",\"days\":5,\"hoursPerDay\":1.5,\"availableHours\":7.5,\"startDate\":\"2026-12-22\",\"endDate\":\"2026-12-26\",\"goalVersion\":\"2026-12-22T06:12:21.259Z\",\"budgetCheck\":{\"dayHeadings\":5,\"expectedDays\":5,\"missingDays\":[],\"plannedHours\":7.5,\"availableHours\":7.5,\"withinBudget\":true},\"generatedPlan\":\"Day 1 (2026-12-22) - 1.5 h\\n- 30 min: Introduction to React Fundamentals and State (learn)\\n- 45 min: Core React Hooks such as useState and useEffect (learn)\\n- 15 min: Build a simple counter component using useSta... (1484 chars)"
+    },
+    {
+      "at": "2026-12-22T06:13:17.515Z",
+      "method": "POST",
+      "url": "/api/plans/confirm",
+      "status": 201,
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"goalVersion\":\"2026-12-22T06:12:21.259Z\",\"generatedPlan\":\"Day 1 (2026-12-22) - 1.5 h\\n- 30 min: Introduction to React Fundamentals and State (learn)\\n- 45 min: Core React Hooks such as useState and useEffect (learn)\\n- 15 min: Build a simple counter component using useState (practice)\\n\\nDay 2 (2026-12-23) - 1.5 h\\n- 15 min: Quick revision of useState and useEffect (revision)\\n- 45 min: Advanced React Hooks like useContext and useRef (learn)\\n- 30 min: Create a small theme toggler using useContext (practice)\\n\\nDay 3 (2026-12-24) - 1.5 h\\n- 15 min: Short re... (1302 chars)",
+      "requestHasStudentEdit": true,
+      "responseBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"title\":\"AI Study Plan: React\",\"generatedPlan\":\"Day 1 (2026-12-22) - 1.5 h\\n- 30 min: Introduction to React Fundamentals and State (learn)\\n- 45 min: Core React Hooks such as useState and useEffect (learn)\\n- 15 min: Build a simple counter component using useState (practice)\\n\\nDay 2 (2026-12-23) - 1.5 h\\n- 15 min: Quick revision of useState and useEffect (revision)\\n- 45 min: Advanced React Hooks like useContext and useRef (learn)\\n- 30 min: Create a small theme toggler using useContext (practice)\\n\\nDay 3 (2026-12-24) - 1.5 h\\n- 15 min: Short review of Re... (1468 chars)"
+    },
+    {
+      "at": "2026-12-22T06:13:25.580Z",
+      "method": "POST",
+      "url": "/api/plans/preview",
+      "status": 200,
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\"}",
+      "requestHasStudentEdit": false,
+      "responseBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"previewId\":\"e696a281-4ec6-4776-ab9e-b8b84cc742d5\",\"subject\":\"React\",\"days\":5,\"hoursPerDay\":1.5,\"availableHours\":7.5,\"startDate\":\"2026-12-22\",\"endDate\":\"2026-12-26\",\"goalVersion\":\"2026-12-22T06:12:21.259Z\",\"budgetCheck\":{\"dayHeadings\":5,\"expectedDays\":5,\"missingDays\":[],\"plannedHours\":7.5,\"availableHours\":7.5,\"withinBudget\":true},\"generatedPlan\":\"Day 1 (2026-12-22) - 1.5 h\\n- 30 min: Introduction to React Fundamentals and State (learn)\\n- 60 min: Hands-on practice building a simple component with useState (practice)\\n\\nDay 2 (2026-12-23) - 1.5 h\\n- 15 min: ... (1508 chars)"
+    },
+    {
+      "at": "2026-12-22T06:13:26.012Z",
+      "method": "PATCH",
+      "url": "/api/goals/6b2a148e3b4e2aea4a8312c0",
+      "status": 200,
+      "requestBody": "{\"subject\":\"React\",\"topics\":[\"Hooks\",\"Routing\",\"Redux\"],\"deadline\":\"2026-12-26\",\"hoursPerDay\":2,\"proficiency\":\"Beginner\"}",
+      "requestHasStudentEdit": false,
+      "responseBody": "{\"_id\":\"6b2a148e3b4e2aea4a8312c0\",\"subject\":\"React\",\"__v\":0,\"createdAt\":\"2026-12-22T06:11:26.407Z\",\"deadline\":\"2026-12-26T00:00:00.000Z\",\"hoursPerDay\":2,\"proficiency\":\"Beginner\",\"status\":\"active\",\"topics\":[\"Hooks\",\"Routing\",\"Redux\"],\"updatedAt\":\"2026-12-22T06:13:26.000Z\"}"
+    },
+    {
+      "at": "2026-12-22T06:13:26.662Z",
+      "method": "POST",
+      "url": "/api/plans/confirm",
+      "status": 409,
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"goalVersion\":\"2026-12-22T06:12:21.259Z\",\"generatedPlan\":\"Day 1 (2026-12-22) - 1.5 h\\n- 30 min: Introduction to React Fundamentals and State (learn)\\n- 60 min: Hands-on practice building a simple component with useState (practice)\\n\\nDay 2 (2026-12-23) - 1.5 h\\n- 15 min: Quick revision of useState and basic components (revision)\\n- 40 min: Exploring advanced React Hooks like useEffect and useContext (learn)\\n- 35 min: Hands-on practice fetching data with useEffect (practice)\\n\\nDay 3 (2026-12-24) - 1.5 h\\n- 15 min: Revision of React Hooks (revision)\\n- 40 m... (1277 chars)",
+      "requestHasStudentEdit": false,
+      "responseBody": "{\"error\":\"This goal was edited after the preview was generated. Generate a new preview before confirming.\",\"code\":\"STALE_PREVIEW\"}"
+    },
+    {
+      "at": "2026-12-22T06:13:34.058Z",
+      "method": "POST",
+      "url": "/api/plans/preview",
+      "status": 200,
+      "requestBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\"}",
+      "requestHasStudentEdit": false,
+      "responseBody": "{\"goalId\":\"6b2a148e3b4e2aea4a8312c0\",\"previewId\":\"337eba73-67f4-4c29-acc2-520e16436327\",\"subject\":\"React\",\"days\":5,\"hoursPerDay\":2,\"availableHours\":10,\"startDate\":\"2026-12-22\",\"endDate\":\"2026-12-26\",\"goalVersion\":\"2026-12-22T06:13:26.000Z\",\"budgetCheck\":{\"dayHeadings\":5,\"expectedDays\":5,\"missingDays\":[],\"plannedHours\":10,\"availableHours\":10,\"withinBudget\":true},\"generatedPlan\":\"Day 1 (2026-12-22) - 2 h\\n- 30 min: Introduction to React Fundamentals and State (learn)\\n- 45 min: Deep dive into useState and useEffect Hooks (learn)\\n- 45 min: Build a simple counter and toggle component using basic ... (1582 chars)"
+    },
+    {
+      "at": "2026-12-22T06:13:34.760Z",
+      "method": "POST",
+      "url": "/api/plans/preview",
+      "status": 400,
+      "requestBody": "{\"goalId\":\"6b2a14ccf70c77fc25f4693c\"}",
+      "requestHasStudentEdit": false,
+      "responseBody": "{\"error\":\"The goal deadline (2026-12-21) has already passed (today is 2026-12-22 UTC). Update the deadline before generating a plan.\",\"code\":\"DEADLINE_PASSED\"}"
+    },
+    {
+      "at": "2026-12-22T06:13:41.466Z",
+      "method": "POST",
+      "url": "/api/plans/preview",
+      "status": 200,
+      "requestBody": "{\"goalId\":\"6b2a14c5f70c77fc25f4693b\"}",
+      "requestHasStudentEdit": false,
+      "responseBody": "{\"goalId\":\"6b2a14c5f70c77fc25f4693b\",\"previewId\":\"5bbe7f4d-8f6e-4ee1-91c3-3391bb528e61\",\"subject\":\"TypeScript basics\",\"days\":1,\"hoursPerDay\":2,\"availableHours\":2,\"startDate\":\"2026-12-22\",\"endDate\":\"2026-12-22\",\"goalVersion\":\"2026-12-22T06:12:21.882Z\",\"budgetCheck\":{\"dayHeadings\":1,\"expectedDays\":1,\"missingDays\":[],\"plannedHours\":2,\"availableHours\":2,\"withinBudget\":true},\"generatedPlan\":\"Day 1 (2026-12-22) - 2 h\\n- 30 min: Introduction to TypeScript and basic types (learn)\\n- 30 min: Understanding interfaces and basic object typing (learn)\\n- 30 min: Introduction to generics with simple example... (818 chars)"
+    },
+    {
+      "at": "2026-12-22T06:13:42.276Z",
+      "method": "PATCH",
+      "url": "/api/goals/6b2a148e3b4e2aea4a8312c0",
+      "status": 200,
+      "requestBody": "{\"subject\":\"React\",\"topics\":[\"Hooks\",\"Routing\",\"Redux\"],\"deadline\":\"2026-12-26\",\"hoursPerDay\":1.5,\"proficiency\":\"Beginner\"}",
+      "requestHasStudentEdit": false,
+      "responseBody": "{\"_id\":\"6b2a148e3b4e2aea4a8312c0\",\"subject\":\"React\",\"__v\":0,\"createdAt\":\"2026-12-22T06:11:26.407Z\",\"deadline\":\"2026-12-26T00:00:00.000Z\",\"hoursPerDay\":1.5,\"proficiency\":\"Beginner\",\"status\":\"active\",\"topics\":[\"Hooks\",\"Routing\",\"Redux\"],\"updatedAt\":\"2026-12-22T06:13:42.264Z\"}"
+    }
+  ]
+}

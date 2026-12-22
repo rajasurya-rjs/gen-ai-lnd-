@@ -1,0 +1,13 @@
+# mongosh after the API run and the Playwright UI run (2026-12-22T06:14:04.063Z)
+db.studyplans.countDocuments() = 2
+db.studyplans.countDocuments({source: "ai"}) = 2
+
+per-plan summary ->
+6b2a14b1f70c77fc25f4693a goalId=6b2a148e3b4e2aea4a8312c0 source=ai title="AI Study Plan: React" previewId=93085cfa-b0bc-44a9-a554-0a428b74bb6a goalVersion=2026-12-22T06:11:26.407Z chars=1143 studentEdit=false createdAt=2026-12-22T06:12:01.705Z
+6b2a14fdf70c77fc25f4693e goalId=6b2a148e3b4e2aea4a8312c0 source=ai title="AI Study Plan: React" previewId=3bb49a76-1277-49f5-8bb7-3197ba845357 goalVersion=2026-12-22T06:12:21.259Z chars=1119 studentEdit=true createdAt=2026-12-22T06:13:17.502Z
+
+goals ->
+6b2a148e3b4e2aea4a8312c0 React deadline=2026-12-26 1.5 h/day Beginner updatedAt=2026-12-22T06:13:42.264Z
+6b2a14c5f70c77fc25f4693b TypeScript basics deadline=2026-12-22 2 h/day Beginner updatedAt=2026-12-22T06:12:21.882Z
+6b2a14ccf70c77fc25f4693c Past deadline goal (synthetic) deadline=2026-12-21 1 h/day Intermediate updatedAt=2026-12-22T06:12:28.005Z
+6b2a14cdf70c77fc25f4693d 31-day goal (synthetic) deadline=2027-01-21 1 h/day Advanced updatedAt=2026-12-22T06:12:29.042Z

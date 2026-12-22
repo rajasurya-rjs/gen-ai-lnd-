@@ -1,0 +1,91 @@
+# mongosh mongodb://127.0.0.1:27017/w2_studypilot at 2026-12-22T06:13:02.244Z (synthetic data only)
+db.studygoals.find() ->
+[
+  {
+    _id: ObjectId('6b2a148e3b4e2aea4a8312c0'),
+    subject: 'React',
+    deadline: ISODate('2026-12-26T00:00:00.000Z'),
+    hoursPerDay: 1.5,
+    proficiency: 'Beginner',
+    topics: [
+      'Hooks',
+      'Routing',
+      'Redux'
+    ],
+    updatedAt: ISODate('2026-12-22T06:12:21.259Z')
+  },
+  {
+    _id: ObjectId('6b2a14c5f70c77fc25f4693b'),
+    subject: 'TypeScript basics',
+    topics: [
+      'Types',
+      'Interfaces',
+      'Generics'
+    ],
+    deadline: ISODate('2026-12-22T00:00:00.000Z'),
+    hoursPerDay: 2,
+    proficiency: 'Beginner',
+    updatedAt: ISODate('2026-12-22T06:12:21.882Z')
+  },
+  {
+    _id: ObjectId('6b2a14ccf70c77fc25f4693c'),
+    subject: 'Past deadline goal (synthetic)',
+    topics: [
+      'SQL joins'
+    ],
+    deadline: ISODate('2026-12-21T00:00:00.000Z'),
+    hoursPerDay: 1,
+    proficiency: 'Intermediate',
+    updatedAt: ISODate('2026-12-22T06:12:28.005Z')
+  },
+  {
+    _id: ObjectId('6b2a14cdf70c77fc25f4693d'),
+    subject: '31-day goal (synthetic)',
+    topics: [
+      'Algorithms'
+    ],
+    deadline: ISODate('2027-01-21T00:00:00.000Z'),
+    hoursPerDay: 1,
+    proficiency: 'Advanced',
+    updatedAt: ISODate('2026-12-22T06:12:29.042Z')
+  }
+]
+
+db.studyplans.find() ->
+[
+  {
+    _id: ObjectId('6b2a14b1f70c77fc25f4693a'),
+    goalId: ObjectId('6b2a148e3b4e2aea4a8312c0'),
+    title: 'AI Study Plan: React',
+    generatedPlan: 'Day 1 (2026-12-22) - 1.5 h\n' +
+      '- 30 min: Introduction to React Fundamentals and State (learn)\n' +
+      '- 45 min: Core React Hooks such as useState and useEffect (learn)\n' +
+      '- 15 min: Build a simple counter component using hooks (practice)\n' +
+      '\n' +
+      'Day 2 (2026-12-23) - 1.5 h\n' +
+      '- 15 min: Revision of useState and useEffect hooks (revision)\n' +
+      '- 45 min: Advanced React Hooks like useRef and useContext (learn)\n' +
+      '- 30 min: Practice building a theme toggler with useContext (practice)\n' +
+      '\n' +
+      'Day 3 (2026-12-24) - 1.5 h\n' +
+      '- 15 min: Revision of React hooks and context (revision)\n' +
+      '- 45 min: Introduction to React Router and setup (learn)\n' +
+      '- 30 min: Practice creating multi-page navigation (practice)\n' +
+      '\n' +
+      'Day 4 (2026-12-25) - 1.5 h\n' +
+      '- 15 min: Revision of routing and page navigation (revision)\n' +
+      '- 45 min: Introduction to Redux Toolkit and store setup (learn)\n' +
+      '- 30 min: Practice connecting a component to the Redux store (practice)\n' +
+      '\n' +
+      'Day 5 (2026-12-26) - 1.5 h\n' +
+      '- 30 min: Comprehensive revision of hooks, routing, and Redux (revision)\n' +
+      '- 45 min: Final mini-project integrating hooks, routing, and Redux state (practice)\n' +
+      '- 15 min: Self-assessment and wrap-up (revision)\n' +
+      '\n' +
+      'Total: 7.5 h of 7.5 h available',
+    source: 'ai',
+    goalVersion: ISODate('2026-12-22T06:11:26.407Z'),
+    previewId: '93085cfa-b0bc-44a9-a554-0a428b74bb6a',
+    createdAt: ISODate('2026-12-22T06:12:01.705Z')
+  }
+]
