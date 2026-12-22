@@ -25,3 +25,13 @@ export const GOOD_EVALUATION = [
   "Improved answer: A closure is a function bundled with its lexical environment, so it keeps access to outer variables even after the outer function has returned.",
   "Follow-up: Can you describe a practical use case of closures?",
 ].join("\n");
+
+/** A well-formed Incorrect evaluation: score in the 1-2 band and an explicit misconception. */
+export const INCORRECT_EVALUATION = [
+  "Score: 2/10",
+  "Verdict: Incorrect",
+  "Strengths: None identified.",
+  "Missing concepts: Misconception: you described a closure as a method that closes a window or connection. A closure is a function that keeps access to variables from its lexical scope. Missing: lexical scope, retained access after the outer function returns.",
+  "Improved answer: A closure is a function bundled with its lexical environment, so it keeps access to outer variables even after the outer function has returned.",
+  "Follow-up: Can you write a counter function that uses a closure?",
+].join("\n");

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../src/app.js";
 import { request, createMemoryLogger } from "./helpers/http.js";
-import { stubLlm, GOOD_EVALUATION } from "./helpers/stubLlm.js";
+import { stubLlm, GOOD_EVALUATION, INCORRECT_EVALUATION } from "./helpers/stubLlm.js";
 
 const valid = {
   topic: "JavaScript",
@@ -53,6 +53,45 @@ test("badly formatted output is retried once with a reminder, then succeeds", as
   assert.equal(res.status, 200);
   assert.equal(llm.calls.length, 2);
   assert.match(llm.calls[1].at(-1).content, /did not follow the required format/);
+});
+
+test("verdict outside the score band is retried with the concrete problem, then accepted", async () => {
+  const llm = stubLlm(INCORRECT_EVALUATION.replace("2/10", "0/10"), INCORRECT_EVALUATION);
+  const logger = createMemoryLogger();
+  const res = await request(build(llm, logger), { path: "/interview/evaluate", body: valid });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.response, INCORRECT_EVALUATION);
+  assert.equal(llm.calls.length, 2);
+  assert.match(llm.calls[1].at(-1).content, /verdict "Incorrect" does not match score 0\/10/);
+  assert.match(logger.lines.join("\n"), /score=2\/10 verdict="Incorrect"/);
+});
+
+test("verdict still outside the band after the retry is derived from the score", async () => {
+  const bad = INCORRECT_EVALUATION.replace("2/10", "0/10");
+  const llm = stubLlm(bad, bad);
+  const logger = createMemoryLogger();
+  const res = await request(build(llm, logger), { path: "/interview/evaluate", body: valid });
+  assert.equal(res.status, 200);
+  assert.match(res.body.response, /^Score: 0\/10\nVerdict: Irrelevant\n/);
+  assert.equal(llm.calls.length, 2);
+  assert.match(logger.lines.join("\n"), /normalised to "Irrelevant"/);
+});
+
+test("Incorrect verdict without a stated misconception is retried with that requirement", async () => {
+  const noMisconception = INCORRECT_EVALUATION.replace(/Misconception: [^.]*\. /, "");
+  const llm = stubLlm(noMisconception, INCORRECT_EVALUATION);
+  const res = await request(build(llm), { path: "/interview/evaluate", body: valid });
+  assert.equal(res.status, 200);
+  assert.match(res.body.response, /Missing concepts: Misconception: you described a closure as a method/);
+  assert.match(llm.calls[1].at(-1).content, /must state the misconception/);
+});
+
+test("Incorrect verdict still without a misconception after retry is returned with a logged warning", async () => {
+  const noMisconception = INCORRECT_EVALUATION.replace(/Misconception: [^.]*\. /, "");
+  const logger = createMemoryLogger();
+  const res = await request(build(stubLlm(noMisconception), logger), { path: "/interview/evaluate", body: valid });
+  assert.equal(res.status, 200);
+  assert.match(logger.lines.join("\n"), /accepted with warning: an "Incorrect" evaluation must state the misconception/);
 });
 
 test("502: still invalid after retry (e.g. score out of range)", async () => {
