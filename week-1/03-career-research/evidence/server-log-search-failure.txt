@@ -1,32 +1,17 @@
-2026-12-11T15:35:02.688Z INFO  Career Research Assistant listening on http://localhost:4113 (model: gemini-2.5-flash, tools: tavily_search; Gemini + Tavily keys configured)
+2026-12-22T06:19:33.567Z INFO  Career Research Assistant listening on http://localhost:4113 (model: gemini-2.5-flash, tools: tavily_search; Gemini + Tavily keys configured)
+2026-12-22T06:19:33.597Z INFO  [http] GET /health -> 200 (2 ms)
 
 ===== [evidence] Request 1: Search failure (server started with an invalid Tavily key) =====
-2026-12-11T15:35:02.865Z INFO  [http] GET /health -> 200 (5 ms)
-2026-12-11T15:35:04.347Z INFO  [tool:start] tavily_search args={"query":"Backend Developer fresher job requirements India 2026 skills"}
-Response {
-  status: 401,
-  statusText: 'Unauthorized',
-  headers: Headers {
-    'content-type': 'application/json',
-    'content-length': '64',
-    connection: 'keep-alive',
-    date: 'Fri, 11 Dec 2026 15:35:04 GMT',
-    'content-security-policy': "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';base-uri 'self';form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests;",
-    'x-cache': 'Error from cloudfront',
-    via: '1.1 1246c2d7ac851c7a4e499ad47094f678.cloudfront.net (CloudFront)',
-    'x-amz-cf-pop': 'BOM78-P10',
-    'alt-svc': 'h3=":443"; ma=86400',
-    'x-amz-cf-id': '2P5uLyGme2Pa77-ffDxkWJ4jaC1nOdgt8qHVdyrUZ0N9QsbOVUKT9A=='
-  },
-  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
-  bodyUsed: false,
-  ok: false,
-  redirected: false,
-  type: 'basic',
-  url: 'https://api.tavily.com/search'
-}
-2026-12-11T15:35:04.685Z INFO  [tool:end]   tavily_search -> {"error":"Error 401: Unauthorized: missing or invalid API key."} (338 ms)
-2026-12-11T15:35:07.595Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
-2026-12-11T15:35:07.595Z INFO  [search] 1 search(es): 0 ok, 1 failed, 0 unique URL(s) retrieved
-2026-12-11T15:35:07.595Z WARN  [search] failure: Error 401: Unauthorized: missing or invalid API key.
-2026-12-11T15:35:07.597Z INFO  [http] POST /career/analyze -> 200 (4724 ms)
+2026-12-22T06:19:34.745Z INFO  [tool:start] tavily_search args={"query":"Backend Developer fresher job requirements India 2026"}
+2026-12-22T06:19:35.019Z INFO  [tool:end]   tavily_search -> {"error":"Error 401: Unauthorized: missing or invalid API key."} (273 ms)
+2026-12-22T06:19:41.052Z INFO  [tool:start] tavily_search args={"query":"backend developer skills demand India entry level"}
+2026-12-22T06:19:41.331Z INFO  [tool:end]   tavily_search -> {"error":"Error 401: Unauthorized: missing or invalid API key."} (279 ms)
+2026-12-22T06:19:48.291Z INFO  [tool:start] tavily_search args={"query":"Nodejs backend developer job description fresher India"}
+2026-12-22T06:19:48.564Z INFO  [tool:end]   tavily_search -> {"error":"Error 401: Unauthorized: missing or invalid API key."} (274 ms)
+2026-12-22T06:19:56.664Z INFO  [agent] finished: 3 tool call(s) [tavily_search, tavily_search, tavily_search]
+2026-12-22T06:19:56.664Z INFO  [search] distinct queries (3): "Backend Developer fresher job requirements India 2026" , "backend developer skills demand India entry level" , "Nodejs backend developer job description fresher India"
+2026-12-22T06:19:56.664Z INFO  [search] 3 search(es): 0 ok, 3 failed, 0 unique URL(s) retrieved
+2026-12-22T06:19:56.664Z WARN  [search] failure: Error 401: Unauthorized: missing or invalid API key.
+2026-12-22T06:19:56.664Z WARN  [search] failure: Error 401: Unauthorized: missing or invalid API key.
+2026-12-22T06:19:56.665Z WARN  [search] failure: Error 401: Unauthorized: missing or invalid API key.
+2026-12-22T06:19:56.666Z INFO  [http] POST /career/analyze -> 200 (23016 ms)

@@ -10,7 +10,7 @@ pre{margin:0;padding:10px 12px;border-radius:6px;white-space:pre-wrap;word-break
 .req{background:#f1f3f7}.resp{background:#0f1720;color:#d7e3f4;border-radius:0}.resp:first-of-type{border-radius:6px 6px 0 0}
 pre.resp.text{color:#b8f2c8;padding-left:24px}.log{background:#101418;color:#c9d1d9;font-size:11.5px}
 .checks{margin:0;padding-left:18px}.pass{color:#13642e}.fail{color:#9b1c1c}
-</style></head><body><h1>03 - AI Career Research Assistant (search failure run)</h1><div class="meta">Live run against 03-career-research on port 4113 - 2026-12-11T15:35:14.111Z - model and search calls are real; API keys are never logged.</div>
+</style></head><body><h1>03 - AI Career Research Assistant (search failure run)</h1><div class="meta">Live run against 03-career-research on port 4113 - 2026-12-22T06:19:56.880Z - model and search calls are real; API keys are never logged.</div>
 <section class="card" id="req-1">
   <header><span class="num">#1</span> <b>Search failure (server started with an invalid Tavily key)</b><span class="badge s2">HTTP 200</span></header>
   <div class="acc">Acceptance: Search failure -&gt; clear disclosure, no invented evidence</div>
@@ -27,64 +27,49 @@ Content-Type: application/json
   "experienceLevel": "Fresher",
   "location": "India"
 }</pre>
-  <div class="label">Response (4733 ms)</div>
+  <div class="label">Response (23019 ms)</div>
   <pre class="resp">{ "response": </pre><pre class="resp text">Note: live job-market search was unavailable for this request, so the market requirements below are general guidance and are NOT backed by retrieved sources.
 
 1. Current market requirements
-- Search results could not be retrieved due to a technical error with the search service. Market claims below are based on general industry trends for entry-level backend roles in India.
-- Proficiency in JavaScript and Node.js for server-side development (Sources: none retrieved).
-- Familiarity with a relational or non-relational database such as MongoDB, PostgreSQL, or MySQL (Sources: none retrieved).
-- Basic understanding of RESTful API design, authentication concepts (JWT), and version control systems like Git (Sources: none retrieved).
+- Note: Searches failed to return results due to an authorization error with the search tool, meaning this analysis is based on general industry trends for entry-level backend developers in India rather than live scraped data.
+- Entry-level backend roles in India heavily demand proficiency in a core programming language and runtime environment such as JavaScript and Node.js (none retrieved).
+- Database management skills, specifically relational databases like PostgreSQL or MySQL and NoSQL databases like MongoDB, are fundamental expectations for backend freshers (none retrieved).
+- Understanding of RESTful APIs, version control (Git/GitHub), and basic cloud deployment concepts or containerization (Docker) are frequently cited as preferred or required skills (none retrieved).
 
 2. Existing strengths
-- JavaScript: Strong foundation in core JS syntax, asynchronous programming, and callbacks/promises, which directly translates to Node.js development.
-- Node.js: Experience building basic server environments using the Node ecosystem, aligning with JavaScript-centric backend development.
+- JavaScript: Good foundational knowledge of the primary programming language for web applications.
+- Node.js: Practical experience with the runtime environment, which aligns directly with JavaScript-based backend development stacks popular in India.
 
 3. Skill gaps and priorities
 - Databases (MongoDB / PostgreSQL): High priority - Essential for building data-driven backend applications and managing persistence.
-- RESTful API Design &amp; Express.js: High priority - Necessary to structure backend routes, middleware, and request-response handling professionally.
-- Authentication &amp; Security (JWT, bcrypt): Medium priority - Required for implementing secure user login, registration, and role management.
-- Git, Version Control &amp; Deployment: Medium priority - Essential for collaboration and hosting applications on cloud platforms (e.g., Render, Vercel, or AWS free tier).
+- RESTful API Design &amp; Express.js: High priority - Necessary to structure backend logic and route requests effectively using Node.js.
+- Git &amp; GitHub: Medium priority - Critical for collaborative development and code versioning in professional environments.
+- Basic Containerization &amp; Testing (Docker / Jest): Low priority - Good to have for junior roles to demonstrate production readiness.
 
 4. 4-week learning roadmap
-- Week 1: Master Express.js and REST API routing, building structured endpoints, handling JSON payloads, and applying basic middleware.
-- Week 2: Integrate databases by learning MongoDB with Mongoose or PostgreSQL with an ORM like Prisma, focusing on schemas, CRUD operations, and data validation.
-- Week 3: Implement user authentication and security using JWT (JSON Web Tokens), bcrypt for password hashing, and secure route protection.
-- Week 4: Learn Git workflows, write basic automated tests (Jest/Supertest), and deploy a complete full-stack/backend project to a cloud platform.
+- Week 1: Master Express.js and advanced Node.js concepts (middleware, error handling, MVC architecture, and building robust RESTful APIs).
+- Week 2: Learn database integration (Connecting Node.js with MongoDB using Mongoose or PostgreSQL using Prisma/Sequelize, performing CRUD operations).
+- Week 3: Implement user authentication (JWT, bcrypt), input validation, and security best practices (rate limiting, environment variables).
+- Week 4: Build a complete backend application, write basic unit tests using Jest, and learn Git workflow for portfolio deployment.
 
 5. Project recommendations
-- E-Commerce REST API: Build a backend with Express and MongoDB featuring product catalog management, cart handling, user authentication, and order processing.
-- Real-Time Chat or Task Management Backend: Develop a Node.js API with database integration that supports user roles, task/message creation, and secure JWT-based access control.
+- E-Commerce REST API: A backend service featuring user authentication (JWT), product catalog management, cart handling, and MongoDB integration.
+- Task Management System with PostgreSQL: A relational database-backed application featuring user roles, task assignments, and structured database migrations.
 
 6. Sources
 - Sources: none retrieved</pre><pre class="resp">}</pre>
-  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - discloses search failure</li><li class="pass">PASS - no URLs</li></ul>
-  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-11T15:35:04.347Z INFO  [tool:start] tavily_search args={"query":"Backend Developer fresher job requirements India 2026 skills"}
-Response {
-  status: 401,
-  statusText: 'Unauthorized',
-  headers: Headers {
-    'content-type': 'application/json',
-    'content-length': '64',
-    connection: 'keep-alive',
-    date: 'Fri, 11 Dec 2026 15:35:04 GMT',
-    'content-security-policy': "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';base-uri 'self';form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests;",
-    'x-cache': 'Error from cloudfront',
-    via: '1.1 1246c2d7ac851c7a4e499ad47094f678.cloudfront.net (CloudFront)',
-    'x-amz-cf-pop': 'BOM78-P10',
-    'alt-svc': 'h3=":443"; ma=86400',
-    'x-amz-cf-id': '2P5uLyGme2Pa77-ffDxkWJ4jaC1nOdgt8qHVdyrUZ0N9QsbOVUKT9A=='
-  },
-  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
-  bodyUsed: false,
-  ok: false,
-  redirected: false,
-  type: 'basic',
-  url: 'https://api.tavily.com/search'
-}
-2026-12-11T15:35:04.685Z INFO  [tool:end]   tavily_search -&gt; {"error":"Error 401: Unauthorized: missing or invalid API key."} (338 ms)
-2026-12-11T15:35:07.595Z INFO  [agent] finished: 1 tool call(s) [tavily_search]
-2026-12-11T15:35:07.595Z INFO  [search] 1 search(es): 0 ok, 1 failed, 0 unique URL(s) retrieved
-2026-12-11T15:35:07.595Z WARN  [search] failure: Error 401: Unauthorized: missing or invalid API key.
-2026-12-11T15:35:07.597Z INFO  [http] POST /career/analyze -&gt; 200 (4724 ms)</pre>
+  <div class="label">Fact checks against the brief / starter data</div><ul class="checks"><li class="pass">PASS - discloses search failure</li><li class="pass">PASS - no URLs</li><li class="pass">PASS - server log: Tavily failure logged as a concise error ([search] failure: Error 401 ...)</li><li class="pass">PASS - server log: no raw fetch Response dump from the Tavily library</li></ul>
+  <div class="label">Server terminal log for this request</div><pre class="log">2026-12-22T06:19:34.745Z INFO  [tool:start] tavily_search args={"query":"Backend Developer fresher job requirements India 2026"}
+2026-12-22T06:19:35.019Z INFO  [tool:end]   tavily_search -&gt; {"error":"Error 401: Unauthorized: missing or invalid API key."} (273 ms)
+2026-12-22T06:19:41.052Z INFO  [tool:start] tavily_search args={"query":"backend developer skills demand India entry level"}
+2026-12-22T06:19:41.331Z INFO  [tool:end]   tavily_search -&gt; {"error":"Error 401: Unauthorized: missing or invalid API key."} (279 ms)
+2026-12-22T06:19:48.291Z INFO  [tool:start] tavily_search args={"query":"Nodejs backend developer job description fresher India"}
+2026-12-22T06:19:48.564Z INFO  [tool:end]   tavily_search -&gt; {"error":"Error 401: Unauthorized: missing or invalid API key."} (274 ms)
+2026-12-22T06:19:56.664Z INFO  [agent] finished: 3 tool call(s) [tavily_search, tavily_search, tavily_search]
+2026-12-22T06:19:56.664Z INFO  [search] distinct queries (3): "Backend Developer fresher job requirements India 2026" , "backend developer skills demand India entry level" , "Nodejs backend developer job description fresher India"
+2026-12-22T06:19:56.664Z INFO  [search] 3 search(es): 0 ok, 3 failed, 0 unique URL(s) retrieved
+2026-12-22T06:19:56.664Z WARN  [search] failure: Error 401: Unauthorized: missing or invalid API key.
+2026-12-22T06:19:56.664Z WARN  [search] failure: Error 401: Unauthorized: missing or invalid API key.
+2026-12-22T06:19:56.665Z WARN  [search] failure: Error 401: Unauthorized: missing or invalid API key.
+2026-12-22T06:19:56.666Z INFO  [http] POST /career/analyze -&gt; 200 (23016 ms)</pre>
 </section></body></html>
