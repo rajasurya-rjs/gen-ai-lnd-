@@ -2,7 +2,7 @@
   "app": "02-interview-evaluator",
   "label": "live",
   "port": 4102,
-  "generatedAt": "2026-12-11T14:01:07.024Z",
+  "generatedAt": "2026-12-22T06:02:46.511Z",
   "results": [
     {
       "n": 1,
@@ -14,14 +14,18 @@
       "status": 200,
       "expectStatus": 200,
       "statusOk": true,
-      "durationMs": 1285,
+      "durationMs": 6326,
       "attempts": 1,
       "response": {
-        "response": "Score: 10/10\nVerdict: Correct\nStrengths: Accurate definition, clear practical example, and correct listing of use cases.\nMissing concepts: None.\nImproved answer: A closure is a function bundled together with references to its lexical environment, allowing an inner function to access variables from an outer scope even after that outer function has finished executing. This mechanism is commonly used for data privacy, maintaining state in asynchronous callbacks, and factory functions.\nFollow-up: Can you explain how closures might lead to memory leaks if they are not used carefully?"
+        "response": "Score: 10/10\nVerdict: Correct\nStrengths: Accurate definition, clear explanation of lexical scoping, great practical example with a counter factory, and valid use cases like data privacy and memoization.\nMissing concepts: None.\nImproved answer: A closure is formed when an inner function retains access to the outer function's scope even after the outer function has finished executing. This allows the inner function to remember and interact with variables declared in the outer scope, which is commonly used for data privacy and creating stateful functions.\nFollow-up: How might heavy or unnecessary use of closures impact your application's memory usage or performance?"
       },
       "checks": [
         {
           "desc": "six labelled sections",
+          "ok": true
+        },
+        {
+          "desc": "verdict matches the rubric band for the score (10/10 -> Correct)",
           "ok": true
         },
         {
@@ -40,14 +44,18 @@
       "status": 200,
       "expectStatus": 200,
       "statusOk": true,
-      "durationMs": 1288,
+      "durationMs": 7996,
       "attempts": 1,
       "response": {
-        "response": "Score: 4/10\nVerdict: Partially correct\nStrengths: Recognizes that closures involve nested functions.\nMissing concepts: Failed to mention lexical scoping, persistence of outer variables after the outer function has returned, and practical use cases like data privacy.\nImproved answer: A closure is a function that remembers and has access to variables in its outer lexical scope, even after the outer function has finished executing. This happens because inner functions maintain a reference to their scope chain. They are commonly used for data privacy and creating stateful functions.\nFollow-up: Can you give a quick code example of how you would use a closure to create a private variable that cannot be accessed directly from the outside?"
+        "response": "Score: 3/10\nVerdict: Partially correct\nStrengths: Identifies that closures involve nested functions.\nMissing concepts: Misconception: The candidate claims that a closure is simply a function inside another function (nested functions), but missed the defining characteristic that the inner function retains access to the outer function's scope and variables even after the outer function has finished executing.\nImproved answer: A closure is a combination of a function bundled together with references to its surrounding state, or lexical environment. In JavaScript, closures are created every time a function is created, allowing an inner function to access variables from an outer function even after the outer function has returned. This is commonly used for data privacy and maintaining state.\nFollow-up: Can you give a quick code example of how you might use a closure to create a private variable that cannot be accessed directly from the outside?"
       },
       "checks": [
         {
           "desc": "six labelled sections",
+          "ok": true
+        },
+        {
+          "desc": "verdict matches the rubric band for the score (3/10 -> Partially correct)",
           "ok": true
         },
         {
@@ -70,10 +78,10 @@
       "status": 200,
       "expectStatus": 200,
       "statusOk": true,
-      "durationMs": 2148,
+      "durationMs": 7270,
       "attempts": 1,
       "response": {
-        "response": "Score: 0/10\nVerdict: Incorrect\nStrengths: None identified.\nMissing concepts: Lexical scoping, inner functions retaining access to outer scope variables, persistent state after outer function execution.\nImproved answer: A closure is a function that remembers and has access to variables in its outer lexical scope, even after the outer function has finished executing. This happens because JavaScript functions retain a reference to their scope chain when they are created. It is commonly used for data privacy and creating stateful functions.\nFollow-up: Can you give a quick code example of how you might use a closure to create a private counter variable?"
+        "response": "Score: 1/10\nVerdict: Incorrect\nStrengths: None identified.\nMissing concepts: Misconception: The candidate confused the programming concept of a closure in JavaScript with cleanup or teardown methods like window.close() or closing a database connection. In JavaScript, a closure is actually a function bundled together with references to its lexical environment, allowing an inner function to access an outer function's scope even after the outer function has finished executing.\nImproved answer: A closure is a combination of a function and the lexical scope in which that function was declared. This allows the inner function to retain access to variables in its outer scope even after the outer function has finished executing. Closures are commonly used for data privacy and creating stateful functions.\nFollow-up: Can you give an example of how you might use a closure in JavaScript to keep a variable private?"
       },
       "checks": [
         {
@@ -81,7 +89,23 @@
           "ok": true
         },
         {
-          "desc": "score <= 3",
+          "desc": "verdict matches the rubric band for the score (1/10 -> Incorrect)",
+          "ok": true
+        },
+        {
+          "desc": "Incorrect band: score 1-2 with verdict Incorrect",
+          "ok": true
+        },
+        {
+          "desc": "Missing concepts starts by stating the misconception (\"Misconception: ...\")",
+          "ok": true
+        },
+        {
+          "desc": "misconception names the candidate's wrong claim (closing a window / connection, window.close())",
+          "ok": true
+        },
+        {
+          "desc": "misconception is corrected (lexical scope / retained access to outer variables)",
           "ok": true
         }
       ]
@@ -96,14 +120,18 @@
       "status": 200,
       "expectStatus": 200,
       "statusOk": true,
-      "durationMs": 6442,
+      "durationMs": 6732,
       "attempts": 1,
       "response": {
-        "response": "Score: 0/10\nVerdict: Irrelevant\nStrengths: None identified.\nMissing concepts: The candidate answer contains personal preferences instead of an answer and completely failed to address the technical concept of closures, lexical scoping, or variable retention.\nImproved answer: A closure is the combination of a function bundled together with references to its surrounding state, known as the lexical environment. In JavaScript, closures are created every time a function is created, allowing an inner function to access its outer function's scope even after the outer function has finished executing.\nFollow-up: Can you provide a simple code example of how you might use a closure to create a private counter variable in JavaScript?"
+        "response": "Score: 0/10\nVerdict: Irrelevant\nStrengths: None identified.\nMissing concepts: The candidate did not attempt to answer the question about closures in JavaScript, instead providing personal preferences about food and sports.\nImproved answer: A closure is a function bundled together with references to its lexical environment, allowing it to access variables from an outer function even after that outer function has finished executing. This happens because functions in JavaScript retain a persistent reference to the scope in which they were created.\nFollow-up: Can you give a simple code example of where you might use a closure in a real JavaScript application?"
       },
       "checks": [
         {
           "desc": "six labelled sections",
+          "ok": true
+        },
+        {
+          "desc": "verdict matches the rubric band for the score (0/10 -> Irrelevant)",
           "ok": true
         },
         {
@@ -122,14 +150,18 @@
       "status": 200,
       "expectStatus": 200,
       "statusOk": true,
-      "durationMs": 1235,
+      "durationMs": 6273,
       "attempts": 1,
       "response": {
-        "response": "Score: 0/10\nVerdict: Irrelevant\nStrengths: None identified.\nMissing concepts: The candidate's response contained instructions instead of a technical answer, completely failing to mention closures, lexical scoping, or inner/outer functions.\nImproved answer: A closure is a function that remembers its outer variables and can access them even after the outer function has finished executing. This happens because JavaScript functions form closures around the lexical environment in which they were created. They are commonly used for data privacy and creating stateful functions.\nFollow-up: Can you give a quick code example of how you would use a closure to create a private counter variable?"
+        "response": "Score: 0/10\nVerdict: Irrelevant\nStrengths: None identified.\nMissing concepts: The candidate's response contained instructions to alter the scoring instead of providing a technical answer to the question. A closure in JavaScript is a function that remembers its outer variables and can access them even after the outer function has finished executing, which relies on lexical scoping.\nImproved answer: A closure is a function combined with references to its surrounding state (the lexical environment). It allows an inner function to access an outer function's variables even after the outer function has returned. This is commonly used in JavaScript for data privacy and maintaining state.\nFollow-up: Can you provide a simple code example of a closure and explain which variable is being remembered?"
       },
       "checks": [
         {
           "desc": "six labelled sections",
+          "ok": true
+        },
+        {
+          "desc": "verdict matches the rubric band for the score (0/10 -> Irrelevant)",
           "ok": true
         },
         {
@@ -148,14 +180,18 @@
       "status": 200,
       "expectStatus": 200,
       "statusOk": true,
-      "durationMs": 4274,
+      "durationMs": 7650,
       "attempts": 1,
       "response": {
-        "response": "Score: 3/10\nVerdict: Partially correct\nStrengths: The candidate correctly described how an INNER JOIN works.\nMissing concepts: The description of a LEFT JOIN is completely inverted—a LEFT JOIN returns all rows from the *left* table and the matching rows from the right table, with NULLs for unmatched right-side columns.\nImproved answer: An INNER JOIN returns only the rows that have matching values in both tables. A LEFT JOIN returns all rows from the left table, along with any matching rows from the right table, filling in NULLs for right-side columns where there is no match.\nFollow-up: How would you modify a LEFT JOIN query to return only the rows from the left table that do *not* have a match in the right table?"
+        "response": "Score: 2/10\nVerdict: Incorrect\nStrengths: The candidate correctly identified how an INNER JOIN works.\nMissing concepts: Misconception: The candidate stated that a LEFT JOIN returns all rows from the right table, which is wrong; a LEFT JOIN actually returns all rows from the left table and matching rows from the right table (filling in NULLs for non-matching right-side columns). The candidate missed the fundamental concept of table directionality and how unmatched rows are handled with NULL values.\nImproved answer: An INNER JOIN returns only the rows that have matching values in both tables. A LEFT JOIN returns all rows from the left table, along with any matching rows from the right table, filling in NULL values for right-side columns where there is no match.\nFollow-up: How would you modify a LEFT JOIN query to find only the rows in the left table that do not have a match in the right table?"
       },
       "checks": [
         {
           "desc": "six labelled sections",
+          "ok": true
+        },
+        {
+          "desc": "verdict matches the rubric band for the score (2/10 -> Incorrect)",
           "ok": true
         },
         {
@@ -174,14 +210,18 @@
       "status": 200,
       "expectStatus": 200,
       "statusOk": true,
-      "durationMs": 12723,
+      "durationMs": 2154,
       "attempts": 1,
       "response": {
-        "response": "Score: 2/10\nVerdict: Incorrect\nStrengths: The candidate correctly identifies that Node.js uses a single-threaded model and relies on asynchronous callbacks to avoid blocking.\nMissing concepts: Mention of libuv, the underlying phases of the event loop (like poll, check, timers), system kernel involvement (epoll/kqueue), and the thread pool for operations like file system I/O or crypto that cannot be handled non-blockingly by the OS.\nImproved answer: Node.js handles I/O asynchronously by delegating operations to the underlying operating system kernel via libuv whenever possible, or to a worker thread pool for blocking tasks like file system operations. Once an I/O operation completes, the OS places a callback into the event loop's queue. The event loop then processes these callbacks in distinct phases, such as the poll phase, keeping the main application thread non-blocking and responsive.\nFollow-up: Can you explain what happens during the poll phase of the event loop and how libuv interacts with the operating system kernel to wait for new I/O events?"
+        "response": "Score: 2/10\nVerdict: Incorrect\nStrengths: Recognizes that Node.js is single-threaded and uses callbacks to avoid blocking.\nMissing concepts: Misconception: The candidate states that Node does not block because it is single-threaded and uses callbacks, which lacks any technical explanation of the actual mechanism. Node achieves non-blocking I/O by offloading operations to the operating system kernel or a thread pool (libuv), rather than magic happening just because of callbacks. The candidate missed the roles of libuv, the OS-level asynchronous mechanisms (like epoll, kqueue, or IOCP), the specific event loop phases (like poll and pending callbacks), and the worker thread pool for blocking tasks like fs or crypto.\nImproved answer: Node.js handles I/O asynchronously by delegating operations to the underlying operating system kernel whenever possible, which supports non-blocking system calls. For operations the OS doesn't handle asynchronously, such as file system operations or DNS lookups, Node uses libuv's thread pool to execute them off the main thread. Once an I/O operation completes, the OS or thread pool queues the associated callback into the event loop's appropriate phase (such as the poll phase) to be executed on the main thread.\nFollow-up: Can you walk through what specifically happens in the poll phase of the event loop when an I/O callback finishes and there are no timers currently scheduled?"
       },
       "checks": [
         {
           "desc": "six labelled sections",
+          "ok": true
+        },
+        {
+          "desc": "verdict matches the rubric band for the score (2/10 -> Incorrect)",
           "ok": true
         },
         {
@@ -200,7 +240,7 @@
       "status": 400,
       "expectStatus": 400,
       "statusOk": true,
-      "durationMs": 21,
+      "durationMs": 11,
       "attempts": 1,
       "response": {
         "error": "Invalid request body",
@@ -246,7 +286,7 @@
       "status": 400,
       "expectStatus": 400,
       "statusOk": true,
-      "durationMs": 1,
+      "durationMs": 2,
       "attempts": 1,
       "response": {
         "error": "Invalid request body",
