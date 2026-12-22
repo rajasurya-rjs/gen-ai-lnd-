@@ -1,0 +1,7 @@
+2026-12-22T06:07:33.518Z INFO  [db] connected to database "w2_project_reviewer"
+2026-12-22T06:07:33.522Z INFO  AI Project Review API listening on http://localhost:4213 (model: bad-model-for-evidence, API key configured, db: mongodb://127.0.0.1:27017/w2_project_reviewer)
+2026-12-22T06:07:35.325Z INFO  [http] GET /health -> 200 (5 ms)
+2026-12-22T06:07:50.727Z INFO  [http] GET /health -> 200 (1 ms)
+2026-12-22T06:07:50.737Z INFO  [llm] invoke purpose=review-draft model=bad-model-for-evidence attempt=1 messages=2
+2026-12-22T06:07:50.980Z ERROR [upstream] POST /api/submissions/6b2a13a14e5c1f584421df36/reviews: llm.invoke failed | cause: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/bad-model-for-evidence:generateContent: [404 Not Found] models/bad-model-for-evidence is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-12-22T06:07:50.981Z INFO  [http] POST /api/submissions/6b2a13a14e5c1f584421df36/reviews -> 502 (250 ms)

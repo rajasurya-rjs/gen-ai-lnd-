@@ -1,0 +1,25 @@
+$ npm run seed
+Cleared database "w2_project_reviewer": reviews=2 submissions=4 rubrics=2
+Rubric 6b2a13d52538da7931824751: Week 4 - Task Tracker REST API (Functionality, Validation, Error handling, Code organization)
+Submission 6b2a13d52538da7931824752: TaskTrack API (synthetic student A) [pending] code=774 chars
+Submission 6b2a13d52538da7931824753: Taskly backend (synthetic student B) [pending] code=none
+Submission 6b2a13d52538da7931824754: QuickTasks (synthetic student C) [pending] code=383 chars
+
+$ mongosh --quiet mongodb://127.0.0.1:27017/w2_project_reviewer scripts/db-evidence.mongosh.js
+database: w2_project_reviewer   at: 2026-12-22T06:08:22.503Z
+counts: rubrics=1 submissions=3 reviews=0 (draft=0, approved=0)
+
+--- rubrics ---
+6b2a13d52538da7931824751  Week 4 - Task Tracker REST API  criteria=[Functionality, Validation, Error handling, Code organization]
+
+--- submissions ---
+6b2a13d52538da7931824752  status=pending  rubricId=6b2a13d52538da7931824751  code=774 chars  TaskTrack API (synthetic student A)
+6b2a13d52538da7931824753  status=pending  rubricId=6b2a13d52538da7931824751  code=none  Taskly backend (synthetic student B)
+6b2a13d52538da7931824754  status=pending  rubricId=6b2a13d52538da7931824751  code=383 chars  QuickTasks (synthetic student C)
+
+--- reviews (lifecycle fields) ---
+
+--- indexes on reviews ---
+_id_  key={"_id":1}
+submissionId_1  key={"submissionId":1}
+one_approved_review_per_submission  key={"submissionId":1}  unique  partial={"status":"approved"}

@@ -1,0 +1,68 @@
+$ mongosh --quiet mongodb://127.0.0.1:27017/w2_project_reviewer scripts/db-evidence.mongosh.js
+database: w2_project_reviewer   at: 2026-12-22T06:09:21.026Z
+counts: rubrics=2 submissions=4 reviews=4 (draft=3, approved=1)
+
+--- rubrics ---
+6b2a13d52538da7931824751  Week 4 - Task Tracker REST API  criteria=[Functionality, Validation, Error handling, Code organization]
+6b2a13dbafb5756354cf43a3  Week 5 - React Todo UI  criteria=[Functionality, State management, Accessibility]
+
+--- submissions ---
+6b2a13d52538da7931824752  status=reviewed rubricId=6b2a13d52538da7931824751  code=774 chars  TaskTrack API (synthetic student A)
+6b2a13d52538da7931824753  status=pending  rubricId=6b2a13d52538da7931824751  code=none  Taskly backend (synthetic student B)
+6b2a13d52538da7931824754  status=pending  rubricId=6b2a13d52538da7931824751  code=383 chars  QuickTasks (synthetic student C)
+6b2a13dbafb5756354cf43a4  status=pending  rubricId=6b2a13d52538da7931824751  code=262 chars  NoteKeeper API (synthetic student D)
+
+--- reviews (lifecycle fields) ---
+{
+  _id: ObjectId('6b2a13e8afb5756354cf43a5'),
+  submission: 'TaskTrack API (synthetic student A)',
+  status: 'approved',
+  model: 'gemini-2.5-flash',
+  generationAttempts: 1,
+  createdAt: ISODate('2026-12-22T06:08:40.098Z'),
+  approvedAt: ISODate('2026-12-22T06:09:00.534Z'),
+  draftFeedback: 'Overview: The submission supplied both a summary and a code excerpt, covering the main components of the Express REST API including validation schemas, controll... (2923 chars)',
+  finalFeedback_tail: '... was inspected.  Instructor note: Good, specific use of the zod schema. Before resubmitting, add the GET /tasks handler and map known errors to 4xx codes in errorHandler.',
+  finalFeedback_equals_draft: false
+}
+{
+  _id: ObjectId('6b2a13f4afb5756354cf43a6'),
+  submission: 'Taskly backend (synthetic student B)',
+  status: 'draft',
+  model: 'gemini-2.5-flash',
+  generationAttempts: 1,
+  createdAt: ISODate('2026-12-22T06:08:52.575Z'),
+  approvedAt: null,
+  draftFeedback: 'Overview: The student supplied a written summary only, with no code excerpt provided. Overall coverage of the project implementation is minimal because no code ... (2223 chars)',
+  finalFeedback_tail: null,
+  finalFeedback_equals_draft: null
+}
+{
+  _id: ObjectId('6b2a13fcafb5756354cf43a7'),
+  submission: 'QuickTasks (synthetic student C)',
+  status: 'draft',
+  model: 'gemini-2.5-flash',
+  generationAttempts: 1,
+  createdAt: ISODate('2026-12-22T06:09:00.479Z'),
+  approvedAt: null,
+  draftFeedback: 'Overview: The supplied evidence includes a project summary and a short code excerpt showing a single POST endpoint, which partially covers the requirements of b... (2531 chars)',
+  finalFeedback_tail: null,
+  finalFeedback_equals_draft: null
+}
+{
+  _id: ObjectId('6b2a1409afb5756354cf43a8'),
+  submission: 'TaskTrack API (synthetic student A)',
+  status: 'draft',
+  model: 'gemini-2.5-flash',
+  generationAttempts: 1,
+  createdAt: ISODate('2026-12-22T06:09:13.345Z'),
+  approvedAt: null,
+  draftFeedback: 'Overview: The supplied evidence includes a project summary and a code excerpt containing schema definition, controller logic, and error handling middleware; it ... (3058 chars)',
+  finalFeedback_tail: null,
+  finalFeedback_equals_draft: null
+}
+
+--- indexes on reviews ---
+_id_  key={"_id":1}
+submissionId_1  key={"submissionId":1}
+one_approved_review_per_submission  key={"submissionId":1}  unique  partial={"status":"approved"}

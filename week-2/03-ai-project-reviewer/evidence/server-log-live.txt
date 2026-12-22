@@ -1,0 +1,95 @@
+2026-12-22T06:08:24.963Z INFO  [db] connected to database "w2_project_reviewer"
+2026-12-22T06:08:24.968Z INFO  AI Project Review API listening on http://localhost:4203 (model: gemini-2.5-flash, API key configured, db: mongodb://127.0.0.1:27017/w2_project_reviewer)
+2026-12-22T06:08:27.366Z INFO  [http] GET /health -> 200 (3 ms)
+2026-12-22T06:08:27.432Z INFO  [http] GET /health -> 200 (1 ms)
+2026-12-22T06:08:27.441Z INFO  [http] GET /api/rubrics -> 200 (4 ms)
+2026-12-22T06:08:27.454Z INFO  [http] GET /api/submissions -> 200 (12 ms)
+2026-12-22T06:08:27.472Z INFO  [db] rubric created id=6b2a13dbafb5756354cf43a3 criteria=3 title="Week 5 - React Todo UI"
+2026-12-22T06:08:27.472Z INFO  [http] POST /api/rubrics -> 201 (16 ms)
+2026-12-22T06:08:27.475Z WARN  [reject] POST /api/rubrics -> 400: Invalid request body
+2026-12-22T06:08:27.475Z INFO  [http] POST /api/rubrics -> 400 (1 ms)
+2026-12-22T06:08:27.481Z INFO  [db] submission created id=6b2a13dbafb5756354cf43a4 rubric=6b2a13d52538da7931824751 status=pending codeExcerpt=262 chars
+2026-12-22T06:08:27.481Z INFO  [http] POST /api/submissions -> 201 (4 ms)
+2026-12-22T06:08:27.484Z WARN  [reject] POST /api/submissions -> 404: Rubric 64b000000000000000000000 not found
+2026-12-22T06:08:27.484Z INFO  [http] POST /api/submissions -> 404 (2 ms)
+2026-12-22T06:08:27.486Z WARN  [reject] POST /api/submissions -> 400: Invalid request body
+2026-12-22T06:08:27.486Z INFO  [http] POST /api/submissions -> 400 (1 ms)
+2026-12-22T06:08:32.510Z INFO  [llm] invoke purpose=review-draft model=gemini-2.5-flash attempt=1 messages=2
+2026-12-22T06:08:40.095Z INFO  [llm] result purpose=review-draft attempt=1 chars=2923
+2026-12-22T06:08:40.101Z INFO  [db] review draft created id=6b2a13e8afb5756354cf43a5 submission=6b2a13d52538da7931824752 status=draft chars=2923 attempts=1
+2026-12-22T06:08:40.102Z INFO  [http] POST /api/submissions/6b2a13d52538da7931824752/reviews -> 201 (7605 ms)
+2026-12-22T06:08:45.128Z INFO  [llm] invoke purpose=review-draft model=gemini-2.5-flash attempt=1 messages=2
+2026-12-22T06:08:52.574Z INFO  [llm] result purpose=review-draft attempt=1 chars=2223
+2026-12-22T06:08:52.576Z INFO  [db] review draft created id=6b2a13f4afb5756354cf43a6 submission=6b2a13d52538da7931824753 status=draft chars=2223 attempts=1
+2026-12-22T06:08:52.577Z INFO  [http] POST /api/submissions/6b2a13d52538da7931824753/reviews -> 201 (7459 ms)
+2026-12-22T06:08:57.595Z INFO  [llm] invoke purpose=review-draft model=gemini-2.5-flash attempt=1 messages=2
+2026-12-22T06:09:00.478Z INFO  [llm] result purpose=review-draft attempt=1 chars=2531
+2026-12-22T06:09:00.482Z INFO  [db] review draft created id=6b2a13fcafb5756354cf43a7 submission=6b2a13d52538da7931824754 status=draft chars=2531 attempts=1
+2026-12-22T06:09:00.482Z INFO  [http] POST /api/submissions/6b2a13d52538da7931824754/reviews -> 201 (2894 ms)
+2026-12-22T06:09:00.491Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824752/reviews -> 200 (4 ms)
+2026-12-22T06:09:00.502Z INFO  [http] GET /api/submissions -> 200 (10 ms)
+2026-12-22T06:09:00.541Z INFO  [db] review approved id=6b2a13e8afb5756354cf43a5 submission=6b2a13d52538da7931824752 finalChars=3078 draftUnchanged=true submissionStatus=reviewed
+2026-12-22T06:09:00.541Z INFO  [http] PATCH /api/reviews/6b2a13e8afb5756354cf43a5/approve -> 200 (38 ms)
+2026-12-22T06:09:00.545Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824752/reviews -> 200 (3 ms)
+2026-12-22T06:09:00.547Z WARN  [reject] PATCH /api/reviews/6b2a13e8afb5756354cf43a5/approve -> 409: Review is already approved; released feedback cannot be approved again or changed
+2026-12-22T06:09:00.547Z INFO  [http] PATCH /api/reviews/6b2a13e8afb5756354cf43a5/approve -> 409 (1 ms)
+2026-12-22T06:09:00.555Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824752/reviews -> 200 (7 ms)
+2026-12-22T06:09:00.568Z WARN  [reject] POST /api/submissions/64b000000000000000000000/reviews -> 404: Submission 64b000000000000000000000 not found
+2026-12-22T06:09:00.568Z INFO  [http] POST /api/submissions/64b000000000000000000000/reviews -> 404 (10 ms)
+2026-12-22T06:09:00.589Z WARN  [reject] GET /api/submissions/64b000000000000000000000/reviews -> 404: Submission 64b000000000000000000000 not found
+2026-12-22T06:09:00.589Z INFO  [http] GET /api/submissions/64b000000000000000000000/reviews -> 404 (20 ms)
+2026-12-22T06:09:00.597Z WARN  [reject] PATCH /api/reviews/64b000000000000000000000/approve -> 404: Review 64b000000000000000000000 not found
+2026-12-22T06:09:00.597Z INFO  [http] PATCH /api/reviews/64b000000000000000000000/approve -> 404 (1 ms)
+2026-12-22T06:09:00.598Z WARN  [reject] POST /api/submissions/not-a-valid-id/reviews -> 400: Invalid id
+2026-12-22T06:09:00.598Z INFO  [http] POST /api/submissions/not-a-valid-id/reviews -> 400 (0 ms)
+2026-12-22T06:09:00.600Z WARN  [reject] PATCH /api/reviews/6b2a13fcafb5756354cf43a7/approve -> 400: Invalid request body
+2026-12-22T06:09:00.600Z INFO  [http] PATCH /api/reviews/6b2a13fcafb5756354cf43a7/approve -> 400 (1 ms)
+2026-12-22T06:09:00.603Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824752/reviews -> 200 (2 ms)
+2026-12-22T06:09:05.619Z INFO  [llm] invoke purpose=review-draft model=gemini-2.5-flash attempt=1 messages=2
+2026-12-22T06:09:13.343Z INFO  [llm] result purpose=review-draft attempt=1 chars=3058
+2026-12-22T06:09:13.347Z INFO  [db] review draft created id=6b2a1409afb5756354cf43a8 submission=6b2a13d52538da7931824752 status=draft chars=3058 attempts=1
+2026-12-22T06:09:13.348Z INFO  [http] POST /api/submissions/6b2a13d52538da7931824752/reviews -> 201 (7736 ms)
+2026-12-22T06:09:13.392Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824752/reviews -> 200 (24 ms)
+2026-12-22T06:09:13.401Z WARN  [reject] PATCH /api/reviews/6b2a1409afb5756354cf43a8/approve -> 409: This submission already has approved feedback; other drafts are kept for comparison only
+2026-12-22T06:09:13.401Z INFO  [http] PATCH /api/reviews/6b2a1409afb5756354cf43a8/approve -> 409 (8 ms)
+2026-12-22T06:09:13.424Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824754/reviews -> 200 (9 ms)
+2026-12-22T06:09:13.762Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824754/reviews -> 200 (45 ms)
+2026-12-22T06:09:28.214Z INFO  [http] GET /api/rubrics -> 200 (6 ms)
+2026-12-22T06:09:28.219Z INFO  [http] GET /api/rubrics -> 304 (2 ms)
+2026-12-22T06:09:28.223Z INFO  [http] GET /api/submissions -> 200 (13 ms)
+2026-12-22T06:09:28.239Z INFO  [http] GET /api/submissions -> 304 (13 ms)
+2026-12-22T06:09:28.517Z INFO  [http] GET /api/submissions/6b2a13dbafb5756354cf43a4/reviews -> 200 (2 ms)
+2026-12-22T06:09:28.521Z INFO  [http] GET /api/submissions/6b2a13dbafb5756354cf43a4/reviews -> 304 (2 ms)
+2026-12-22T06:09:29.052Z INFO  [llm] invoke purpose=review-draft model=gemini-2.5-flash attempt=1 messages=2
+2026-12-22T06:09:32.107Z INFO  [llm] result purpose=review-draft attempt=1 chars=2692
+2026-12-22T06:09:32.115Z INFO  [db] review draft created id=6b2a141cafb5756354cf43a9 submission=6b2a13dbafb5756354cf43a4 status=draft chars=2692 attempts=1
+2026-12-22T06:09:32.116Z INFO  [http] POST /api/submissions/6b2a13dbafb5756354cf43a4/reviews -> 201 (3068 ms)
+2026-12-22T06:09:32.155Z INFO  [http] GET /api/submissions/6b2a13dbafb5756354cf43a4/reviews -> 200 (10 ms)
+2026-12-22T06:09:32.163Z INFO  [http] GET /api/rubrics -> 304 (2 ms)
+2026-12-22T06:09:32.171Z INFO  [http] GET /api/submissions -> 200 (9 ms)
+2026-12-22T06:09:32.583Z INFO  [db] review approved id=6b2a141cafb5756354cf43a9 submission=6b2a13dbafb5756354cf43a4 finalChars=2810 draftUnchanged=true submissionStatus=reviewed
+2026-12-22T06:09:32.584Z INFO  [http] PATCH /api/reviews/6b2a141cafb5756354cf43a9/approve -> 200 (92 ms)
+2026-12-22T06:09:32.648Z INFO  [http] GET /api/submissions/6b2a13dbafb5756354cf43a4/reviews -> 200 (60 ms)
+2026-12-22T06:09:32.669Z INFO  [http] GET /api/rubrics -> 304 (16 ms)
+2026-12-22T06:09:32.677Z INFO  [http] GET /api/submissions -> 200 (23 ms)
+2026-12-22T06:09:32.795Z INFO  [http] GET /api/rubrics -> 304 (1 ms)
+2026-12-22T06:09:32.796Z INFO  [http] GET /api/submissions -> 304 (2 ms)
+2026-12-22T06:09:32.799Z INFO  [http] GET /api/rubrics -> 304 (2 ms)
+2026-12-22T06:09:32.802Z INFO  [http] GET /api/submissions -> 304 (3 ms)
+2026-12-22T06:09:32.804Z INFO  [http] GET /api/submissions/6b2a13dbafb5756354cf43a4/reviews -> 304 (2 ms)
+2026-12-22T06:09:32.812Z INFO  [http] GET /api/submissions/6b2a13dbafb5756354cf43a4/reviews -> 304 (3 ms)
+2026-12-22T06:09:33.489Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824753/reviews -> 200 (4 ms)
+2026-12-22T06:09:33.495Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824753/reviews -> 304 (3 ms)
+2026-12-22T06:09:33.546Z INFO  [llm] invoke purpose=review-draft model=gemini-2.5-flash attempt=1 messages=2
+2026-12-22T06:09:42.115Z INFO  [llm] result purpose=review-draft attempt=1 chars=2549
+2026-12-22T06:09:42.117Z INFO  [db] review draft created id=6b2a1426afb5756354cf43aa submission=6b2a13d52538da7931824753 status=draft chars=2549 attempts=1
+2026-12-22T06:09:42.118Z INFO  [http] POST /api/submissions/6b2a13d52538da7931824753/reviews -> 201 (8573 ms)
+2026-12-22T06:09:42.146Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824753/reviews -> 200 (4 ms)
+2026-12-22T06:09:42.154Z INFO  [http] GET /api/rubrics -> 304 (2 ms)
+2026-12-22T06:09:42.161Z INFO  [http] GET /api/submissions -> 200 (6 ms)
+2026-12-22T06:09:42.358Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824754/reviews -> 200 (43 ms)
+2026-12-22T06:09:42.422Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824754/reviews -> 304 (60 ms)
+2026-12-22T06:09:42.575Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824752/reviews -> 200 (42 ms)
+2026-12-22T06:09:42.627Z INFO  [http] GET /api/submissions/6b2a13d52538da7931824752/reviews -> 304 (45 ms)
+2026-12-22T06:09:42.779Z WARN  [reject] POST /api/submissions -> 400: Invalid request body
+2026-12-22T06:09:42.780Z INFO  [http] POST /api/submissions -> 400 (1 ms)
