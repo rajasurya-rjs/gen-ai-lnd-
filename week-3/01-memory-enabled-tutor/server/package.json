@@ -1,0 +1,29 @@
+{
+  "name": "w3-01-memory-enabled-tutor",
+  "version": "1.0.0",
+  "description": "Memory-enabled coding tutor: stateless -> shared array -> Map keyed by conversation ID (LangChain + Gemini)",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "start:stateless": "MEMORY_MODE=stateless node src/server.js",
+    "start:array": "MEMORY_MODE=array node src/server.js",
+    "start:map": "MEMORY_MODE=map node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "smoke": "node scripts/smoke.js",
+    "evidence": "node scripts/live-evidence.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@langchain/core": "^1.5.6",
+    "@langchain/google-genai": "^2.3.11",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  }
+}
