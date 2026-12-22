@@ -1,0 +1,45 @@
+db: w2_interview_prep  interviewprofiles: 4
+{
+  _id: ObjectId('6b2a13603b4e2aea4a8312ba'),
+  experienceLevel: 'Intermediate',
+  role: 'Frontend Developer',
+  createdAt: ISODate('2026-12-22T06:06:24.240Z'),
+  topics: [
+    'JavaScript',
+    'React',
+    'Browser APIs'
+  ]
+}
+{
+  _id: ObjectId('6b2a13603b4e2aea4a8312bb'),
+  experienceLevel: 'Beginner',
+  role: 'Frontend Developer',
+  createdAt: ISODate('2026-12-22T06:06:24.251Z'),
+  topics: [
+    'JavaScript',
+    'React',
+    'Browser APIs'
+  ]
+}
+{
+  _id: ObjectId('6b2a13603b4e2aea4a8312bc'),
+  experienceLevel: 'Advanced',
+  role: 'Frontend Developer',
+  createdAt: ISODate('2026-12-22T06:06:24.253Z'),
+  topics: [
+    'JavaScript',
+    'React',
+    'Browser APIs'
+  ]
+}
+{
+  _id: ObjectId('6b2a13603b4e2aea4a8312bd'),
+  experienceLevel: 'Beginner',
+  role: 'Backend Developer',
+  createdAt: ISODate('2026-12-22T06:06:24.254Z'),
+  topics: [
+    'Node.js',
+    'Express',
+    'MongoDB'
+  ]
+}

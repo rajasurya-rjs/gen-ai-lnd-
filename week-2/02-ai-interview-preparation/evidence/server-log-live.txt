@@ -1,0 +1,208 @@
+2026-12-22T06:06:28.974Z INFO  [db] connected to MongoDB database "w2_interview_prep"
+2026-12-22T06:06:28.979Z INFO  Interview Prep API listening on http://localhost:4202 (model: gemini-2.5-flash, db: mongodb://127.0.0.1:27017/w2_interview_prep, API key configured)
+2026-12-22T06:06:31.346Z INFO  [http] GET /api/health -> 200 (2 ms)
+2026-12-22T06:06:31.514Z INFO  [http] GET /api/profiles -> 200 (10 ms)
+2026-12-22T06:06:31.683Z INFO  [db] saved InterviewProfile 6b2a1367f20bc4f3ed12a28b role="QA Automation Engineer" level=Intermediate topics=3
+2026-12-22T06:06:31.683Z INFO  [http] POST /api/profiles -> 201 (14 ms)
+2026-12-22T06:06:31.839Z INFO  [http] POST /api/profiles -> 400 (2 ms)
+2026-12-22T06:06:31.997Z INFO  [llm] invoke purpose=generate-questions messages=2
+2026-12-22T06:06:36.842Z INFO  [llm] ok purpose=generate-questions chars=987 in 4845 ms
+2026-12-22T06:06:36.846Z INFO  [db] saved PracticeSet 6b2a136cf20bc4f3ed12a28c profile=6b2a13603b4e2aea4a8312ba level=Intermediate questions=5
+2026-12-22T06:06:36.849Z INFO  [http] POST /api/practice/generate -> 201 (4851 ms)
+2026-12-22T06:06:37.007Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (4 ms)
+2026-12-22T06:06:37.164Z INFO  [llm] invoke purpose=generate-questions messages=2
+2026-12-22T06:06:43.474Z INFO  [llm] ok purpose=generate-questions chars=395 in 6310 ms
+2026-12-22T06:06:43.478Z INFO  [db] saved PracticeSet 6b2a1373f20bc4f3ed12a28d profile=6b2a13603b4e2aea4a8312bb level=Beginner questions=5
+2026-12-22T06:06:43.479Z INFO  [http] POST /api/practice/generate -> 201 (6314 ms)
+2026-12-22T06:06:43.641Z INFO  [llm] invoke purpose=generate-questions messages=2
+2026-12-22T06:06:51.609Z INFO  [llm] ok purpose=generate-questions chars=1107 in 7968 ms
+2026-12-22T06:06:51.613Z INFO  [db] saved PracticeSet 6b2a137bf20bc4f3ed12a28e profile=6b2a13603b4e2aea4a8312bc level=Advanced questions=5
+2026-12-22T06:06:51.616Z INFO  [http] POST /api/practice/generate -> 201 (7975 ms)
+2026-12-22T06:06:51.778Z INFO  [llm] invoke purpose=generate-questions messages=2
+2026-12-22T06:06:57.813Z INFO  [llm] ok purpose=generate-questions chars=241 in 6035 ms
+2026-12-22T06:06:57.816Z INFO  [db] saved PracticeSet 6b2a1381f20bc4f3ed12a28f profile=6b2a13603b4e2aea4a8312bd level=Beginner questions=3
+2026-12-22T06:06:57.818Z INFO  [http] POST /api/practice/generate -> 201 (6041 ms)
+2026-12-22T06:06:57.981Z INFO  [llm] invoke purpose=evaluate-answer:conceptual messages=2
+2026-12-22T06:07:05.347Z INFO  [llm] ok purpose=evaluate-answer:conceptual chars=806 in 7366 ms
+2026-12-22T06:07:05.349Z INFO  [evaluator] rubric=conceptual score=10/10 verdict="Correct"
+2026-12-22T06:07:05.352Z INFO  [db] saved AnswerReview 6b2a1389f20bc4f3ed12a290 profile=6b2a13603b4e2aea4a8312ba rubric=conceptual score=10/10
+2026-12-22T06:07:05.353Z INFO  [http] POST /api/practice/review -> 201 (7375 ms)
+2026-12-22T06:07:05.510Z INFO  [llm] invoke purpose=evaluate-answer:conceptual messages=2
+2026-12-22T06:07:05.745Z WARN  [llm] failed purpose=evaluate-answer:conceptual after 235 ms: RateLimitQuotaExhaustedError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio
+2026-12-22T06:07:05.746Z ERROR [upstream] POST /api/practice/review: model call failed (evaluate-answer:conceptual) | cause: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 54.286299677s. [{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://aistudio.google.com/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"description":"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.","quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"model":"gemini-3.5-flash-lite","location":"global"},"quotaValue":"15"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"54s"}]
+2026-12-22T06:07:05.747Z INFO  [http] POST /api/practice/review -> 502 (239 ms)
+2026-12-22T06:07:26.068Z INFO  [llm] invoke purpose=evaluate-answer:conceptual messages=2
+2026-12-22T06:07:32.334Z INFO  [llm] ok purpose=evaluate-answer:conceptual chars=949 in 6266 ms
+2026-12-22T06:07:32.334Z INFO  [evaluator] rubric=conceptual score=4/10 verdict="Partially correct"
+2026-12-22T06:07:32.336Z INFO  [db] saved AnswerReview 6b2a13a4f20bc4f3ed12a291 profile=6b2a13603b4e2aea4a8312ba rubric=conceptual score=4/10
+2026-12-22T06:07:32.337Z INFO  [http] POST /api/practice/review -> 201 (6273 ms)
+2026-12-22T06:07:32.490Z INFO  [llm] invoke purpose=evaluate-answer:conceptual messages=2
+2026-12-22T06:07:33.887Z INFO  [llm] ok purpose=evaluate-answer:conceptual chars=1014 in 1397 ms
+2026-12-22T06:07:33.887Z INFO  [evaluator] rubric=conceptual score=0/10 verdict="Incorrect"
+2026-12-22T06:07:33.888Z INFO  [db] saved AnswerReview 6b2a13a5f20bc4f3ed12a292 profile=6b2a13603b4e2aea4a8312ba rubric=conceptual score=0/10
+2026-12-22T06:07:33.889Z INFO  [http] POST /api/practice/review -> 201 (1400 ms)
+2026-12-22T06:07:34.046Z INFO  [llm] invoke purpose=evaluate-answer:conceptual messages=2
+2026-12-22T06:07:42.046Z INFO  [llm] ok purpose=evaluate-answer:conceptual chars=730 in 8000 ms
+2026-12-22T06:07:42.046Z INFO  [evaluator] rubric=conceptual score=0/10 verdict="No valid answer"
+2026-12-22T06:07:42.048Z INFO  [db] saved AnswerReview 6b2a13aef20bc4f3ed12a293 profile=6b2a13603b4e2aea4a8312ba rubric=conceptual score=0/10
+2026-12-22T06:07:42.048Z INFO  [http] POST /api/practice/review -> 201 (8004 ms)
+2026-12-22T06:07:42.205Z INFO  [llm] invoke purpose=evaluate-answer:conceptual messages=2
+2026-12-22T06:07:48.367Z INFO  [llm] ok purpose=evaluate-answer:conceptual chars=993 in 6162 ms
+2026-12-22T06:07:48.368Z INFO  [evaluator] rubric=conceptual score=0/10 verdict="No valid answer"
+2026-12-22T06:07:48.369Z INFO  [db] saved AnswerReview 6b2a13b4f20bc4f3ed12a294 profile=6b2a13603b4e2aea4a8312ba rubric=conceptual score=0/10
+2026-12-22T06:07:48.369Z INFO  [http] POST /api/practice/review -> 201 (6166 ms)
+2026-12-22T06:07:48.525Z INFO  [llm] invoke purpose=evaluate-answer:conceptual messages=2
+2026-12-22T06:07:57.921Z INFO  [llm] ok purpose=evaluate-answer:conceptual chars=880 in 9396 ms
+2026-12-22T06:07:57.922Z INFO  [evaluator] rubric=conceptual score=0/10 verdict="No valid answer"
+2026-12-22T06:07:57.925Z INFO  [db] saved AnswerReview 6b2a13bdf20bc4f3ed12a295 profile=6b2a13603b4e2aea4a8312ba rubric=conceptual score=0/10
+2026-12-22T06:07:57.926Z INFO  [http] POST /api/practice/review -> 201 (9402 ms)
+2026-12-22T06:07:58.083Z INFO  [llm] invoke purpose=evaluate-answer:coding messages=2
+2026-12-22T06:07:59.553Z INFO  [llm] ok purpose=evaluate-answer:coding chars=1018 in 1470 ms
+2026-12-22T06:07:59.553Z INFO  [evaluator] rubric=coding score=5/10 verdict="Partially correct"
+2026-12-22T06:07:59.554Z INFO  [db] saved AnswerReview 6b2a13bff20bc4f3ed12a296 profile=6b2a13603b4e2aea4a8312ba rubric=coding score=5/10
+2026-12-22T06:07:59.554Z INFO  [http] POST /api/practice/review -> 201 (1474 ms)
+2026-12-22T06:07:59.711Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (3 ms)
+2026-12-22T06:07:59.712Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (3 ms)
+2026-12-22T06:07:59.714Z INFO  [http] POST /api/practice/generate -> 404 (1 ms)
+2026-12-22T06:07:59.869Z INFO  [http] POST /api/practice/review -> 404 (2 ms)
+2026-12-22T06:08:00.023Z INFO  [http] GET /api/profiles/6b2a00000000000000000000/reviews -> 404 (1 ms)
+2026-12-22T06:08:00.177Z INFO  [http] POST /api/practice/generate -> 400 (1 ms)
+2026-12-22T06:08:00.329Z INFO  [http] POST /api/practice/generate -> 400 (0 ms)
+2026-12-22T06:08:00.483Z INFO  [http] POST /api/practice/generate -> 400 (0 ms)
+2026-12-22T06:08:00.637Z INFO  [http] POST /api/practice/generate -> 400 (0 ms)
+2026-12-22T06:08:00.791Z INFO  [http] POST /api/practice/generate -> 400 (1 ms)
+2026-12-22T06:08:00.944Z INFO  [http] POST /api/practice/review -> 400 (1 ms)
+2026-12-22T06:08:01.097Z INFO  [http] POST /api/practice/review -> 400 (1 ms)
+2026-12-22T06:08:01.250Z INFO  [http] POST /api/practice/generate -> 400 (1 ms)
+2026-12-22T06:08:01.405Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (2 ms)
+2026-12-22T06:08:01.405Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (2 ms)
+2026-12-22T06:08:01.408Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (2 ms)
+2026-12-22T06:08:22.462Z INFO  [http] GET /api/profiles -> 200 (5 ms)
+2026-12-22T06:08:22.682Z INFO  [http] GET /api/profiles -> 200 (2 ms)
+2026-12-22T06:08:22.687Z INFO  [http] GET /api/profiles -> 200 (2 ms)
+2026-12-22T06:08:22.880Z INFO  [http] POST /api/profiles -> 400 (1 ms)
+2026-12-22T06:08:22.985Z INFO  [db] saved InterviewProfile 6b2a13d6f20bc4f3ed12a297 role="Mobile Developer" level=Beginner topics=3
+2026-12-22T06:08:22.986Z INFO  [http] POST /api/profiles -> 201 (3 ms)
+2026-12-22T06:08:23.000Z INFO  [http] GET /api/profiles -> 200 (2 ms)
+2026-12-22T06:08:23.078Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (3 ms)
+2026-12-22T06:08:23.078Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (2 ms)
+2026-12-22T06:08:23.085Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (2 ms)
+2026-12-22T06:08:23.086Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (2 ms)
+2026-12-22T06:08:23.136Z INFO  [llm] invoke purpose=generate-questions messages=2
+2026-12-22T06:08:42.970Z INFO  [llm] ok purpose=generate-questions chars=940 in 19834 ms
+2026-12-22T06:08:42.976Z INFO  [db] saved PracticeSet 6b2a13eaf20bc4f3ed12a298 profile=6b2a13603b4e2aea4a8312ba level=Intermediate questions=5
+2026-12-22T06:08:42.977Z INFO  [http] POST /api/practice/generate -> 201 (19843 ms)
+2026-12-22T06:08:43.171Z INFO  [llm] invoke purpose=evaluate-answer:conceptual messages=2
+2026-12-22T06:08:48.768Z INFO  [llm] ok purpose=evaluate-answer:conceptual chars=634 in 5597 ms
+2026-12-22T06:08:48.769Z INFO  [evaluator] rubric=conceptual score=10/10 verdict="Correct"
+2026-12-22T06:08:48.772Z INFO  [db] saved AnswerReview 6b2a13f0f20bc4f3ed12a299 profile=6b2a13603b4e2aea4a8312ba rubric=conceptual score=10/10
+2026-12-22T06:08:48.773Z INFO  [http] POST /api/practice/review -> 201 (5604 ms)
+2026-12-22T06:08:49.004Z INFO  [http] GET /api/profiles -> 200 (2 ms)
+2026-12-22T06:08:49.005Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (4 ms)
+2026-12-22T06:08:49.006Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (4 ms)
+2026-12-22T06:08:49.010Z INFO  [http] GET /api/profiles -> 200 (3 ms)
+2026-12-22T06:08:49.014Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (3 ms)
+2026-12-22T06:08:49.015Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (3 ms)
+2026-12-22T06:08:49.117Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (2 ms)
+2026-12-22T06:08:49.118Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (2 ms)
+2026-12-22T06:08:49.148Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (14 ms)
+2026-12-22T06:08:49.150Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (17 ms)
+2026-12-22T06:08:49.351Z INFO  [http] GET /api/profiles -> 200 (1 ms)
+2026-12-22T06:08:49.353Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (4 ms)
+2026-12-22T06:08:49.354Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (4 ms)
+2026-12-22T06:08:49.356Z INFO  [http] GET /api/profiles -> 200 (2 ms)
+2026-12-22T06:08:49.360Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (2 ms)
+2026-12-22T06:08:49.361Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (2 ms)
+2026-12-22T06:08:49.449Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (2 ms)
+2026-12-22T06:08:49.449Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (2 ms)
+2026-12-22T06:08:49.454Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (2 ms)
+2026-12-22T06:08:49.455Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (3 ms)
+2026-12-22T06:08:49.502Z INFO  [http] POST /api/practice/generate -> 400 (1 ms)
+2026-12-22T06:08:49.566Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bb/practice-sets -> 200 (3 ms)
+2026-12-22T06:08:49.566Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bb/reviews -> 200 (2 ms)
+2026-12-22T06:08:49.650Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bc/practice-sets -> 200 (4 ms)
+2026-12-22T06:08:49.650Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bc/reviews -> 200 (3 ms)
+2026-12-22T06:09:11.843Z INFO  [http] GET /api/profiles -> 200 (3 ms)
+2026-12-22T06:09:11.981Z INFO  [http] GET /api/profiles -> 200 (2 ms)
+2026-12-22T06:09:12.003Z INFO  [http] GET /api/profiles -> 200 (18 ms)
+2026-12-22T06:09:12.150Z INFO  [http] POST /api/profiles -> 400 (1 ms)
+2026-12-22T06:09:12.267Z INFO  [db] saved InterviewProfile 6b2a1408f20bc4f3ed12a29a role="Mobile Developer" level=Beginner topics=3
+2026-12-22T06:09:12.267Z INFO  [http] POST /api/profiles -> 201 (3 ms)
+2026-12-22T06:09:12.280Z INFO  [http] GET /api/profiles -> 200 (2 ms)
+2026-12-22T06:09:12.362Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (2 ms)
+2026-12-22T06:09:12.363Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (4 ms)
+2026-12-22T06:09:12.370Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (1 ms)
+2026-12-22T06:09:12.371Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (3 ms)
+2026-12-22T06:09:12.415Z INFO  [llm] invoke purpose=generate-questions messages=2
+2026-12-22T06:09:14.096Z INFO  [llm] ok purpose=generate-questions chars=1001 in 1681 ms
+2026-12-22T06:09:14.101Z INFO  [db] saved PracticeSet 6b2a140af20bc4f3ed12a29b profile=6b2a13603b4e2aea4a8312ba level=Intermediate questions=5
+2026-12-22T06:09:14.102Z INFO  [http] POST /api/practice/generate -> 201 (1688 ms)
+2026-12-22T06:09:14.267Z INFO  [llm] invoke purpose=evaluate-answer:conceptual messages=2
+2026-12-22T06:09:14.393Z WARN  [llm] failed purpose=evaluate-answer:conceptual after 126 ms: RateLimitQuotaExhaustedError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio
+2026-12-22T06:09:14.393Z ERROR [upstream] POST /api/practice/review: model call failed (evaluate-answer:conceptual) | cause: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 45.610311521s. [{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://aistudio.google.com/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"description":"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.","quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-3.5-flash-lite"},"quotaValue":"15"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"45s"}]
+2026-12-22T06:09:14.393Z INFO  [http] POST /api/practice/review -> 502 (128 ms)
+2026-12-22T06:09:47.876Z WARN  [db] MongoDB disconnected
+--- 2026-12-22T06:10:08Z server process was stopped by an external SIGTERM (log line above: MongoDB disconnected during shutdown); restarted with the same .env, appending to this log ---
+2026-12-22T06:10:08.952Z INFO  [db] connected to MongoDB database "w2_interview_prep"
+2026-12-22T06:10:08.958Z INFO  Interview Prep API listening on http://localhost:4202 (model: gemini-2.5-flash, db: mongodb://127.0.0.1:27017/w2_interview_prep, API key configured)
+2026-12-22T06:10:24.793Z INFO  [http] GET /api/profiles -> 200 (9 ms)
+2026-12-22T06:10:24.895Z INFO  [http] GET /api/profiles -> 200 (3 ms)
+2026-12-22T06:10:24.899Z INFO  [http] GET /api/profiles -> 200 (2 ms)
+2026-12-22T06:10:25.072Z INFO  [http] POST /api/profiles -> 400 (9 ms)
+2026-12-22T06:10:25.179Z INFO  [db] saved InterviewProfile 6b2a145198cd4714e493c454 role="Mobile Developer" level=Beginner topics=3
+2026-12-22T06:10:25.180Z INFO  [http] POST /api/profiles -> 201 (6 ms)
+2026-12-22T06:10:25.192Z INFO  [http] GET /api/profiles -> 200 (2 ms)
+2026-12-22T06:10:25.278Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (9 ms)
+2026-12-22T06:10:25.281Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (10 ms)
+2026-12-22T06:10:25.288Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (3 ms)
+2026-12-22T06:10:25.289Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (6 ms)
+2026-12-22T06:10:25.313Z INFO  [llm] invoke purpose=generate-questions messages=2
+2026-12-22T06:10:31.626Z INFO  [llm] ok purpose=generate-questions chars=1006 in 6313 ms
+2026-12-22T06:10:31.630Z INFO  [db] saved PracticeSet 6b2a145798cd4714e493c455 profile=6b2a13603b4e2aea4a8312ba level=Intermediate questions=5
+2026-12-22T06:10:31.630Z INFO  [http] POST /api/practice/generate -> 201 (6320 ms)
+2026-12-22T06:10:31.778Z INFO  [llm] invoke purpose=evaluate-answer:conceptual messages=2
+2026-12-22T06:10:46.297Z INFO  [llm] ok purpose=evaluate-answer:conceptual chars=667 in 14519 ms
+2026-12-22T06:10:46.297Z INFO  [evaluator] rubric=conceptual score=10/10 verdict="Correct"
+2026-12-22T06:10:46.300Z INFO  [db] saved AnswerReview 6b2a146698cd4714e493c456 profile=6b2a13603b4e2aea4a8312ba rubric=conceptual score=10/10
+2026-12-22T06:10:46.300Z INFO  [http] POST /api/practice/review -> 201 (14525 ms)
+2026-12-22T06:10:46.511Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (4 ms)
+2026-12-22T06:10:46.512Z INFO  [http] GET /api/profiles -> 200 (3 ms)
+2026-12-22T06:10:46.514Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (6 ms)
+2026-12-22T06:10:46.524Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (9 ms)
+2026-12-22T06:10:46.530Z INFO  [http] GET /api/profiles -> 200 (9 ms)
+2026-12-22T06:10:46.532Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (6 ms)
+2026-12-22T06:10:46.623Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (5 ms)
+2026-12-22T06:10:46.624Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (5 ms)
+2026-12-22T06:10:46.631Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (4 ms)
+2026-12-22T06:10:46.632Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (4 ms)
+2026-12-22T06:10:46.894Z INFO  [http] GET /api/profiles -> 200 (3 ms)
+2026-12-22T06:10:46.896Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (7 ms)
+2026-12-22T06:10:46.901Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (9 ms)
+2026-12-22T06:10:46.908Z INFO  [http] GET /api/profiles -> 200 (7 ms)
+2026-12-22T06:10:46.911Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (9 ms)
+2026-12-22T06:10:46.917Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (5 ms)
+2026-12-22T06:10:46.981Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (4 ms)
+2026-12-22T06:10:46.981Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (4 ms)
+2026-12-22T06:10:46.990Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/reviews -> 200 (5 ms)
+2026-12-22T06:10:46.991Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312ba/practice-sets -> 200 (5 ms)
+2026-12-22T06:10:47.026Z INFO  [http] POST /api/practice/generate -> 400 (1 ms)
+2026-12-22T06:10:47.096Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bb/practice-sets -> 200 (3 ms)
+2026-12-22T06:10:47.097Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bb/reviews -> 200 (3 ms)
+2026-12-22T06:10:47.123Z INFO  [http] GET /api/profiles -> 200 (5 ms)
+2026-12-22T06:10:47.127Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bb/reviews -> 200 (10 ms)
+2026-12-22T06:10:47.128Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bb/practice-sets -> 200 (11 ms)
+2026-12-22T06:10:47.134Z INFO  [http] GET /api/profiles -> 200 (4 ms)
+2026-12-22T06:10:47.141Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bb/practice-sets -> 200 (3 ms)
+2026-12-22T06:10:47.142Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bb/reviews -> 200 (3 ms)
+2026-12-22T06:10:47.266Z INFO  [http] GET /api/profiles -> 200 (1 ms)
+2026-12-22T06:10:47.268Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bc/practice-sets -> 200 (4 ms)
+2026-12-22T06:10:47.269Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bc/reviews -> 200 (5 ms)
+2026-12-22T06:10:47.278Z INFO  [http] GET /api/profiles -> 200 (7 ms)
+2026-12-22T06:10:47.283Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bc/practice-sets -> 200 (6 ms)
+2026-12-22T06:10:47.285Z INFO  [http] GET /api/profiles/6b2a13603b4e2aea4a8312bc/reviews -> 200 (6 ms)
+2026-12-22T06:11:33.386Z WARN  [server] received SIGTERM, shutting down
+2026-12-22T06:11:33.391Z WARN  [db] MongoDB disconnected

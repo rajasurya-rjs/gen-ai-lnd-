@@ -1,0 +1,15 @@
+
+> w2-02-interview-prep-server@1.0.0 seed
+> node scripts/seed.js --reset
+
+2026-12-22T06:06:24.230Z INFO  [db] connected to MongoDB database "w2_interview_prep"
+2026-12-22T06:06:24.240Z INFO  [seed] reset: removed 4 profiles, 1 practice sets, 1 reviews
+2026-12-22T06:06:24.250Z INFO  [seed] inserted Frontend Developer / Intermediate / JavaScript, React, Browser APIs
+2026-12-22T06:06:24.253Z INFO  [seed] inserted Frontend Developer / Beginner / JavaScript, React, Browser APIs
+2026-12-22T06:06:24.254Z INFO  [seed] inserted Frontend Developer / Advanced / JavaScript, React, Browser APIs
+2026-12-22T06:06:24.255Z INFO  [seed] inserted Backend Developer / Beginner / Node.js, Express, MongoDB
+2026-12-22T06:06:24.259Z INFO  [seed] 6b2a13603b4e2aea4a8312ba  Frontend Developer (Intermediate)  topics=[JavaScript, React, Browser APIs]
+2026-12-22T06:06:24.259Z INFO  [seed] 6b2a13603b4e2aea4a8312bb  Frontend Developer (Beginner)  topics=[JavaScript, React, Browser APIs]
+2026-12-22T06:06:24.259Z INFO  [seed] 6b2a13603b4e2aea4a8312bc  Frontend Developer (Advanced)  topics=[JavaScript, React, Browser APIs]
+2026-12-22T06:06:24.259Z INFO  [seed] 6b2a13603b4e2aea4a8312bd  Backend Developer (Beginner)  topics=[Node.js, Express, MongoDB]
+2026-12-22T06:06:24.260Z WARN  [db] MongoDB disconnected

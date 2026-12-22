@@ -1,0 +1,39 @@
+db: w2_interview_prep  practicesets: 4
+------------------------------------------------------------
+_id: 6b2a136cf20bc4f3ed12a28c  createdAt: 2026-12-22T06:06:36.844Z
+profileId: 6b2a13603b4e2aea4a8312ba  (Frontend Developer, Intermediate, topics: JavaScript, React, Browser APIs)
+questionCount: 5
+questionsText:
+1. Can you explain how you would manage state in a React component when you need to synchronize data with the browser's localStorage, and what common edge cases you should watch out for during re-renders?
+2. In a React application, how would you use the Intersection Observer API to implement infinite scrolling for a long list of items, and what performance benefits does this have over traditional scroll event listeners?
+3. Imagine you are building a custom dropdown component in React that needs to close whenever a user clicks outside of it. How would you set up and clean up the document-level event listeners to achieve this safely?
+4. When dealing with frequent events like window resizing or search input typing in JavaScript, how do debounce and throttle differ, and in which React scenarios would you apply each one?
+5. How does React's batching of state updates work under the hood, and how might asynchronous operations or native browser event handlers affect this behavior?
+------------------------------------------------------------
+_id: 6b2a1373f20bc4f3ed12a28d  createdAt: 2026-12-22T06:06:43.476Z
+profileId: 6b2a13603b4e2aea4a8312bb  (Frontend Developer, Beginner, topics: JavaScript, React, Browser APIs)
+questionCount: 5
+questionsText:
+1. What is the difference between let, const, and var when declaring variables in JavaScript?
+2. How do you pass data from a parent component to a child component in React?
+3. What is the purpose of the useState hook in React and how do you use it?
+4. What is the difference between localStorage and sessionStorage in browser APIs?
+5. How do you handle a button click event in a React component?
+------------------------------------------------------------
+_id: 6b2a137bf20bc4f3ed12a28e  createdAt: 2026-12-22T06:06:51.611Z
+profileId: 6b2a13603b4e2aea4a8312bc  (Frontend Developer, Advanced, topics: JavaScript, React, Browser APIs)
+questionCount: 5
+questionsText:
+1. How does React's concurrent rendering mechanism handle interruptible rendering under the hood, and what specific challenges does this introduce for custom hooks that mutate external mutable refs during the render phase?
+2. Walk through the memory lifecycle and garbage collection implications of retaining large DOM node references inside a closure registered via the Intersection Observer API in a single-page application.
+3. What are the specific architectural trade-offs when implementing a micro-frontend structure where multiple independently deployed React applications share a global state store versus using module federation with isolated contexts?
+4. How would you diagnose and resolve a severe performance bottleneck caused by layout thrashing in a complex virtualized list component during rapid programmatic scrolling using native browser APIs?
+5. Explain how JavaScript's microtask and macrotask queues interact with React's internal scheduler when dispatching high-frequency state updates from a Web Worker via postMessage, and how you would prevent UI locking under heavy data processing.
+------------------------------------------------------------
+_id: 6b2a1381f20bc4f3ed12a28f  createdAt: 2026-12-22T06:06:57.814Z
+profileId: 6b2a13603b4e2aea4a8312bd  (Backend Developer, Beginner, topics: Node.js, Express, MongoDB)
+questionCount: 3
+questionsText:
+1. What is the difference between a GET request and a POST request in an Express application?
+2. How do you connect a Node.js application using Mongoose to a MongoDB database?
+3. What is middleware in Express and what is its primary purpose?
