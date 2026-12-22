@@ -50,3 +50,26 @@ test("with no retrieved URLs every domain citation is removed", () => {
   assert.equal(text, "- Node.js is common\n- Git");
   assert.deepEqual(removed, ["naukri.com", "indeed.com", "naukri.com"]);
 });
+
+test("retrieved URLs containing parentheses and commas are kept whole (live Berlin run defect)", () => {
+  const heyjobs = "https://heyjobs.co/en-de/jobs-in-Berlin-as-%22Senior+Software-Entwickler*in+(Backend,+Java)+(m/w/d)%22?rt=dc";
+  const text = `6. Sources\n- HeyJobs - ${heyjobs}\n- Link: [HeyJobs](${heyjobs})\n- Fake - https://heyjobs.co/en-de/invented`;
+  const out = removeUnverifiedLinks(text, [heyjobs]);
+  assert.equal(out.text, `6. Sources\n- HeyJobs - ${heyjobs}\n- Link: [HeyJobs](${heyjobs})\n- Fake - [unverified link removed]`);
+  assert.deepEqual(out.removed, ["https://heyjobs.co/en-de/invented"]);
+  assert.equal(out.citedCount, 1);
+});
+
+test("a fabricated URL that only starts with a retrieved URL is still removed", () => {
+  const out = removeUnverifiedLinks("See https://jobs.example.in/a/fake-extension.", ["https://jobs.example.in/a"]);
+  assert.equal(out.text, "See [unverified link removed].");
+  assert.equal(out.citedCount, 0);
+});
+
+test("missingCitedSources returns a retrieved URL for each cited domain whose page is not listed", async () => {
+  const { missingCitedSources } = await import("../src/agent/searchEvidence.js");
+  const text = "- Git (fresherhub.app, glassdoor.co.in).\n- Runtime (Node.js)\n6. Sources\n- FresherHub - https://fresherhub.app/roles/b";
+  const retrieved = ["https://fresherhub.app/roles/b", "https://www.glassdoor.co.in/Job/x", "https://www.glassdoor.co.in/Job/y"];
+  assert.deepEqual(missingCitedSources(text, retrieved), ["https://www.glassdoor.co.in/Job/x"]);
+  assert.deepEqual(missingCitedSources(`${text}\n- https://www.glassdoor.co.in/Job/y`, retrieved), []);
+});

@@ -6,7 +6,7 @@ const SECRET_PATTERNS = [
   /AIza[0-9A-Za-z_-]{20,}/g, // Google API keys
   /AQ\.[0-9A-Za-z_.-]{20,}/g, // Google AI Studio keys (newer format)
   /tvly-[0-9A-Za-z_-]{10,}/g, // Tavily keys
-  /sk-[0-9A-Za-z_-]{20,}/g,
+  /(?<![0-9A-Za-z_-])sk-[0-9A-Za-z_-]{20,}/g, // OpenAI-style keys; not inside words such as "ask-for-..." in URLs
 ];
 
 export function redact(value) {

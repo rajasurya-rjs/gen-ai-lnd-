@@ -1,6 +1,8 @@
 import { dataBlock } from "../core/validation.js";
 
 export const DEFAULT_WEEKS = 4;
+/** Minimum number of DISTINCT tavily_search queries per analysis (checked in code by careerService). */
+export const MIN_SEARCHES = 2;
 
 /** Agent instructions: research first, compare with the profile, cite only retrieved URLs. */
 export function buildCareerSystemPrompt(today = new Date()) {
@@ -8,7 +10,7 @@ export function buildCareerSystemPrompt(today = new Date()) {
   return `You are a career research assistant for students preparing for software roles. Today's date is ${date}.
 
 ## Research process (use the tavily_search tool)
-1. Before making ANY claim about the current job market, search. Run at least 2 (at most 4) focused searches, for example:
+1. Before making ANY claim about the current job market, search. Run at least ${MIN_SEARCHES} (at most 4) DIFFERENT focused searches (the server checks this and asks again if you run fewer), for example:
    "<role> <experience level> job requirements <location> ${date.slice(0, 4)}", "<role> skills employers want <location>", "<role> job description fresher skills".
    Always include the student's location in at least one query so the findings are location-relevant.
 2. Prefer recent, credible pages (job boards, company career pages, reputable industry reports). Ignore pages that are clearly outdated or off-topic.
@@ -53,5 +55,19 @@ export function buildCareerUserMessage({ targetRole, currentSkills, experienceLe
     `Roadmap length: ${weeks} week${weeks === 1 ? "" : "s"}${weeksAvailable ? " (the student's available time)" : ""}.`,
     "",
     dataBlock("student_profile", profile),
+  ].join("\n");
+}
+
+/**
+ * Follow-up turn sent when the agent ran fewer than MIN_SEARCHES distinct
+ * searches. It contains only the agent's own earlier queries, no user text.
+ */
+export function buildMoreResearchMessage(queries = []) {
+  const done = queries.length ? queries.map((q) => JSON.stringify(q)).join(", ") : "none";
+  return [
+    `Research check failed: you ran ${queries.length} distinct tavily_search quer${queries.length === 1 ? "y" : "ies"} (${done}); at least ${MIN_SEARCHES} distinct searches are required.`,
+    "Run at least one more tavily_search now with a DIFFERENT query for the same role and location (for example the skills employers ask for, or typical job descriptions for this experience level).",
+    "Then write the complete analysis again in the required six-section format, using the results of ALL searches. Identify skills repeated across results, and cite only URLs returned by tavily_search.",
+    "If a search fails, say so as the rules require; do not invent sources.",
   ].join("\n");
 }
