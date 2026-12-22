@@ -10,11 +10,12 @@ import { extractFinalText, listToolCalls, listToolResults } from "./finalText.js
  *   (a system prompt cannot enforce them).
  * - Any failure or an empty final answer becomes an UpstreamError (HTTP 502).
  */
-export async function runAgent({ agent, prompt, logger, timeoutMs, recursionLimit = 16, configurable }) {
+export async function runAgent({ agent, prompt, messages: history, logger, timeoutMs, recursionLimit = 16, configurable }) {
   let result;
   try {
     result = await agent.invoke(
-      { messages: [{ role: "user", content: prompt }] },
+      // `history` continues an earlier run (its messages plus a follow-up); otherwise a fresh user turn.
+      { messages: history ?? [{ role: "user", content: prompt }] },
       {
         callbacks: [createToolLogger(logger)],
         recursionLimit,
