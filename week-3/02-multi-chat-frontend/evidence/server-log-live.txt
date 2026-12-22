@@ -1,0 +1,82 @@
+
+===== [evidence] START Assignment 01 backend (MEMORY_MODE=map, port 4301) =====
+2026-12-22T06:20:10.820Z INFO  Memory-enabled tutor listening on http://localhost:4301 (MEMORY_MODE=map, model: gemini-2.5-flash, API key configured)
+2026-12-22T06:20:10.821Z WARN  SIMULATE_LLM_FAILURE_MARKER is set: prompts containing the marker fail with a simulated provider error
+2026-12-22T06:20:10.821Z WARN  LOG_MODEL_INPUT_PREVIEW=true: message previews are logged (synthetic classroom data only)
+
+===== [evidence] UI step 1: New chat A: two messages =====
+2026-12-22T06:20:11.466Z INFO  [llm] input mode=map conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe messages=2 history=0 roles=system,user
+2026-12-22T06:20:11.466Z INFO  [llm]   #0 system    (tutor system prompt, 976 chars)
+2026-12-22T06:20:11.466Z INFO  [llm]   #1 user      "My preferred language is JavaScript. Please use it for examples in thi... (77 chars)"
+2026-12-22T06:20:12.404Z INFO  [llm] output conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe chars=160 ms=938
+2026-12-22T06:20:12.404Z INFO  [memory] stored turn mode=map conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe history=0->2 (store: conversations=1 messages=2)
+2026-12-22T06:20:12.407Z INFO  [http] POST /api/tutor/chat -> 200 (949 ms)
+2026-12-22T06:20:12.723Z INFO  [llm] input mode=map conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe messages=4 history=2 roles=system,user,assistant,user
+2026-12-22T06:20:12.723Z INFO  [llm]   #0 system    (tutor system prompt, 976 chars)
+2026-12-22T06:20:12.724Z INFO  [llm]   #1 user      "My preferred language is JavaScript. Please use it for examples in thi... (77 chars)"
+2026-12-22T06:20:12.724Z INFO  [llm]   #2 assistant "Got it! I've noted that your preferred language is JavaScript. I'll us... (158 chars)"
+2026-12-22T06:20:12.724Z INFO  [llm]   #3 user      "Which programming language did I say I prefer? Answer in one sentence."
+2026-12-22T06:20:15.971Z INFO  [llm] output conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe chars=31 ms=3247
+2026-12-22T06:20:15.972Z INFO  [memory] stored turn mode=map conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe history=2->4 (store: conversations=1 messages=4)
+2026-12-22T06:20:15.972Z INFO  [http] POST /api/tutor/chat -> 200 (3250 ms)
+
+===== [evidence] UI step 2: New chat B =====
+
+===== [evidence] UI step 3: Chat B asks about A's information =====
+2026-12-22T06:20:16.404Z INFO  [llm] input mode=map conversation=8427c488-3a5a-4dc0-802c-5649923f8f4a messages=2 history=0 roles=system,user
+2026-12-22T06:20:16.404Z INFO  [llm]   #0 system    (tutor system prompt, 976 chars)
+2026-12-22T06:20:16.404Z INFO  [llm]   #1 user      "Which programming language did I say I prefer? Answer in one sentence."
+2026-12-22T06:20:25.045Z INFO  [llm] output conversation=8427c488-3a5a-4dc0-802c-5649923f8f4a chars=80 ms=8641
+2026-12-22T06:20:25.045Z INFO  [memory] stored turn mode=map conversation=8427c488-3a5a-4dc0-802c-5649923f8f4a history=0->2 (store: conversations=2 messages=6)
+2026-12-22T06:20:25.046Z INFO  [http] POST /api/tutor/chat -> 200 (8643 ms)
+
+===== [evidence] UI step 4: Switch back to A and follow up =====
+2026-12-22T06:20:25.489Z INFO  [llm] input mode=map conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe messages=6 history=4 roles=system,user,assistant,user,assistant,user
+2026-12-22T06:20:25.489Z INFO  [llm]   #0 system    (tutor system prompt, 976 chars)
+2026-12-22T06:20:25.489Z INFO  [llm]   #1 user      "My preferred language is JavaScript. Please use it for examples in thi... (77 chars)"
+2026-12-22T06:20:25.489Z INFO  [llm]   #2 assistant "Got it! I've noted that your preferred language is JavaScript. I'll us... (158 chars)"
+2026-12-22T06:20:25.489Z INFO  [llm]   #3 user      "Which programming language did I say I prefer? Answer in one sentence."
+2026-12-22T06:20:25.489Z INFO  [llm]   #4 assistant "You said you prefer JavaScript."
+2026-12-22T06:20:25.489Z INFO  [llm]   #5 user      "Show a one-line hello world in that language."
+2026-12-22T06:20:29.346Z INFO  [llm] output conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe chars=98 ms=3857
+2026-12-22T06:20:29.346Z INFO  [memory] stored turn mode=map conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe history=4->6 (store: conversations=2 messages=8)
+2026-12-22T06:20:29.347Z INFO  [http] POST /api/tutor/chat -> 200 (3858 ms)
+
+===== [evidence] UI step 5: Attempt to switch while A is loading =====
+2026-12-22T06:20:29.739Z INFO  [llm] input mode=map conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe messages=8 history=6 roles=system,user,assistant,user,assistant,user,assistant,user
+2026-12-22T06:20:29.739Z INFO  [llm]   #0 system    (tutor system prompt, 976 chars)
+2026-12-22T06:20:29.739Z INFO  [llm]   #1 user      "My preferred language is JavaScript. Please use it for examples in thi... (77 chars)"
+2026-12-22T06:20:29.739Z INFO  [llm]   #2 assistant "Got it! I've noted that your preferred language is JavaScript. I'll us... (158 chars)"
+2026-12-22T06:20:29.739Z INFO  [llm]   #3 user      "Which programming language did I say I prefer? Answer in one sentence."
+2026-12-22T06:20:29.739Z INFO  [llm]   #4 assistant "You said you prefer JavaScript."
+2026-12-22T06:20:29.739Z INFO  [llm]   #5 user      "Show a one-line hello world in that language."
+2026-12-22T06:20:29.739Z INFO  [llm]   #6 assistant "Here is a one-line "Hello, World!" in JavaScript: ```javascript consol... (97 chars)"
+2026-12-22T06:20:29.739Z INFO  [llm]   #7 user      "Explain closures in two sentences."
+2026-12-22T06:20:30.850Z INFO  [llm] output conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe chars=371 ms=1111
+2026-12-22T06:20:30.850Z INFO  [memory] stored turn mode=map conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe history=6->8 (store: conversations=2 messages=10)
+2026-12-22T06:20:30.851Z INFO  [http] POST /api/tutor/chat -> 200 (1113 ms)
+
+===== [evidence] UI step 6: Backend returns 502 (simulated provider failure inside the real backend) =====
+2026-12-22T06:20:30.972Z INFO  [llm] input mode=map conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe messages=10 history=8 roles=system,user,assistant,user,assistant,user,assistant,user,assistant,user
+2026-12-22T06:20:30.972Z INFO  [llm]   #0 system    (tutor system prompt, 976 chars)
+2026-12-22T06:20:30.972Z INFO  [llm]   #1 user      "My preferred language is JavaScript. Please use it for examples in thi... (77 chars)"
+2026-12-22T06:20:30.972Z INFO  [llm]   #2 assistant "Got it! I've noted that your preferred language is JavaScript. I'll us... (158 chars)"
+2026-12-22T06:20:30.972Z INFO  [llm]   #3 user      "Which programming language did I say I prefer? Answer in one sentence."
+2026-12-22T06:20:30.972Z INFO  [llm]   #4 assistant "You said you prefer JavaScript."
+2026-12-22T06:20:30.972Z INFO  [llm]   #5 user      "Show a one-line hello world in that language."
+2026-12-22T06:20:30.972Z INFO  [llm]   #6 assistant "Here is a one-line "Hello, World!" in JavaScript: ```javascript consol... (97 chars)"
+2026-12-22T06:20:30.972Z INFO  [llm]   #7 user      "Explain closures in two sentences."
+2026-12-22T06:20:30.972Z INFO  [llm]   #8 assistant "A closure is a function that remembers and has access to the variables... (366 chars)"
+2026-12-22T06:20:30.972Z INFO  [llm]   #9 user      "Explain hoisting. __simulate_provider_failure__"
+2026-12-22T06:20:30.972Z WARN  [llm] SIMULATED provider failure (marker found in current prompt); Gemini not called
+2026-12-22T06:20:30.972Z WARN  [memory] turn NOT stored (provider failure) conversation=1fdc1bc7-938d-4ea5-85e5-19148e96fffe history=8 unchanged
+2026-12-22T06:20:30.973Z ERROR [upstream] POST /api/tutor/chat: LangChain llm.invoke failed | cause: Simulated provider failure (SIMULATE_LLM_FAILURE_MARKER)
+2026-12-22T06:20:30.973Z INFO  [http] POST /api/tutor/chat -> 502 (1 ms)
+
+===== [evidence] UI step 7: 502 injected by Playwright route interception in chat B =====
+
+===== [evidence] UI step 8: Bonus: clear server memory for B, local delete of a third chat =====
+2026-12-22T06:20:31.788Z INFO  [memory] cleared mode=map conversation=8427c488-3a5a-4dc0-802c-5649923f8f4a removedMessages=2 (store: conversations=1 messages=8)
+2026-12-22T06:20:31.789Z INFO  [http] DELETE /api/tutor/conversations/8427c488-3a5a-4dc0-802c-5649923f8f4a -> 204 (1 ms)
+
+===== [evidence] UI step 9: Refresh the page =====

@@ -1,0 +1,560 @@
+{
+  "app": "w3-02-multi-chat-frontend",
+  "label": "live (Playwright + real backend + real Gemini)",
+  "generatedAt": "2026-12-22T06:20:32.433Z",
+  "ids": {
+    "chatA": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+    "chatB": "8427c488-3a5a-4dc0-802c-5649923f8f4a"
+  },
+  "summary": {
+    "steps": 9,
+    "passed": 9,
+    "apiRequests": 8
+  },
+  "steps": [
+    {
+      "n": 1,
+      "name": "New chat A: two messages",
+      "acceptance": "New chat A, send two messages: same UUID in both network requests",
+      "checks": [
+        {
+          "name": "first chat ID created by the lazy initializer is a UUID",
+          "pass": true
+        },
+        {
+          "name": "request 1 conversationId = chat A",
+          "pass": true
+        },
+        {
+          "name": "request 2 conversationId = chat A (same UUID)",
+          "pass": true
+        },
+        {
+          "name": "both requests 200",
+          "pass": true
+        },
+        {
+          "name": "follow-up reply recalls JavaScript",
+          "pass": true
+        },
+        {
+          "name": "backend saw A's history on the follow-up (4 messages)",
+          "pass": true
+        }
+      ],
+      "screenshot": "evidence/screenshots/01-chat-a-two-messages-same-uuid.png",
+      "extraScreenshot": null,
+      "notes": "Reply to the follow-up: Tutor You said you prefer JavaScript.",
+      "modelInput": {
+        "messages": 4,
+        "history": 2,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "requests": [
+        {
+          "seq": 1,
+          "at": "2026-12-22T06:20:11.458Z",
+          "method": "POST",
+          "url": "/api/tutor/chat",
+          "requestBody": {
+            "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+            "prompt": "My preferred language is JavaScript. Please use it for examples in this chat."
+          },
+          "status": 200,
+          "responseBody": {
+            "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+            "response": "Got it! I've noted that your preferred language is JavaScript. I'll use it for all our examples moving forward. \n\nWhat would you like to learn or work on today?"
+          },
+          "intercepted": false
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-22T06:20:12.724Z",
+          "method": "POST",
+          "url": "/api/tutor/chat",
+          "requestBody": {
+            "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+            "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+          },
+          "status": 200,
+          "responseBody": {
+            "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+            "response": "You said you prefer JavaScript."
+          },
+          "intercepted": false
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "New chat B",
+      "acceptance": "New chat B: new ID and blank transcript",
+      "checks": [
+        {
+          "name": "B has a new UUID different from A",
+          "pass": true
+        },
+        {
+          "name": "B's transcript is blank",
+          "pass": true
+        },
+        {
+          "name": "sidebar lists 2 chats",
+          "pass": true
+        },
+        {
+          "name": "creating a chat sent no request",
+          "pass": true
+        }
+      ],
+      "screenshot": "evidence/screenshots/02-new-chat-b-blank.png",
+      "extraScreenshot": null,
+      "notes": null,
+      "modelInput": null,
+      "requests": []
+    },
+    {
+      "n": 3,
+      "name": "Chat B asks about A's information",
+      "acceptance": "Ask a question in B that refers only to A: no A history is supplied",
+      "checks": [
+        {
+          "name": "request conversationId = chat B",
+          "pass": true
+        },
+        {
+          "name": "backend model input for B = system,user only (no A history)",
+          "pass": true
+        },
+        {
+          "name": "reply does not claim JavaScript",
+          "pass": true
+        }
+      ],
+      "screenshot": "evidence/screenshots/03-chat-b-no-history-from-a.png",
+      "extraScreenshot": null,
+      "notes": "Reply in B: Tutor You have not mentioned a preferred programming language yet in our conversation.",
+      "modelInput": {
+        "messages": 2,
+        "history": 0,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "requests": [
+        {
+          "seq": 3,
+          "at": "2026-12-22T06:20:16.403Z",
+          "method": "POST",
+          "url": "/api/tutor/chat",
+          "requestBody": {
+            "conversationId": "8427c488-3a5a-4dc0-802c-5649923f8f4a",
+            "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+          },
+          "status": 200,
+          "responseBody": {
+            "conversationId": "8427c488-3a5a-4dc0-802c-5649923f8f4a",
+            "response": "You have not mentioned a preferred programming language yet in our conversation."
+          },
+          "intercepted": false
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Switch back to A and follow up",
+      "acceptance": "Switch back to A: A transcript restored; follow-ups use A ID",
+      "checks": [
+        {
+          "name": "active ID is A again",
+          "pass": true
+        },
+        {
+          "name": "A's two user messages restored",
+          "pass": true
+        },
+        {
+          "name": "follow-up request conversationId = chat A",
+          "pass": true
+        },
+        {
+          "name": "backend model input for A has 6 messages (4 history + system + current)",
+          "pass": true
+        },
+        {
+          "name": "follow-up answer uses JavaScript (console.log)",
+          "pass": true
+        }
+      ],
+      "screenshot": "evidence/screenshots/04-switch-back-a-restored.png",
+      "extraScreenshot": "evidence/screenshots/05-chat-a-follow-up.png",
+      "notes": "Follow-up reply in A: Tutor Here is a one-line \"Hello, World!\" in JavaScript: console.log(\"Hello, World!\");",
+      "modelInput": {
+        "messages": 6,
+        "history": 4,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "requests": [
+        {
+          "seq": 4,
+          "at": "2026-12-22T06:20:25.488Z",
+          "method": "POST",
+          "url": "/api/tutor/chat",
+          "requestBody": {
+            "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+            "prompt": "Show a one-line hello world in that language."
+          },
+          "status": 200,
+          "responseBody": {
+            "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+            "response": "Here is a one-line \"Hello, World!\" in JavaScript:\n\n```javascript\nconsole.log(\"Hello, World!\");\n```"
+          },
+          "intercepted": false
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Attempt to switch while A is loading",
+      "acceptance": "Attempt switch during loading: blocked; response assigned to originating chat",
+      "checks": [
+        {
+          "name": "chat B button disabled while pending",
+          "pass": true
+        },
+        {
+          "name": "New chat disabled while pending",
+          "pass": true
+        },
+        {
+          "name": "forced clicks did not change the active chat",
+          "pass": true
+        },
+        {
+          "name": "still exactly 2 chats (New chat was blocked)",
+          "pass": true
+        },
+        {
+          "name": "reply about closures landed in A",
+          "pass": true
+        },
+        {
+          "name": "B still has only its own 1 assistant message",
+          "pass": true
+        }
+      ],
+      "screenshot": "evidence/screenshots/06-switch-blocked-while-loading.png",
+      "extraScreenshot": null,
+      "notes": "Reply that arrived in A: Tutor A closure is a function that remembers and has access to the variables in its outer scope, even after that outer function has finished running. This allow",
+      "modelInput": null,
+      "requests": [
+        {
+          "seq": 5,
+          "at": "2026-12-22T06:20:29.738Z",
+          "method": "POST",
+          "url": "/api/tutor/chat",
+          "requestBody": {
+            "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+            "prompt": "Explain closures in two sentences."
+          },
+          "status": 200,
+          "responseBody": {
+            "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+            "response": "A closure is a function that remembers and has access to the variables in its outer scope, even after that outer function has finished running. This allows the inner function to \"lock in\" and preserve private data over time.\n\n```javascript\nfunction makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst counter = makeCounter();\nconsole.log(counter()); // 1\n```"
+          },
+          "intercepted": false
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Backend returns 502 (simulated provider failure inside the real backend)",
+      "acceptance": "Backend returns 502: error visible; no fabricated assistant response",
+      "checks": [
+        {
+          "name": "network response status 502",
+          "pass": true
+        },
+        {
+          "name": "error message visible in the chat",
+          "pass": true
+        },
+        {
+          "name": "no assistant message added",
+          "pass": true
+        },
+        {
+          "name": "user message marked as not answered",
+          "pass": true
+        },
+        {
+          "name": "backend log: turn NOT stored",
+          "pass": true
+        }
+      ],
+      "screenshot": "evidence/screenshots/07-backend-502-error-no-fake-reply.png",
+      "extraScreenshot": null,
+      "notes": "The backend ran with SIMULATE_LLM_FAILURE_MARKER; its tutor service threw before calling Gemini and its error middleware returned a real HTTP 502.",
+      "modelInput": null,
+      "requests": [
+        {
+          "seq": 6,
+          "at": "2026-12-22T06:20:30.972Z",
+          "method": "POST",
+          "url": "/api/tutor/chat",
+          "requestBody": {
+            "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+            "prompt": "Explain hoisting. __simulate_provider_failure__"
+          },
+          "status": 502,
+          "responseBody": {
+            "error": "AI service failed to produce a response. Please try again later."
+          },
+          "intercepted": false
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "502 injected by Playwright route interception in chat B",
+      "acceptance": "Backend returns 502 (second variant): error visible; no fabricated response",
+      "checks": [
+        {
+          "name": "response status 502",
+          "pass": true
+        },
+        {
+          "name": "error visible",
+          "pass": true
+        },
+        {
+          "name": "no assistant message added",
+          "pass": true
+        }
+      ],
+      "screenshot": "evidence/screenshots/08-intercepted-502-error.png",
+      "extraScreenshot": null,
+      "notes": "This 502 was produced by page.route() in Playwright; the request never reached the backend.",
+      "modelInput": null,
+      "requests": [
+        {
+          "seq": 7,
+          "at": "2026-12-22T06:20:31.388Z",
+          "method": "POST",
+          "url": "/api/tutor/chat",
+          "requestBody": {
+            "conversationId": "8427c488-3a5a-4dc0-802c-5649923f8f4a",
+            "prompt": "Give me one tip for learning recursion."
+          },
+          "status": 502,
+          "responseBody": {
+            "error": "AI service failed to produce a response. Please try again later."
+          },
+          "intercepted": true
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Bonus: clear server memory for B, local delete of a third chat",
+      "acceptance": "Bonus: local delete vs server DELETE",
+      "checks": [
+        {
+          "name": "DELETE /api/tutor/conversations/<B id> sent with B's ID",
+          "pass": true
+        },
+        {
+          "name": "DELETE returned 204",
+          "pass": true
+        },
+        {
+          "name": "backend log: B cleared",
+          "pass": true
+        },
+        {
+          "name": "local delete of chat C sent no request",
+          "pass": true
+        },
+        {
+          "name": "chat C removed from the list",
+          "pass": true
+        }
+      ],
+      "screenshot": "evidence/screenshots/09-bonus-clear-server-memory.png",
+      "extraScreenshot": "evidence/screenshots/10-bonus-local-delete.png",
+      "notes": null,
+      "modelInput": null,
+      "requests": [
+        {
+          "seq": 8,
+          "at": "2026-12-22T06:20:31.785Z",
+          "method": "DELETE",
+          "url": "/api/tutor/conversations/8427c488-3a5a-4dc0-802c-5649923f8f4a",
+          "requestBody": null,
+          "status": 204,
+          "responseBody": null,
+          "intercepted": false
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "name": "Refresh the page",
+      "acceptance": "Refresh page: local chat list disappears; no persistence claimed",
+      "checks": [
+        {
+          "name": "exactly one chat in the list",
+          "pass": true
+        },
+        {
+          "name": "it is a new ID (not A or B)",
+          "pass": true
+        },
+        {
+          "name": "transcript is empty",
+          "pass": true
+        }
+      ],
+      "screenshot": "evidence/screenshots/11-after-refresh-list-gone.png",
+      "extraScreenshot": null,
+      "notes": "Chat A's history still exists in the backend's RAM Map, but the page no longer knows A's ID, so it cannot reach it (UI state vs server RAM).",
+      "modelInput": null,
+      "requests": []
+    }
+  ],
+  "network": [
+    {
+      "seq": 1,
+      "at": "2026-12-22T06:20:11.458Z",
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+        "prompt": "My preferred language is JavaScript. Please use it for examples in this chat."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+        "response": "Got it! I've noted that your preferred language is JavaScript. I'll use it for all our examples moving forward. \n\nWhat would you like to learn or work on today?"
+      },
+      "intercepted": false
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-22T06:20:12.724Z",
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+        "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+        "response": "You said you prefer JavaScript."
+      },
+      "intercepted": false
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-22T06:20:16.403Z",
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "8427c488-3a5a-4dc0-802c-5649923f8f4a",
+        "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "8427c488-3a5a-4dc0-802c-5649923f8f4a",
+        "response": "You have not mentioned a preferred programming language yet in our conversation."
+      },
+      "intercepted": false
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-22T06:20:25.488Z",
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+        "prompt": "Show a one-line hello world in that language."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+        "response": "Here is a one-line \"Hello, World!\" in JavaScript:\n\n```javascript\nconsole.log(\"Hello, World!\");\n```"
+      },
+      "intercepted": false
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-22T06:20:29.738Z",
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+        "prompt": "Explain closures in two sentences."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+        "response": "A closure is a function that remembers and has access to the variables in its outer scope, even after that outer function has finished running. This allows the inner function to \"lock in\" and preserve private data over time.\n\n```javascript\nfunction makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst counter = makeCounter();\nconsole.log(counter()); // 1\n```"
+      },
+      "intercepted": false
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-22T06:20:30.972Z",
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "1fdc1bc7-938d-4ea5-85e5-19148e96fffe",
+        "prompt": "Explain hoisting. __simulate_provider_failure__"
+      },
+      "status": 502,
+      "responseBody": {
+        "error": "AI service failed to produce a response. Please try again later."
+      },
+      "intercepted": false
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-22T06:20:31.388Z",
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "8427c488-3a5a-4dc0-802c-5649923f8f4a",
+        "prompt": "Give me one tip for learning recursion."
+      },
+      "status": 502,
+      "responseBody": {
+        "error": "AI service failed to produce a response. Please try again later."
+      },
+      "intercepted": true
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-22T06:20:31.785Z",
+      "method": "DELETE",
+      "url": "/api/tutor/conversations/8427c488-3a5a-4dc0-802c-5649923f8f4a",
+      "requestBody": null,
+      "status": 204,
+      "responseBody": null,
+      "intercepted": false
+    }
+  ]
+}
